@@ -1,0 +1,82 @@
+name: Build and deploy Valofab Studio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Enforce the production line ceiling
+        run: npm run check:loc
+      - name: Run source regression tests
+        run: npm test
+      - name: Build the application and offline copy
+        run: npm run build
+      - name: Include release documentation
+        run: |
+          cp README.md VALIDATION.md LINE_COUNT.json dist/
+          touch dist/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish Studio
+        id: deployment
+        uses: actions/deploy-pages@v4
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the public application and kernel bytes
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, time, urllib.request
+          base = os.environ['PAGE_URL'].rstrip('/') + '/'
+          def read(name):
+              for attempt in range(6):
+                  try:
+                      with urllib.request.urlopen(base + name + '?rev=' + os.environ['GITHUB_SHA'], timeout=60) as response:
+                          return response.read()
+                  except Exception:
+                      if attempt == 5: raise
+                      time.sleep(5)
+          manifest = json.loads(read('BUILD_MANIFEST.json'))
+          for path, expected in manifest['assets'].items():
+              name = path.removeprefix('dist/').replace('src/geometry/vendor/', 'native-kernel/')
+              actual = read(name)
+              assert len(actual) == expected['bytes'] and hashlib.sha256(actual).hexdigest() == expected['sha256'], name
+              print('Verified', name)
+          PY
