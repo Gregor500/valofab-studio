@@ -1,0 +1,27 @@
+{
+  "passed": 21,
+  "checks": [
+    "centre replacement consent decline preserves exact prior roster",
+    "accepted centre regeneration is one reversible transaction",
+    "eraser pan threshold stays sticky after returning to the down point",
+    "eraser tap deletes one centre and Undo retains the active tool",
+    "selected centre neighbour distance uses fixed 14 CSS pixel labels",
+    "standalone centre reference contains exactly one DXF POINT per saved centre",
+    "editing one Auto pitch persists a complete resolved along/across pair",
+    "whole-layout regeneration durably retains a before version",
+    "supplied electrical data importer retains unknown module/source ratings",
+    "Apply to Backing freezes actual saved module IDs and poses",
+    "identical feature Apply creates neither duplicate history nor operands",
+    "saved relative-field v2 runs its original bounded model and clips receiving holes",
+    "stock SVG and tiled print download the source scale-checked NONCUT documents",
+    "authored placement curves retain explicit editable paths",
+    "manual strand editor retains ordered identities and explicit lock",
+    "installation authoring preserves unknown equipment envelopes and independent NONCUT routes",
+    "directed external corridor permission remains explicit authored reference intent",
+    "explicit adaptive transition preserves existing physical module identities and poses",
+    "manual manufacturer choice retains a consistent declared immutable product snapshot",
+    "adaptive body override persists without silently resizing saved module products",
+    "expanded lighting workflows have no browser errors"
+  ],
+  "errors": []
+}

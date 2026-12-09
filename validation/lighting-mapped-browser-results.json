@@ -1,0 +1,12 @@
+{
+  "passed": 6,
+  "checks": [
+    "mapped automatic result remains a proposal until Apply",
+    "exact mapped Apply retains role-origin bindings for each generated body",
+    "practical Check audits retained positions without regeneration",
+    "component-scope regeneration is enabled by explicit owner selection",
+    "selected-component replacement passes the owned mapped assembly",
+    "mapped and practical browser paths have no browser errors"
+  ],
+  "errors": []
+}

@@ -1,0 +1,24 @@
+{
+  "passed": 18,
+  "checks": [
+    "incomplete numeric draft never changes committed width",
+    "unfinished measurement blocks export navigation",
+    "Escape restores the current numeric value",
+    "A to B to A never revives a stale numeric draft",
+    "unfinished hidden Settings field reopens and focuses its owner",
+    "saved profile is selectable from the profile picker",
+    "custom profile update persists current dimensions",
+    "custom profile deletion preserves current job dimensions",
+    "ordinary Glass opens its actual construction settings without a section crash",
+    "named version download is a complete portable snapshot",
+    "version delete leaves the current job untouched",
+    "cable placement is staged and leaves committed job intact",
+    "actual confirmed staged cable Apply preserves exact receipt",
+    "backing Apply is one undoable transaction",
+    "DRAFT package contains no cutting DXF",
+    "DRAFT includes all references and a portable job",
+    "DRAFT findings preserve unresolved production facts",
+    "workspace flows emit no uncaught application errors"
+  ],
+  "errors": []
+}

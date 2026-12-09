@@ -1,0 +1,975 @@
+{
+  "recipes": [
+    {
+      "id": "P00",
+      "code": "P00",
+      "name": "Flat face",
+      "description": "One front sheet",
+      "family": "Face",
+      "light": "None"
+    },
+    {
+      "id": "P01",
+      "code": "P01",
+      "name": "Opaque shell",
+      "description": "Metal return and inset back",
+      "family": "Shell",
+      "light": "None"
+    },
+    {
+      "id": "P3",
+      "code": "P3",
+      "name": "Halo",
+      "description": "Shell with wall standoff",
+      "family": "Shell",
+      "light": "Rear"
+    },
+    {
+      "id": "P4",
+      "code": "P4",
+      "name": "Fabricated cap",
+      "description": "Separate retaining ring and skirt",
+      "family": "Cap",
+      "light": "Front"
+    },
+    {
+      "id": "P5",
+      "code": "P5",
+      "name": "Purchased trim",
+      "description": "Measured supplier trim reference",
+      "family": "Cap",
+      "light": "Front"
+    },
+    {
+      "id": "P6_STEP",
+      "code": "P6",
+      "name": "Stepped face",
+      "description": "Rear shoulder in acrylic",
+      "family": "P6",
+      "light": "Front"
+    },
+    {
+      "id": "P6_SLOT_STRIP",
+      "code": "P6",
+      "name": "Slot · strip",
+      "description": "Separate piiluliist in rear slot",
+      "family": "P6",
+      "light": "Front"
+    },
+    {
+      "id": "P6_SLOT_METAL",
+      "code": "P6",
+      "name": "Slot · metal",
+      "description": "Metal return inserted in rear slot",
+      "family": "P6",
+      "light": "Front"
+    },
+    {
+      "id": "P8",
+      "code": "P8",
+      "name": "Acrylic hood",
+      "description": "Acrylic return and rear insert",
+      "family": "Hood",
+      "light": "Front + side"
+    },
+    {
+      "id": "P9_INNER",
+      "code": "P9",
+      "name": "Inner hood",
+      "description": "Hood inside the metal sleeve",
+      "family": "Hood",
+      "light": "Front + side"
+    },
+    {
+      "id": "P9_OUTER",
+      "code": "P9",
+      "name": "Outer hood",
+      "description": "Hood outside the metal sleeve",
+      "family": "Hood",
+      "light": "Front + side"
+    }
+  ],
+  "partMeta": {
+    "front": {
+      "name": "Front face",
+      "material": "Front sheet",
+      "color": "#67b9d1"
+    },
+    "body": {
+      "name": "Metal return",
+      "material": "Metal",
+      "color": "#8f9eae"
+    },
+    "back": {
+      "name": "Backing",
+      "material": "Back sheet",
+      "color": "#daa979"
+    },
+    "retainer": {
+      "name": "Piiluliist",
+      "material": "Retaining strip",
+      "color": "#c995dd"
+    },
+    "hood": {
+      "name": "Acrylic hood",
+      "material": "Acrylic",
+      "color": "#79c7c7"
+    },
+    "ring": {
+      "name": "Cap ring",
+      "material": "Metal cap",
+      "color": "#bac2cb"
+    },
+    "skirt": {
+      "name": "Cap skirt",
+      "material": "Metal cap",
+      "color": "#bac2cb"
+    },
+    "trim": {
+      "name": "Purchased trim",
+      "material": "Supplier reference",
+      "color": "#d8b15d"
+    },
+    "wall": {
+      "name": "Wall reference",
+      "material": "Installation",
+      "color": "#879386"
+    }
+  },
+  "dimensionMeta": {
+    "T_f": {
+      "name": "Front thickness",
+      "short": "Front",
+      "description": "Measured front stock thickness."
+    },
+    "T_b": {
+      "name": "Back thickness",
+      "short": "Back",
+      "description": "Measured backing stock thickness."
+    },
+    "D": {
+      "name": "Assembly depth",
+      "short": "Depth",
+      "description": "Rear outside plane measured from the visible front."
+    },
+    "r": {
+      "name": "Body inset",
+      "short": "Body inset",
+      "description": "Metal outside from the fixed front cut; positive is inward."
+    },
+    "t_m": {
+      "name": "Metal gauge",
+      "short": "Metal",
+      "description": "Return wall thickness."
+    },
+    "c_b": {
+      "name": "Back fit gap",
+      "short": "Back gap",
+      "description": "Clearance per side at the rear seat."
+    },
+    "b": {
+      "name": "Backing inset",
+      "short": "Back inset",
+      "description": "This dimension edits rear fit at a fixed seat. Direct Back movement instead carries the receiving seat."
+    },
+    "z_g": {
+      "name": "Front bond gap",
+      "short": "Bond",
+      "description": "Axial gap between the front seat and return."
+    },
+    "H_m": {
+      "name": "Return height",
+      "short": "Height",
+      "description": "Metal axial length from its own front seat to the rear."
+    },
+    "S": {
+      "name": "Wall standoff",
+      "short": "Standoff",
+      "description": "Installation gap behind the back."
+    },
+    "wall_plane": {
+      "name": "Wall position",
+      "short": "Wall",
+      "description": "Wall plane measured from the visible front."
+    },
+    "c_f": {
+      "name": "Shoulder fit gap",
+      "short": "Step gap",
+      "description": "Shoulder to metal inside clearance per side."
+    },
+    "g": {
+      "name": "Shoulder / slot position",
+      "short": "Position",
+      "description": "Step shoulder or slot centre from the front cut."
+    },
+    "h_l": {
+      "name": "Remaining front lip",
+      "short": "Lip",
+      "description": "Front stock remaining after the rear step."
+    },
+    "d": {
+      "name": "Machining depth",
+      "short": "Depth",
+      "description": "Rear pocket depth measured from the rear front-sheet face."
+    },
+    "w": {
+      "name": "Slot width",
+      "short": "Slot",
+      "description": "Clear width between the two pocket walls."
+    },
+    "c_g": {
+      "name": "Slot fit gap",
+      "short": "Fit",
+      "description": "Per-side insert clearance; total gap is twice this value."
+    },
+    "c_z": {
+      "name": "Slot bottom gap",
+      "short": "Bottom",
+      "description": "Axial gap beneath the inserted strip or metal."
+    },
+    "e": {
+      "name": "Insert engagement",
+      "short": "Engagement",
+      "description": "Insertion into the rear pocket."
+    },
+    "skin": {
+      "name": "Remaining front skin",
+      "short": "Skin",
+      "description": "Front stock remaining below the slot."
+    },
+    "a": {
+      "name": "Slot outer wall",
+      "short": "Outer wall",
+      "description": "Physical pocket wall nearer the front outline."
+    },
+    "a_inner": {
+      "name": "Slot inner wall",
+      "short": "Inner wall",
+      "description": "Physical pocket wall farther into the sheet."
+    },
+    "t_s": {
+      "name": "Strip thickness",
+      "short": "Strip",
+      "description": "Measured piiluliist thickness."
+    },
+    "c_s": {
+      "name": "Strip to metal gap",
+      "short": "Strip gap",
+      "description": "Gap from metal inside to retaining strip outside."
+    },
+    "h_s": {
+      "name": "Strip rear projection",
+      "short": "Projection",
+      "description": "Strip extension behind the front rear face."
+    },
+    "h": {
+      "name": "Hood inset",
+      "short": "Hood inset",
+      "description": "Acrylic hood outside from the front cut."
+    },
+    "t_a": {
+      "name": "Hood thickness",
+      "short": "Acrylic",
+      "description": "Measured acrylic return thickness."
+    },
+    "H_a": {
+      "name": "Hood height",
+      "short": "Hood height",
+      "description": "Axial height of the acrylic hood."
+    },
+    "L_o": {
+      "name": "Axial overlap",
+      "short": "Overlap",
+      "description": "Overlap of the hood and metal return."
+    },
+    "c_n": {
+      "name": "Nesting gap",
+      "short": "Nesting",
+      "description": "Gap between the nested acrylic and metal."
+    },
+    "v": {
+      "name": "Cap aperture inset",
+      "short": "Aperture",
+      "description": "Retaining ring opening from the front cut."
+    },
+    "H_c": {
+      "name": "Cap rear extent",
+      "short": "Cap depth",
+      "description": "Rear end of the cap measured from the visible front."
+    },
+    "overall_depth": {
+      "name": "Overall depth",
+      "short": "Overall",
+      "description": "Includes cap projection ahead of the visible front."
+    },
+    "t_c": {
+      "name": "Cap gauge",
+      "short": "Cap",
+      "description": "Stock gauge shared by the cap ring and skirt."
+    },
+    "c_p": {
+      "name": "Cap fit gap",
+      "short": "Cap gap",
+      "description": "Clearance between the front edge and cap inside."
+    },
+    "cap_body_gap": {
+      "name": "Cap to body gap",
+      "short": "Body gap",
+      "description": "Distance from cap inside to body outside."
+    },
+    "s": {
+      "name": "Supplier seat",
+      "short": "Seat",
+      "description": "Measured signed trim seat; not inferred from a generic profile."
+    },
+    "c_c": {
+      "name": "Supplier seat fit",
+      "short": "Seat gap",
+      "description": "Gap between the measured trim seat and metal body."
+    },
+    "e_o": {
+      "name": "Trim outside projection",
+      "short": "Overhang",
+      "description": "Measured supplier trim projection beyond the front cut."
+    },
+    "p_z": {
+      "name": "Trim front projection",
+      "short": "Projection",
+      "description": "Measured projection ahead of the visible front."
+    },
+    "z_0": {
+      "name": "Return front position",
+      "short": "Start",
+      "description": "Metal start measured from the visible front."
+    }
+  },
+  "origins": {
+    "front-outline": {
+      "id": "front-outline",
+      "code": "A",
+      "label": "Front outline",
+      "part": "front",
+      "surface": "front.cut",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Front plate → finished edge",
+      "formula": "u = 0 · F = C(0)",
+      "meaning": "Original front outline, including counters. The physical front datum stays fixed."
+    },
+    "back-outline": {
+      "id": "back-outline",
+      "code": "B",
+      "label": "Back outline",
+      "part": "back",
+      "surface": "back.edge",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Back plate → cut edge",
+      "formula": "b = r + t_m + c_b",
+      "meaning": "Rear-sheet perimeter at the metal return seat, including the entered back fit."
+    },
+    "step-shoulder": {
+      "id": "step-shoulder",
+      "code": "C",
+      "label": "Rear shoulder",
+      "part": "front",
+      "surface": "front.shoulder",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Front plate → rear shoulder edge",
+      "formula": "g = r + t_m + c_f",
+      "meaning": "Inner boundary of the rear step removal. The removed band runs from A to C at the specified rear depth."
+    },
+    "slot-centre": {
+      "id": "slot-centre",
+      "code": "C",
+      "label": "Slot centre",
+      "part": "front",
+      "surface": "front.centre",
+      "kind": "centre",
+      "group": "outputs",
+      "source": "Rear slot → centre reference",
+      "meaning": "Positioning reference halfway between C1 and C2. It is not a cutter-centre path or an additional pocket boundary.",
+      "formula": "g = r + t_m + c_s + t_s/2"
+    },
+    "slot-outer": {
+      "id": "slot-outer",
+      "code": "C1",
+      "label": "Slot outer wall",
+      "part": "front",
+      "surface": "front.outer",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Rear slot → outer wall",
+      "formula": "a = g − w/2",
+      "meaning": "Pocket boundary nearer the front outline. C1 and C2 together bound the removed slot band."
+    },
+    "slot-inner": {
+      "id": "slot-inner",
+      "code": "C2",
+      "label": "Slot inner wall",
+      "part": "front",
+      "surface": "front.inner",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Rear slot → inner wall",
+      "formula": "a_inner = g + w/2",
+      "meaning": "Pocket boundary farther into the front material. The band between C1 and C2 is removed to the specified rear depth."
+    },
+    "ring-outer": {
+      "id": "ring-outer",
+      "code": "R1",
+      "label": "Cap ring outside",
+      "part": "ring",
+      "surface": "cap.outer",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Separate cap ring → outside edge",
+      "formula": "u = −(c_p + t_c)",
+      "meaning": "Outer contour of the separate fabricated ring. It lies outward of the front-sheet datum."
+    },
+    "ring-aperture": {
+      "id": "ring-aperture",
+      "code": "R2",
+      "label": "Cap ring aperture",
+      "part": "ring",
+      "surface": "cap.aperture",
+      "kind": "boundary",
+      "group": "outputs",
+      "source": "Separate cap ring → aperture edge",
+      "formula": "u = v",
+      "meaning": "Inner cutout of the separate cap ring. It defines the visible opening without changing the front-sheet outline A."
+    },
+    "trim-reference": {
+      "id": "trim-reference",
+      "code": "T0",
+      "label": "Supplier trim reference",
+      "part": "trim",
+      "surface": "front.cut",
+      "kind": "reference",
+      "group": "outputs",
+      "source": "Purchased trim → front-outline reference",
+      "formula": "u = 0 · C(0)",
+      "meaning": "The supplier trim inspection uses the original front outline as its reference. This is not the trim outside, seat or a fabricated trim section."
+    },
+    "body-outer": {
+      "id": "body-outer",
+      "code": "M1",
+      "part": "body",
+      "surface": "body.outer",
+      "kind": "assembly",
+      "group": "assembly",
+      "meaning": "Outside face of the assembled wall band shown in section inspection. It is not a developed strip or bend path.",
+      "label": "Return outside",
+      "source": "Assembled metal return → outside face",
+      "formula": "u = r"
+    },
+    "body-inner": {
+      "id": "body-inner",
+      "code": "M2",
+      "part": "body",
+      "surface": "body.inner",
+      "kind": "assembly",
+      "group": "assembly",
+      "meaning": "Inside face of the assembled metal wall and reference seat for back fit. It is not a separate sheet-cut contour.",
+      "label": "Return inside",
+      "source": "Assembled metal return → inside face",
+      "formula": "u = r + t_m"
+    },
+    "retainer-outer": {
+      "id": "retainer-outer",
+      "code": "T1",
+      "label": "Retainer outside",
+      "part": "retainer",
+      "surface": "insert.outer",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Separate retaining strip → outside face",
+      "formula": "u = r + t_m + c_s = g − t_s/2",
+      "meaning": "Outside face of the inserted strip, separated from slot wall C1 by the entered per-side fit."
+    },
+    "retainer-inner": {
+      "id": "retainer-inner",
+      "code": "T2",
+      "label": "Retainer inside",
+      "part": "retainer",
+      "surface": "insert.inner",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Separate retaining strip → inside face",
+      "formula": "u = r + t_m + c_s + t_s = g + t_s/2",
+      "meaning": "Inside face of the inserted strip, separated from slot wall C2 by the entered per-side fit. This is an assembled section reference."
+    },
+    "hood-outer": {
+      "id": "hood-outer",
+      "code": "H1",
+      "label": "Acrylic hood outside",
+      "part": "hood",
+      "surface": "hood.outer",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Assembled acrylic hood → outside face",
+      "formula": "u = h",
+      "meaning": "Outside face of the assembled acrylic wall band. Hood inspection is not a forming or unfolded cutting pattern."
+    },
+    "hood-inner": {
+      "id": "hood-inner",
+      "code": "H2",
+      "label": "Acrylic hood inside",
+      "part": "hood",
+      "surface": "hood.inner",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Assembled acrylic hood → inside face",
+      "formula": "u = h + t_a",
+      "meaning": "Inside face of the acrylic hood. The nested metal sleeve has its own faces M1 and M2."
+    },
+    "skirt-outer": {
+      "id": "skirt-outer",
+      "code": "K1",
+      "label": "Cap skirt outside",
+      "part": "skirt",
+      "surface": "cap.outer",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Assembled cap skirt → outside face",
+      "formula": "u = −(c_p + t_c)",
+      "meaning": "Outside face of the separate skirt, aligned with ring edge R1. The skirt band is an assembled section, not an unfolded strip."
+    },
+    "skirt-inner": {
+      "id": "skirt-inner",
+      "code": "K2",
+      "label": "Cap skirt inside",
+      "part": "skirt",
+      "surface": "cap.inner",
+      "kind": "assembly",
+      "group": "assembly",
+      "source": "Assembled cap skirt → inside face",
+      "formula": "u = −c_p",
+      "meaning": "Inside skirt face outside the front cut by the entered cap-to-panel fit. It is distinct from the ring aperture R2."
+    }
+  },
+  "originVariants": {
+    "frontStep": {
+      "meaning": "Original front outline and outer boundary of the rear step removal. The physical front datum stays fixed."
+    },
+    "backHood": {
+      "formula": "b = h + t_a + c_b",
+      "meaning": "Rear-sheet perimeter at the acrylic hood seat, including the entered back fit."
+    },
+    "backInnerSleeve": {
+      "formula": "b = r + t_m + c_b = h − c_n + c_b"
+    },
+    "backOuterSleeve": {
+      "formula": "b = r + t_m + c_b = h + t_a + c_n + t_m + c_b"
+    },
+    "backTrim": {
+      "formula": "b = r + t_m + c_b = s + c_c + t_m + c_b"
+    },
+    "slotMetal": {
+      "formula": "g = r + t_m/2"
+    },
+    "bodySleeveOuter": {
+      "label": "Metal sleeve outside",
+      "source": "Assembled metal sleeve → outside face"
+    },
+    "bodySleeveInner": {
+      "label": "Metal sleeve inside",
+      "source": "Assembled metal sleeve → inside face"
+    },
+    "bodyInnerSleeveOuter": {
+      "formula": "r = h − t_m − c_n"
+    },
+    "bodyInnerSleeveInner": {
+      "formula": "u = r + t_m = h − c_n"
+    },
+    "bodyOuterSleeveOuter": {
+      "formula": "r = h + t_a + c_n"
+    },
+    "bodyTrim": {
+      "formula": "r = s + c_c"
+    },
+    "hoodBackSeat": {
+      "meaning": "Inside face of the acrylic hood and reference seat for the back fit."
+    }
+  },
+  "sectionDefinitions": {
+    "P00": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"]
+      }
+    },
+    "P01": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "r": ["u", "front.cut", "body.outer"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "z_g": ["z", "front.rear", "body.start"],
+        "H_m": ["z", "body.start", "body.end"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    },
+    "P3": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "r": ["u", "front.cut", "body.outer"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "z_g": ["z", "front.rear", "body.start"],
+        "H_m": ["z", "body.start", "body.end"],
+        "S": ["z", "back.rear", "wall.plane"],
+        "wall_plane": ["z", "front.visible", "wall.plane"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"],
+        "wall": ["wall.plane"]
+      }
+    },
+    "P4": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "r": ["u", "front.cut", "body.outer"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "H_m": ["z", "body.start", "body.end"],
+        "v": ["u", "front.cut", "cap.aperture"],
+        "H_c": ["z", "front.visible", "cap.end"],
+        "overall_depth": ["z", "cap.front", "back.rear"],
+        "t_c": ["u", "cap.outer", "cap.inner"],
+        "c_p": ["u", "cap.inner", "front.cut"],
+        "z_g": ["z", "front.rear", "body.start"],
+        "cap_body_gap": ["u", "cap.inner", "body.outer"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"],
+        "ring": ["cap.outer", "cap.aperture", "cap.front"],
+        "skirt": ["cap.outer", "cap.inner", "cap.end"]
+      }
+    },
+    "P5": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "r": ["u", "front.cut", "body.outer"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "H_m": ["z", "body.start", "body.end"],
+        "v": ["u", "front.cut", "cap.aperture"],
+        "H_c": ["z", "front.visible", "cap.end"],
+        "overall_depth": ["z", "cap.front", "back.rear"],
+        "s": ["u", "front.cut", "cap.inner"],
+        "c_c": ["u", "cap.inner", "body.outer"],
+        "e_o": ["u", "cap.outer", "front.cut"],
+        "p_z": ["z", "cap.front", "front.visible"],
+        "z_0": ["z", "front.visible", "body.start"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"],
+        "trim": ["cap.front", "cap.end", "cap.inner", "cap.outer", "cap.aperture"]
+      }
+    },
+    "P6_STEP": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "r": ["u", "front.cut", "body.outer"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "c_f": ["u", "body.inner", "front.shoulder"],
+        "z_g": ["z", "front.floor", "body.start"],
+        "g": ["u", "front.cut", "front.shoulder"],
+        "h_l": ["z", "front.visible", "front.floor"],
+        "d": ["z", "front.floor", "front.rear"],
+        "b": ["u", "front.cut", "back.edge"],
+        "H_m": ["z", "body.start", "body.end"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear", "front.floor", "front.shoulder"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    },
+    "P6_SLOT_STRIP": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "r": ["u", "front.cut", "body.outer"],
+        "b": ["u", "front.cut", "back.edge"],
+        "d": ["z", "front.floor", "front.rear"],
+        "H_m": ["z", "body.start", "body.end"],
+        "g": ["u", "front.cut", "front.centre"],
+        "w": ["u", "front.outer", "front.inner"],
+        "c_g": ["u", "front.outer", "insert.outer"],
+        "c_z": ["z", "front.floor", "insert.start"],
+        "e": ["z", "insert.start", "front.rear"],
+        "skin": ["z", "front.visible", "front.floor"],
+        "a": ["u", "front.cut", "front.outer"],
+        "a_inner": ["u", "front.cut", "front.inner"],
+        "t_s": ["u", "insert.outer", "insert.inner"],
+        "c_s": ["u", "body.inner", "insert.outer"],
+        "h_s": ["z", "front.rear", "insert.end"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear", "front.outer", "front.inner", "front.floor", "front.centre"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"],
+        "retainer": ["insert.outer", "insert.inner", "insert.start", "insert.end"]
+      }
+    },
+    "P6_SLOT_METAL": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "r": ["u", "front.cut", "body.outer"],
+        "b": ["u", "front.cut", "back.edge"],
+        "d": ["z", "front.floor", "front.rear"],
+        "H_m": ["z", "body.start", "body.end"],
+        "g": ["u", "front.cut", "front.centre"],
+        "w": ["u", "front.outer", "front.inner"],
+        "c_g": ["u", "front.outer", "insert.outer"],
+        "c_z": ["z", "front.floor", "insert.start"],
+        "e": ["z", "insert.start", "front.rear"],
+        "skin": ["z", "front.visible", "front.floor"],
+        "a": ["u", "front.cut", "front.outer"],
+        "a_inner": ["u", "front.cut", "front.inner"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear", "front.outer", "front.inner", "front.floor", "front.centre"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    },
+    "P8": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "h": ["u", "front.cut", "hood.outer"],
+        "t_a": ["u", "hood.outer", "hood.inner"],
+        "c_b": ["u", "hood.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "z_g": ["z", "front.rear", "hood.start"],
+        "H_a": ["z", "hood.start", "hood.end"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "hood": ["hood.outer", "hood.inner", "hood.start", "hood.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    },
+    "P9_INNER": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "h": ["u", "front.cut", "hood.outer"],
+        "t_a": ["u", "hood.outer", "hood.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "z_g": ["z", "front.rear", "hood.start"],
+        "H_a": ["z", "hood.start", "hood.end"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "r": ["u", "front.cut", "body.outer"],
+        "H_m": ["z", "body.start", "body.end"],
+        "L_o": ["z", "body.start", "hood.end"],
+        "c_n": ["u", "body.inner", "hood.outer"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "hood": ["hood.outer", "hood.inner", "hood.start", "hood.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    },
+    "P9_OUTER": {
+      "dimensions": {
+        "T_f": ["z", "front.visible", "front.rear"],
+        "T_b": ["z", "back.front", "back.rear"],
+        "D": ["z", "front.visible", "back.rear"],
+        "h": ["u", "front.cut", "hood.outer"],
+        "t_a": ["u", "hood.outer", "hood.inner"],
+        "c_b": ["u", "body.inner", "back.edge"],
+        "b": ["u", "front.cut", "back.edge"],
+        "z_g": ["z", "front.rear", "hood.start"],
+        "H_a": ["z", "hood.start", "hood.end"],
+        "t_m": ["u", "body.outer", "body.inner"],
+        "r": ["u", "front.cut", "body.outer"],
+        "H_m": ["z", "body.start", "body.end"],
+        "L_o": ["z", "body.start", "hood.end"],
+        "c_n": ["u", "hood.inner", "body.outer"]
+      },
+      "parts": {
+        "front": ["front.cut", "front.visible", "front.rear"],
+        "body": ["body.outer", "body.inner", "body.start", "body.end"],
+        "hood": ["hood.outer", "hood.inner", "hood.start", "hood.end"],
+        "back": ["back.edge", "back.front", "back.rear"]
+      }
+    }
+  },
+  "partBounds": {
+    "front": {
+      "u": [0, null],
+      "z": [0, "front.rear"]
+    },
+    "back": {
+      "u": ["back.edge", null],
+      "z": ["back.front", "back.rear"]
+    },
+    "body": {
+      "u": ["body.outer", "body.inner"],
+      "z": ["body.start", "body.end"]
+    },
+    "retainer": {
+      "u": ["insert.outer", "insert.inner"],
+      "z": ["insert.start", "insert.end"]
+    },
+    "hood": {
+      "u": ["hood.outer", "hood.inner"],
+      "z": ["hood.start", "hood.end"]
+    },
+    "ring": {
+      "u": ["cap.outer", "cap.aperture"],
+      "z": ["cap.front", 0]
+    },
+    "skirt": {
+      "u": ["cap.outer", "cap.inner"],
+      "z": [0, "cap.end"]
+    },
+    "wall": {
+      "u": [null, null],
+      "z": ["wall.plane", "wall.plane"]
+    }
+  },
+  "datum": {
+    "cut": "F=C(0)",
+    "u": "material-inward",
+    "z": "rearward",
+    "units": "mm"
+  },
+  "haloDimensions": {
+    "S": ["z", "back.rear", "wall.plane"],
+    "wall_plane": ["z", "front.visible", "wall.plane"]
+  },
+  "starterCommon": {
+    "revision": 1,
+    "T_b": 3,
+    "c_b": 0.2
+  },
+  "starterProperties": {
+    "P01": {
+      "r": 2,
+      "t_m": 1.5,
+      "z_g": 0.2
+    },
+    "P3": {
+      "r": 2,
+      "t_m": 1.5,
+      "z_g": 0.2,
+      "S": 20
+    },
+    "P6_STEP": {
+      "t_m": 1.5,
+      "c_f": 0.2,
+      "radial": {
+        "by": "r",
+        "mm": 2
+      }
+    },
+    "P6_SLOT_STRIP": {
+      "t_m": 1.5,
+      "radial": {
+        "by": "r",
+        "mm": 2
+      },
+      "width": {
+        "by": "c_g",
+        "mm": 0.2
+      },
+      "t_s": 2,
+      "c_s": 0.2,
+      "h_s": 12
+    },
+    "P6_SLOT_METAL": {
+      "t_m": 1.5,
+      "radial": {
+        "by": "r",
+        "mm": 2
+      },
+      "width": {
+        "by": "c_g",
+        "mm": 0.2
+      }
+    },
+    "P8": {
+      "t_a": 3,
+      "z_g": 0.2,
+      "h": 0
+    },
+    "P9_INNER": {
+      "t_a": 3,
+      "z_g": 0.2,
+      "h": 2,
+      "t_m": 1.5,
+      "c_n": 0.2,
+      "H_a": 20,
+      "L_o": 10
+    },
+    "P9_OUTER": {
+      "t_a": 3,
+      "z_g": 0.2,
+      "h": 2,
+      "t_m": 1.5,
+      "c_n": 0.2,
+      "H_a": 20,
+      "L_o": 10
+    },
+    "P4": {
+      "t_m": 1.5,
+      "v": 5,
+      "t_c": 1,
+      "c_p": 0.2,
+      "r": 2,
+      "z_g": 0.2
+    },
+    "P5": {
+      "t_m": 1.5,
+      "v": 5,
+      "s": 1.5,
+      "c_c": 0.2,
+      "e_o": 1.5,
+      "p_z": 1
+    }
+  }
+}

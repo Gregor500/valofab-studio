@@ -1,0 +1,12 @@
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 4,
+  "checks": [
+    "real DXF upload retains UTF-8 BOM and CRLF bytes exactly",
+    "original import name and provenance survive source replacement",
+    "original download is byte-identical to uploaded file",
+    "source import and original download have no browser errors"
+  ],
+  "filename": "retained-bom.dxf",
+  "errors": []
+}

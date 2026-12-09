@@ -1,0 +1,16 @@
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 9,
+  "checks": [
+    "primary worker generates saved centre positions",
+    "centre generation leaves physical modules separate",
+    "wire guide toggle preserves centre IDs and poses",
+    "manual centre coordinate edit retains stable identity",
+    "physical proposal leaves existing committed modules intact",
+    "physical Apply commits the source solver proposal",
+    "switching physical LEDs off retains exact saved modules",
+    "browser restart restores primary and physical positions exactly",
+    "browser execution has no page errors"
+  ],
+  "errors": []
+}

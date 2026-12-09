@@ -1,0 +1,78 @@
+import {mkdir} from 'node:fs/promises';
+await mkdir('tests/results',{recursive:true});
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { browserHarness } from '../browser-helpers.mjs';
+
+const harness = await browserHarness();
+const page = await harness.browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const errors = [];
+page.on('pageerror', error => errors.push(error.message));
+const checks = [];
+const state = () => page.evaluate(() => structuredClone(window.__VALOFAB__.store.getSnapshot()));
+const confirm = (label, condition) => { assert.ok(condition, label); checks.push(label); };
+try {
+  await page.goto(harness.url);
+  await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
+  await page.getByRole('button', { name: 'New', exact: true }).click();
+  await page.locator('.new-job-choices button').filter({ hasText: 'Box' }).click();
+  await page.getByRole('button', { name: 'Lighting', exact: true }).click();
+  let dialog = page.locator('dialog');
+  await dialog.getByRole('textbox', { name: 'Preferred spacing', exact: true }).fill('50');
+  await dialog.getByRole('textbox', { name: 'Preferred spacing', exact: true }).press('Enter');
+  await dialog.getByRole('textbox', { name: 'Cross mark size', exact: true }).fill('12.5');
+  await dialog.getByRole('textbox', { name: 'Cross mark size', exact: true }).press('Enter');
+  await dialog.getByRole('button', { name: 'Regenerate centres', exact: true }).click();
+  await page.waitForFunction(() => window.__VALOFAB__.store.snapshot.editors.box.pointLayout?.points.length > 0, { timeout: 30000 });
+  let project = await state();
+  const generated = project.editors.box.pointLayout;
+  confirm('primary worker generates saved centre positions', generated.points.length >= 30 && generated.markSizeMm === 12.5);
+  confirm('centre generation leaves physical modules separate', project.editors.box.lighting.modules.length === 0);
+  await dialog.getByText('Wire guide', { exact: true }).click();
+  assert.deepEqual((await state()).editors.box.pointLayout.points, generated.points);
+  checks.push('wire guide toggle preserves centre IDs and poses');
+  const first = generated.points[0];
+  const pointOnScreen = await page.locator('dialog svg[aria-label="Lighting · inner face"]').evaluate((svg, point) => {
+    const result = new DOMPoint(point.x, point.y).matrixTransform(svg.getScreenCTM());
+    return { x: result.x, y: result.y };
+  }, first);
+  await page.mouse.click(pointOnScreen.x, pointOnScreen.y);
+  await dialog.getByRole('textbox', { name: 'X', exact: true }).focus();
+  await page.waitForFunction(value=>document.activeElement?.value===String(value),first.x);
+  await dialog.getByRole('textbox', { name: 'X', exact: true }).fill(String(first.x + 1));
+  await dialog.getByRole('textbox', { name: 'X', exact: true }).press('Enter');
+  confirm('manual centre coordinate edit retains stable identity', (await state()).editors.box.pointLayout.points[0].id === first.id && (await state()).editors.box.pointLayout.points[0].x === first.x + 1);
+  await dialog.getByRole('button', { name: 'Physical LED modules', exact: true }).click();
+  await dialog.getByText('LED modules on', { exact: true }).click();
+  await dialog.getByText('Drawing units confirmed', { exact: true }).click();
+  await dialog.getByRole('textbox', { name: 'Confirmed depth', exact: true }).fill('100');
+  await dialog.getByRole('textbox', { name: 'Confirmed depth', exact: true }).press('Enter');
+  await dialog.getByRole('button', { name: 'Regenerate layout', exact: true }).click();
+  await dialog.getByRole('button', { name: 'Apply layout', exact: true }).waitFor({ timeout: 30000 });
+  confirm('physical proposal leaves existing committed modules intact', (await state()).editors.box.lighting.modules.length === 0);
+  await dialog.getByRole('button', { name: 'Apply layout', exact: true }).click();
+  await page.waitForFunction(() => window.__VALOFAB__.store.snapshot.editors.box.lighting.modules.length > 0);
+  const applied = (await state()).editors.box.lighting.modules;
+  confirm('physical Apply commits the source solver proposal', applied.length > 0);
+  await dialog.getByText('LED modules on', { exact: true }).click();
+  assert.deepEqual((await state()).editors.box.lighting.modules, applied);
+  checks.push('switching physical LEDs off retains exact saved modules');
+  await dialog.getByRole('button', { name: 'Done', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('.save-status')?.textContent === 'Saved on this device');
+  const saved = await state();
+  await page.reload();
+  await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
+  assert.deepEqual((await state()).editors.box, saved.editors.box);
+  checks.push('browser restart restores primary and physical positions exactly');
+  confirm('browser execution has no page errors', errors.length === 0);
+  const report = { engine: await page.evaluate(() => navigator.userAgent), passed: checks.length, checks, errors };
+  await writeFile('tests/results/lighting-browser-results.json', JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+} catch (error) {
+  console.error('Inputs:',await page.locator('dialog input').evaluateAll(inputs=>inputs.map(input=>({label:input.getAttribute('aria-label'),value:input.value}))));
+  console.error('Browser UI:', await page.locator('body').innerText());
+  console.error('Page errors:', errors);
+  throw error;
+} finally {
+  await harness.close();
+}

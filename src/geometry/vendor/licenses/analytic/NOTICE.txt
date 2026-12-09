@@ -1,0 +1,13 @@
+Lightbox separate owned-analytic runtime
+
+libcascade3.1.0 / Open CASCADE Technology8.0.1:
+LGPL-2.1-only WITH Open-CASCADE-Exception-1.0. Exact license and exception accompany this notice.
+Upstream OCCT source: https://github.com/Open-Cascade-SAS/OCCT/tree/b8f597c677811d1f9f4d8a97f5ae2825c0353a42
+Wrapper source: https://github.com/taucad/opencascade.js/tree/341fa789f49ce73db76a0209d89ae518cc64a52d
+
+Local modification: only the standard WebAssembly memory-section maximum was reduced from4GiB to512MiB. Initial128MiB, executable code, data and glue are unchanged. The original and derived hashes, complete dependency pins and deterministic preparation/install scripts are retained in native-kernel/analytic and scripts/. This is not a claim of an independently reproduced source compilation or verified Sigstore source-to-binary attestation.
+
+Portions of this software are copyright (C)1996-2023 The FreeType Project (https://www.freetype.org). All rights reserved. FreeType2.13.0 is used under the FreeType License (FTL) alternative. Its full license/choice text and embedded BDF,PCF,zlib and HarfBuzz notice-bearing files accompany this notice, copied from pinned source de8b92dd7ec634e9e2b25ef534c54a3537555c11.
+RapidJSON source24b5e7a8b27f42fa16b96fc70aade9106cf7102f uses its accompanying MIT/third-party license notice. The linked Emscripten mimalloc allocator notice is retained unchanged.
+
+Glue and WASM remain separate assets. Corresponding-source, modification-notice and relinkability obligations remain applicable to any distribution; the OCCT exception is not a no-obligation license. This engineering record does not approve release or provide legal suitability clearance.

@@ -1,0 +1,522 @@
+{
+  "format": "lightbox-project-core",
+  "schemaVersion": 11,
+  "engineVersion": "v4-local-projects-1",
+  "unitBasis": "legacy-assumed-mm",
+  "id": "example-valofab-job",
+  "name": "Valofab reference defaults",
+  "createdAt": "2026-12-07T00:00:00.000Z",
+  "updatedAt": "2026-12-07T00:00:00.000Z",
+  "activeMode": "letter",
+  "editors": {
+    "letter": {
+      "glassMachining": {
+        "contract": "through-profile-and-rebate-v1",
+        "rebateDepthMm": 1,
+        "rebateFace": "unresolved",
+        "confirmation": "unconfirmed"
+      },
+      "glassRouterBitDiameter": 10,
+      "glassRouterLinkedToChamfer": true,
+      "backingRouterBitDiameter": 3,
+      "materialThickness": 4,
+      "cutDepth": 0.2,
+      "isCutDepthThrough": true,
+      "attachmentTrimCutDepth": 0.5,
+      "isAttachmentTrimCutDepthHalf": true,
+      "attachmentTrimRouterBitDiameter": 3,
+      "glassType": "Opal",
+      "customGlassType": "",
+      "customMaterialColor": "",
+      "materialColor": "White",
+      "workArea": "default",
+      "sideDepth": 100,
+      "sideThickness": 1,
+      "frameFlange": 15,
+      "frameHoleSpacing": 50,
+      "rearFrameInset": 20,
+      "rearFrameProfileWidth": 30,
+      "rearFrameHoleSpacing": 200,
+      "rearFrameEdgeClearance": 20,
+      "manualRearFrameLines": [],
+      "lighting": {
+        "schemaVersion": 1,
+        "enabled": false,
+        "policyVersion": "auto-geometric-2026-10-05.1",
+        "product": {
+          "id": "k-mini3",
+          "version": "2026-10-05.1",
+          "name": "Mini3 white 6500K — draft",
+          "body": {
+            "length": 27,
+            "width": 9,
+            "height": 8
+          },
+          "voltage": 12,
+          "nominalW": 0.4,
+          "factoryLinkMm": null,
+          "factoryPitchMm": 75,
+          "source": {
+            "url": "https://www.kaisenelectric.com/images/Userfiles/Downloads/Catalogues/LED_MODULES_CATALOG.pdf",
+            "page": "35"
+          }
+        },
+        "distribution": "auto",
+        "connection": "auto",
+        "densityMode": "auto",
+        "factor": 1,
+        "qx": 1,
+        "qy": 1,
+        "manualSpacing": null,
+        "angle": null,
+        "totalCount": null,
+        "componentCounts": {},
+        "reserveMm": 2,
+        "gapMm": 2,
+        "faceRecipe": "unknown",
+        "confirmedSourceDepthMm": null,
+        "opticalGapMm": null,
+        "surfaceGapMm": null,
+        "stack": {
+          "faceInnerZMm": null,
+          "mountZMm": null,
+          "emissionOriginMm": null,
+          "authority": null
+        },
+        "unitsConfirmed": false,
+        "physicalData": null,
+        "brightness": null,
+        "modules": [],
+        "tombstones": [],
+        "excludedSeatKeys": [],
+        "strands": [],
+        "strandCount": null,
+        "entries": [],
+        "members": [],
+        "source": {
+          "id": null,
+          "voltage": null,
+          "permissibleW": null,
+          "permissibleA": null,
+          "applicableCapsW": [],
+          "reserveFraction": 0,
+          "location": "external",
+          "envelope": null,
+          "authority": null
+        },
+        "stockSide": "front-interior",
+        "stockSideConfirmed": false,
+        "authoredCurves": [],
+        "acceptedDigest": null,
+        "nextModuleId": 1
+      },
+      "lightingPreview": {
+        "version": 1,
+        "visible": false,
+        "color": "#30343b",
+        "opticalGapMm": null
+      },
+      "ledEngraving": {
+        "enabled": false,
+        "face": "inner-mounting",
+        "faceConfirmed": false
+      },
+      "backingEntries": {
+        "enabled": false,
+        "holes": []
+      },
+      "installation": {
+        "routes": [],
+        "componentMarks": []
+      },
+      "backingDrainage": {
+        "enabled": false,
+        "installationDownDeg": null,
+        "cutouts": []
+      },
+      "shop": {
+        "orderQuantity": null,
+        "materials": [],
+        "finishes": [],
+        "manualQuantities": [],
+        "packing": []
+      },
+      "borders": [
+        {
+          "id": "R0",
+          "loop": {
+            "segments": [
+              {
+                "type": "line",
+                "points": [
+                  {
+                    "x": 0,
+                    "y": 0
+                  },
+                  {
+                    "x": 0,
+                    "y": 150
+                  },
+                  {
+                    "x": 300,
+                    "y": 150
+                  },
+                  {
+                    "x": 300,
+                    "y": 0
+                  },
+                  {
+                    "x": 0,
+                    "y": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "polygon": {
+            "points": [
+              {
+                "x": 300,
+                "y": 0
+              },
+              {
+                "x": 300,
+                "y": 150
+              },
+              {
+                "x": 0,
+                "y": 150
+              },
+              {
+                "x": 0,
+                "y": 0
+              }
+            ]
+          },
+          "role": "perimeter",
+          "depth": 0,
+          "parentId": null
+        },
+        {
+          "id": "H0",
+          "loop": {
+            "segments": [
+              {
+                "type": "line",
+                "points": [
+                  {
+                    "x": 190,
+                    "y": 75
+                  },
+                  {
+                    "x": 168.47759065022575,
+                    "y": 82.6536686473018
+                  },
+                  {
+                    "x": 178.2842712474619,
+                    "y": 103.2842712474619
+                  },
+                  {
+                    "x": 157.6536686473018,
+                    "y": 93.47759065022574
+                  },
+                  {
+                    "x": 150,
+                    "y": 115
+                  },
+                  {
+                    "x": 142.3463313526982,
+                    "y": 93.47759065022574
+                  },
+                  {
+                    "x": 121.7157287525381,
+                    "y": 103.2842712474619
+                  },
+                  {
+                    "x": 131.52240934977425,
+                    "y": 82.6536686473018
+                  },
+                  {
+                    "x": 110,
+                    "y": 75
+                  },
+                  {
+                    "x": 131.52240934977425,
+                    "y": 67.3463313526982
+                  },
+                  {
+                    "x": 121.7157287525381,
+                    "y": 46.7157287525381
+                  },
+                  {
+                    "x": 142.3463313526982,
+                    "y": 56.52240934977427
+                  },
+                  {
+                    "x": 150,
+                    "y": 35
+                  },
+                  {
+                    "x": 157.6536686473018,
+                    "y": 56.522409349774264
+                  },
+                  {
+                    "x": 178.2842712474619,
+                    "y": 46.71572875253809
+                  },
+                  {
+                    "x": 168.47759065022572,
+                    "y": 67.34633135269819
+                  },
+                  {
+                    "x": 190,
+                    "y": 75
+                  }
+                ]
+              }
+            ]
+          },
+          "polygon": {
+            "points": [
+              {
+                "x": 168.47759065022572,
+                "y": 67.34633135269819
+              },
+              {
+                "x": 178.2842712474619,
+                "y": 46.71572875253809
+              },
+              {
+                "x": 157.6536686473018,
+                "y": 56.522409349774264
+              },
+              {
+                "x": 150,
+                "y": 35
+              },
+              {
+                "x": 142.3463313526982,
+                "y": 56.52240934977427
+              },
+              {
+                "x": 121.7157287525381,
+                "y": 46.7157287525381
+              },
+              {
+                "x": 131.52240934977425,
+                "y": 67.3463313526982
+              },
+              {
+                "x": 110,
+                "y": 75
+              },
+              {
+                "x": 131.52240934977425,
+                "y": 82.6536686473018
+              },
+              {
+                "x": 121.7157287525381,
+                "y": 103.2842712474619
+              },
+              {
+                "x": 142.3463313526982,
+                "y": 93.47759065022574
+              },
+              {
+                "x": 150,
+                "y": 115
+              },
+              {
+                "x": 157.6536686473018,
+                "y": 93.47759065022574
+              },
+              {
+                "x": 178.2842712474619,
+                "y": 103.2842712474619
+              },
+              {
+                "x": 168.47759065022575,
+                "y": 82.6536686473018
+              },
+              {
+                "x": 190,
+                "y": 75
+              }
+            ]
+          },
+          "role": "hole",
+          "depth": 1,
+          "parentId": "R0"
+        }
+      ],
+      "isImported": false,
+      "vinylRegions": [],
+      "showVinylMapping": false,
+      "currentView": "p6",
+      "profiles": {
+        "P6": {
+          "glassOffset": 2,
+          "backingOffset": 2,
+          "chamferLength": 10,
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished"
+        },
+        "P8": {
+          "glassOffset": 3,
+          "backingOffset": 3,
+          "chamferLength": 10,
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished"
+        }
+      },
+      "activeProfile": "P6"
+    },
+    "box": {
+      "glassMachining": {
+        "contract": "through-profile-and-rebate-v1",
+        "rebateDepthMm": 1,
+        "rebateFace": "unresolved",
+        "confirmation": "unconfirmed"
+      },
+      "glassRouterBitDiameter": 3,
+      "glassRouterLinkedToChamfer": true,
+      "backingRouterBitDiameter": 3,
+      "materialThickness": 4,
+      "cutDepth": 0.2,
+      "isCutDepthThrough": true,
+      "attachmentTrimCutDepth": 0.5,
+      "isAttachmentTrimCutDepthHalf": true,
+      "attachmentTrimRouterBitDiameter": 3,
+      "glassType": "Opal",
+      "customGlassType": "",
+      "customMaterialColor": "",
+      "materialColor": "White",
+      "workArea": "default",
+      "sideDepth": 100,
+      "sideThickness": 1,
+      "frameFlange": 15,
+      "frameHoleSpacing": 50,
+      "rearFrameInset": 20,
+      "rearFrameProfileWidth": 30,
+      "rearFrameHoleSpacing": 200,
+      "rearFrameEdgeClearance": 20,
+      "manualRearFrameLines": [],
+      "lighting": {
+        "schemaVersion": 1,
+        "enabled": false,
+        "policyVersion": "auto-geometric-2026-10-05.1",
+        "product": {
+          "id": "k-mini3",
+          "version": "2026-10-05.1",
+          "name": "Mini3 white 6500K — draft",
+          "body": {
+            "length": 27,
+            "width": 9,
+            "height": 8
+          },
+          "voltage": 12,
+          "nominalW": 0.4,
+          "factoryLinkMm": null,
+          "factoryPitchMm": 75,
+          "source": {
+            "url": "https://www.kaisenelectric.com/images/Userfiles/Downloads/Catalogues/LED_MODULES_CATALOG.pdf",
+            "page": "35"
+          }
+        },
+        "distribution": "auto",
+        "connection": "auto",
+        "densityMode": "auto",
+        "factor": 1,
+        "qx": 1,
+        "qy": 1,
+        "manualSpacing": null,
+        "angle": null,
+        "totalCount": null,
+        "componentCounts": {},
+        "reserveMm": 2,
+        "gapMm": 2,
+        "faceRecipe": "unknown",
+        "confirmedSourceDepthMm": null,
+        "opticalGapMm": null,
+        "surfaceGapMm": null,
+        "stack": {
+          "faceInnerZMm": null,
+          "mountZMm": null,
+          "emissionOriginMm": null,
+          "authority": null
+        },
+        "unitsConfirmed": false,
+        "physicalData": null,
+        "brightness": null,
+        "modules": [],
+        "tombstones": [],
+        "excludedSeatKeys": [],
+        "strands": [],
+        "strandCount": null,
+        "entries": [],
+        "members": [],
+        "source": {
+          "id": null,
+          "voltage": null,
+          "permissibleW": null,
+          "permissibleA": null,
+          "applicableCapsW": [],
+          "reserveFraction": 0,
+          "location": "external",
+          "envelope": null,
+          "authority": null
+        },
+        "stockSide": "front-interior",
+        "stockSideConfirmed": false,
+        "authoredCurves": [],
+        "acceptedDigest": null,
+        "nextModuleId": 1
+      },
+      "lightingPreview": {
+        "version": 1,
+        "visible": false,
+        "color": "#30343b",
+        "opticalGapMm": null
+      },
+      "ledEngraving": {
+        "enabled": false,
+        "face": "inner-mounting",
+        "faceConfirmed": false
+      },
+      "backingEntries": {
+        "enabled": false,
+        "holes": []
+      },
+      "installation": {
+        "routes": [],
+        "componentMarks": []
+      },
+      "backingDrainage": {
+        "enabled": false,
+        "installationDownDeg": null,
+        "cutouts": []
+      },
+      "shop": {
+        "orderQuantity": null,
+        "materials": [],
+        "finishes": [],
+        "manualQuantities": [],
+        "packing": []
+      },
+      "cornerTreatment": {
+        "kind": "chamfer",
+        "radiusMm": 1
+      },
+      "glassRelation": "fixed-finished",
+      "chamferLength": 3,
+      "boxWidth": 500,
+      "boxHeight": 300
+    }
+  }
+}

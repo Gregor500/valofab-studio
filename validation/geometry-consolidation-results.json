@@ -1,0 +1,5 @@
+{
+  "cases": 14,
+  "failures": 0,
+  "change": "Removed unused original external-parser expansion receipt fields; native importer allocation and structural admission unchanged."
+}

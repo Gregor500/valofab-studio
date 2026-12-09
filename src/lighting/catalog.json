@@ -1,0 +1,191 @@
+{
+  "products": [
+    {
+      "id": "k-mini3",
+      "version": "2026-10-05.1",
+      "name": "Mini3 white 6500K — draft",
+      "body": {
+        "length": 27,
+        "width": 9,
+        "height": 8
+      },
+      "voltage": 12,
+      "nominalW": 0.4,
+      "factoryLinkMm": null,
+      "factoryPitchMm": 75,
+      "source": {
+        "url": "https://www.kaisenelectric.com/images/Userfiles/Downloads/Catalogues/LED_MODULES_CATALOG.pdf",
+        "page": "35"
+      }
+    },
+    {
+      "id": "k-tnmax1-24v",
+      "version": "2026-10-05.1",
+      "name": "Teleline TNMAX1 24V white 6500K — draft",
+      "body": {
+        "length": 36,
+        "width": 19,
+        "height": 8.1
+      },
+      "voltage": 24,
+      "nominalW": 0.5,
+      "factoryLinkMm": null,
+      "factoryPitchMm": 150,
+      "source": {
+        "url": "https://www.kaisenelectric.com/teleline-tnmax1-24v",
+        "page": "Product specifications; body dimensions from supplied manufacturer drawing"
+      },
+      "beamAngleDeg": 175,
+      "nominalLm": 75
+    },
+    {
+      "id": "k-t0",
+      "version": "2026-10-05.1",
+      "name": "Teleline T0 white 6500K — draft",
+      "body": {
+        "length": 42,
+        "width": 21,
+        "height": 7
+      },
+      "voltage": 12,
+      "nominalW": 0.5,
+      "factoryLinkMm": null,
+      "factoryPitchMm": 180,
+      "source": {
+        "url": "https://www.kaisenelectric.com/images/Userfiles/Downloads/Catalogues/LED_MODULES_CATALOG.pdf",
+        "page": "6"
+      }
+    },
+    {
+      "id": "v5-mini",
+      "version": "2026-10-05.1",
+      "name": "701269-6W121VL5-MB",
+      "body": {
+        "length": 33,
+        "width": 18.8,
+        "height": 8.88
+      },
+      "voltage": 12,
+      "nominalW": 0.375,
+      "factoryLinkMm": 115.5,
+      "factoryPitchMm": 151.5,
+      "source": {
+        "url": "https://sloanled.com/downloads/SpecSheet-VL5-Global.pdf",
+        "page": "1–3"
+      }
+    },
+    {
+      "id": "v5-standard",
+      "version": "2026-10-05.1",
+      "name": "701269-6W242VL5-MB",
+      "body": {
+        "length": 51.5,
+        "width": 18.8,
+        "height": 8.88
+      },
+      "voltage": 24,
+      "nominalW": 0.75,
+      "factoryLinkMm": 194.5,
+      "factoryPitchMm": 250,
+      "source": {
+        "url": "https://sloanled.com/downloads/SpecSheet-VL5-Global.pdf",
+        "page": "1–3"
+      }
+    },
+    {
+      "id": "v5-ho",
+      "version": "2026-10-05.1",
+      "name": "701269-6W244VL5-MB",
+      "body": {
+        "length": 99,
+        "width": 18.8,
+        "height": 8.88
+      },
+      "voltage": 24,
+      "nominalW": 1.5,
+      "factoryLinkMm": 377.2,
+      "factoryPitchMm": 476.2,
+      "source": {
+        "url": "https://sloanled.com/downloads/SpecSheet-VL5-Global.pdf",
+        "page": "1–3"
+      }
+    }
+  ],
+  "metricProducts": [
+    {
+      "id": "TN1",
+      "revision": "kaisen-2026-10-12",
+      "name": "TELELINE TN1 12V",
+      "body": {
+        "length": 36,
+        "width": 19,
+        "height": 8.1
+      },
+      "voltage": 12,
+      "nominalW": 0.6,
+      "nominalLm": 66,
+      "beamAngleDeg": 175,
+      "factoryPitchMm": 150,
+      "guide": {
+        "kind": "ratio",
+        "minDepthMm": 30,
+        "maxDepthMm": 60,
+        "ratio": 3
+      },
+      "singleFeedMax": 40,
+      "bothEndFeedMax": 80,
+      "sources": [
+        "https://www.kaisenelectric.com/teleline-tn1-12v",
+        "https://www.kaisenelectric.com/images/Userfiles/Downloads/Modules/Teleline/TN1_12V.pdf",
+        "https://www.kaisenelectric.com/images/Userfiles/Downloads/Modules/Teleline/TN_brochure_new.pdf"
+      ],
+      "overrides": []
+    },
+    {
+      "id": "TN3",
+      "revision": "kaisen-2026-10-12",
+      "name": "TELELINE TN3 12V",
+      "body": {
+        "length": 79,
+        "width": 19,
+        "height": 8.1
+      },
+      "voltage": 12,
+      "nominalW": 1.8,
+      "nominalLm": 198,
+      "beamAngleDeg": 175,
+      "factoryPitchMm": 310,
+      "guide": {
+        "kind": "table",
+        "minDepthMm": 80,
+        "maxDepthMm": 120,
+        "rows": [
+          {
+            "depthMm": 80,
+            "pitchMm": 240
+          },
+          {
+            "depthMm": 90,
+            "pitchMm": 270
+          },
+          {
+            "depthMm": 100,
+            "pitchMm": 300
+          },
+          {
+            "depthMm": 120,
+            "pitchMm": 300
+          }
+        ]
+      },
+      "singleFeedMax": 30,
+      "bothEndFeedMax": 60,
+      "sources": [
+        "https://www.kaisenelectric.com/teleline-tn3-12v",
+        "https://www.kaisenelectric.com/images/Userfiles/Downloads/Modules/TN3_12V.pdf",
+        "https://www.kaisenelectric.com/images/Userfiles/Downloads/Modules/Teleline/TN_brochure_new.pdf"
+      ],
+      "overrides": []
+    }
+  ]
+}

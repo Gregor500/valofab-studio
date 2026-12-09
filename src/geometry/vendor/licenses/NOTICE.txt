@@ -1,0 +1,18 @@
+Lightbox native curve kernel
+
+This distribution contains a custom single-threaded WebAssembly build of Open
+CASCADE Technology through libcascade 3.1.0. OCCT and libcascade are licensed
+under GNU LGPL version 2.1 with the Open CASCADE exception. The adjacent license
+files contain the terms. The Emscripten allocator mimalloc uses the MIT license.
+No customer drawings, fonts or third-party CAD data are included.
+
+Corresponding source and build instructions:
+https://github.com/Gregor500/Lighbox-app_V4 (apps/editor/native-kernel/)
+https://github.com/taucad/opencascade.js/tree/341fa789f49ce73db76a0209d89ae518cc64a52d
+https://github.com/Open-Cascade-SAS/OCCT/tree/b8f597c677811d1f9f4d8a97f5ae2825c0353a42
+
+The custom configuration, pinned source/toolchain/container identities and artifact
+hashes are in apps/editor/native-kernel/receipt.json. The glue and WASM remain
+separate replaceable assets; they are not embedded in proprietary source or a
+saved job. This is a development handoff. Merge, deployment and manufacturing
+qualification remain separate from implementation and testing.

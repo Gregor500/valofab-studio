@@ -1,0 +1,554 @@
+{
+  "workspaces": [
+    {
+      "value": "centres",
+      "label": "LED centres"
+    },
+    {
+      "value": "modules",
+      "label": "Physical LED modules"
+    }
+  ],
+  "source": [
+    {
+      "key": "id",
+      "label": "Power source ID",
+      "type": "text",
+      "nullable": true
+    },
+    {
+      "key": "authority",
+      "label": "Rating source / reference",
+      "type": "text",
+      "nullable": true
+    },
+    {
+      "key": "voltage",
+      "label": "Voltage",
+      "unit": "V",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "permissibleW",
+      "label": "Permissible power",
+      "unit": "W",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "permissibleA",
+      "label": "Permissible current",
+      "unit": "A",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "location",
+      "label": "Supply location",
+      "type": "select",
+      "options": [
+        "internal",
+        "external"
+      ]
+    }
+  ],
+  "wirePoint": [
+    {
+      "key": "x",
+      "label": "Entry X"
+    },
+    {
+      "key": "y",
+      "label": "Entry Y"
+    }
+  ],
+  "wireLimits": [
+    {
+      "key": "maxLinkMm",
+      "label": "Maximum link",
+      "min": 1,
+      "nullable": true
+    },
+    {
+      "key": "maxStrandMm",
+      "label": "Maximum strand",
+      "min": 1,
+      "nullable": true
+    },
+    {
+      "key": "maxModulesPerStrand",
+      "label": "Modules per strand",
+      "min": 1,
+      "step": 1,
+      "unit": "",
+      "nullable": true
+    }
+  ],
+  "influenceModels": [
+    {
+      "value": 1,
+      "label": "v1 · fixed 30 mm support"
+    },
+    {
+      "value": 2,
+      "label": "v2 · relative influence field"
+    },
+    {
+      "value": 3,
+      "label": "v3 · pitch-linked dots"
+    }
+  ],
+  "methods": [
+    {
+      "value": "legacy",
+      "label": "Classic coverage layout"
+    },
+    {
+      "value": "chains",
+      "label": "Fixed-pitch manufacturer chains"
+    },
+    {
+      "value": "adaptive",
+      "label": "Adaptive manufacturer layout"
+    }
+  ],
+  "legacy": [
+    {
+      "key": "densityMode",
+      "label": "Density",
+      "type": "select",
+      "options": [
+        "auto",
+        "manual",
+        "source-provisional",
+        "common-spec"
+      ]
+    },
+    {
+      "key": "reserveMm",
+      "label": "Edge reserve",
+      "min": 0
+    },
+    {
+      "key": "gapMm",
+      "label": "Module gap",
+      "min": 0
+    },
+    {
+      "key": "angle",
+      "label": "Row angle · blank is Auto",
+      "min": -360,
+      "max": 360,
+      "nullable": true,
+      "unit": "°"
+    }
+  ],
+  "spacing": [
+    {
+      "key": "alongMm",
+      "label": "Along pitch",
+      "min": 0.00001
+    },
+    {
+      "key": "crossMm",
+      "label": "Across pitch",
+      "min": 0.00001
+    }
+  ],
+  "density": [
+    {
+      "key": "factor",
+      "label": "Density factor",
+      "min": 0.00001,
+      "unit": "×"
+    },
+    {
+      "key": "qx",
+      "label": "Along factor",
+      "min": 0.00001,
+      "unit": "×"
+    },
+    {
+      "key": "qy",
+      "label": "Across factor",
+      "min": 0.00001,
+      "unit": "×"
+    },
+    {
+      "key": "opticalGapMm",
+      "label": "Measured optical gap",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "surfaceGapMm",
+      "label": "Surface gap",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "faceRecipe",
+      "label": "Face recipe",
+      "type": "text"
+    },
+    {
+      "key": "distribution",
+      "label": "Distribution",
+      "type": "select",
+      "options": [
+        "auto",
+        "manual",
+        "authored-curve"
+      ]
+    },
+    {
+      "key": "connection",
+      "label": "Connection",
+      "type": "select",
+      "options": [
+        "auto",
+        "manual"
+      ]
+    },
+    {
+      "key": "totalCount",
+      "label": "Total count override",
+      "min": 0,
+      "max": 50000,
+      "step": 1,
+      "nullable": true,
+      "unit": ""
+    },
+    {
+      "key": "strandCount",
+      "label": "Strand count override",
+      "min": 0,
+      "max": 10000,
+      "step": 1,
+      "nullable": true,
+      "unit": ""
+    }
+  ],
+  "stack": [
+    {
+      "key": "faceInnerZMm",
+      "label": "Face INNER Z",
+      "nullable": true
+    },
+    {
+      "key": "mountZMm",
+      "label": "Mount Z",
+      "nullable": true
+    },
+    {
+      "key": "emissionOriginMm",
+      "label": "Emission origin Z",
+      "nullable": true
+    },
+    {
+      "key": "authority",
+      "label": "Stack source",
+      "type": "text",
+      "nullable": true
+    }
+  ],
+  "brightness": [
+    {
+      "key": "fluxLm",
+      "label": "Flux",
+      "unit": "lm",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "transmission",
+      "label": "Transmission",
+      "unit": "",
+      "min": 0.00001,
+      "max": 1,
+      "nullable": true
+    },
+    {
+      "key": "utilization",
+      "label": "Utilization",
+      "unit": "",
+      "min": 0.00001,
+      "max": 1,
+      "nullable": true
+    },
+    {
+      "key": "targetCdM2",
+      "label": "Assumed luminance target",
+      "unit": "cd/m²",
+      "min": 0.00001,
+      "nullable": true
+    }
+  ],
+  "adaptive": [
+    {
+      "key": "target",
+      "label": "Preferred path target · blank is Auto",
+      "min": 1,
+      "nullable": true,
+      "max": 2000
+    },
+    {
+      "key": "edge",
+      "label": "Body edge clearance · blank is Auto",
+      "min": 0,
+      "nullable": true,
+      "max": 2000
+    },
+    {
+      "key": "gap",
+      "label": "Global body gap · blank is Auto",
+      "min": 0,
+      "nullable": true,
+      "max": 2000
+    }
+  ],
+  "mounting": [
+    {
+      "key": "x",
+      "label": "Local X",
+      "nullable": true
+    },
+    {
+      "key": "y",
+      "label": "Local Y",
+      "nullable": true
+    },
+    {
+      "key": "diameterMm",
+      "label": "Hole diameter",
+      "min": 0.001,
+      "nullable": true
+    },
+    {
+      "key": "installationDiameterMm",
+      "label": "Installation envelope",
+      "min": 0.001,
+      "nullable": true
+    },
+    {
+      "key": "interfaceDiameterMm",
+      "label": "Attachment interface",
+      "min": 0.001,
+      "nullable": true
+    },
+    {
+      "key": "edgeClearanceMm",
+      "label": "Edge clearance",
+      "min": 0,
+      "nullable": true
+    },
+    {
+      "key": "minWallMm",
+      "label": "Minimum wall",
+      "min": 0,
+      "nullable": true
+    },
+    {
+      "key": "peerClearanceMm",
+      "label": "Peer clearance",
+      "min": 0,
+      "nullable": true
+    }
+  ],
+  "cable": [
+    {
+      "key": "x",
+      "label": "X",
+      "nullable": true
+    },
+    {
+      "key": "y",
+      "label": "Y",
+      "nullable": true
+    },
+    {
+      "key": "diameterMm",
+      "label": "Hole diameter",
+      "min": 0.001,
+      "nullable": true
+    },
+    {
+      "key": "clearanceMm",
+      "label": "Clearance",
+      "min": 0,
+      "nullable": true
+    },
+    {
+      "key": "installationDiameterMm",
+      "label": "Installation envelope",
+      "min": 0.001,
+      "nullable": true
+    }
+  ],
+  "xy": [
+    {
+      "key": "x",
+      "label": "X"
+    },
+    {
+      "key": "y",
+      "label": "Y"
+    }
+  ],
+  "label": [
+    {
+      "key": "label",
+      "label": "Reference label",
+      "type": "text"
+    }
+  ],
+  "authority": [
+    {
+      "key": "authority",
+      "label": "Permission source",
+      "type": "text"
+    }
+  ],
+  "entryAnchor": [
+    {
+      "key": "sourceT",
+      "label": "Member parameter",
+      "unit": "",
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "sectionFace",
+      "label": "Section face",
+      "type": "text",
+      "nullable": true
+    },
+    {
+      "key": "z",
+      "label": "Entry Z",
+      "nullable": true
+    },
+    {
+      "key": "glandAuthority",
+      "label": "Gland source",
+      "type": "text",
+      "nullable": true
+    }
+  ],
+  "equipment": [
+    {
+      "key": "x",
+      "label": "X",
+      "nullable": true
+    },
+    {
+      "key": "y",
+      "label": "Y",
+      "nullable": true
+    },
+    {
+      "key": "widthMm",
+      "label": "Envelope width",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "heightMm",
+      "label": "Envelope height",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "label",
+      "label": "Equipment label",
+      "type": "text"
+    }
+  ],
+  "sourceEnvelope": [
+    {
+      "key": "x",
+      "label": "Source X",
+      "nullable": true
+    },
+    {
+      "key": "y",
+      "label": "Source Y",
+      "nullable": true
+    },
+    {
+      "key": "width",
+      "label": "Source width",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "height",
+      "label": "Source height",
+      "min": 0.00001,
+      "nullable": true
+    }
+  ],
+  "customProduct": [
+    {
+      "key": "name",
+      "label": "Product copy name",
+      "type": "text"
+    },
+    {
+      "key": "voltage",
+      "label": "Assumed voltage",
+      "min": 0.00001,
+      "max": 1000000,
+      "nullable": true
+    },
+    {
+      "key": "nominalW",
+      "label": "Assumed nominal power",
+      "min": 0.00001,
+      "max": 1000000,
+      "nullable": true
+    },
+    {
+      "key": "nominalLm",
+      "label": "Assumed nominal lumens",
+      "min": 0.00001,
+      "max": 1000000,
+      "nullable": true
+    },
+    {
+      "key": "beamAngleDeg",
+      "label": "Assumed full beam angle",
+      "min": 1,
+      "max": 179,
+      "nullable": true
+    },
+    {
+      "key": "factoryPitchMm",
+      "label": "Assumed factory pitch",
+      "min": 0.00001,
+      "max": 1000000,
+      "nullable": true
+    }
+  ],
+  "productBody": [
+    {
+      "key": "length",
+      "label": "Body length",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "width",
+      "label": "Body width",
+      "min": 0.00001,
+      "nullable": true
+    },
+    {
+      "key": "height",
+      "label": "Body height",
+      "min": 0.00001,
+      "nullable": true
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "format": "valofab-independent-browser-cad-audit-v2",
+  "generatedAt": "2026-12-09T21:57:12.116159+00:00",
+  "reader": "ezdxf 1.4.5",
+  "archiveReader": "Python zipfile CRC and SHA-256 independent readback",
+  "sourceBaseline": "9e3c74085817d3db7f39ca7f6e58b936cfe630d8",
+  "buildManifestSha256": "0aaf57a220e6705062fcd2fbd04c2cd8c71962369bed0885c74f99fd42084c47",
+  "archives": [
+    {
+      "file": "offline-nurbs.zip",
+      "sha256": "48c394fefa4c6296f4578d744e319a235fcecdb1ea476d2fa7f13d96d22be8d7",
+      "bytes": 50235,
+      "members": 7,
+      "dxfMembers": 3,
+      "totalMemberBytes": 49359,
+      "crc": "passed",
+      "compression": "STORE",
+      "manifestHashAndSizeChecks": 6,
+      "manifestInventoryExact": true,
+      "portableWorkArea": "default",
+      "deliveryReceiptChecks": 3
+    },
+    {
+      "file": "ordinary-box.zip",
+      "sha256": "e0bd32cf8cad8174badaae0c317c8faa8b07af33ee4639084bc8cf8a0c9c594e",
+      "bytes": 29678,
+      "members": 7,
+      "dxfMembers": 3,
+      "totalMemberBytes": 28826,
+      "crc": "passed",
+      "compression": "STORE",
+      "manifestHashAndSizeChecks": 6,
+      "manifestInventoryExact": true,
+      "portableWorkArea": "default",
+      "deliveryReceiptChecks": 3
+    },
+    {
+      "file": "work-area.zip",
+      "sha256": "ff12aeec8b961b8e567572e6619db20eeb4ca3b48032c9fb7b0e2ea054846dde",
+      "bytes": 43825,
+      "members": 9,
+      "dxfMembers": 5,
+      "totalMemberBytes": 42605,
+      "crc": "passed",
+      "compression": "STORE",
+      "manifestHashAndSizeChecks": 8,
+      "manifestInventoryExact": true,
+      "portableWorkArea": "2500x1250",
+      "deliveryReceiptChecks": 5
+    }
+  ],
+  "files": [
+    {
+      "archive": "offline-nurbs.zip",
+      "file": "Offline NURBS_glass.dxf",
+      "sha256": "c4ac07136c475cedcde631ecf9c7feb92b9ccf5721bc9672333710131409d13d",
+      "bytes": 2434,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 3,
+      "geometryEntityTypes": {
+        "SPLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "offline-nurbs.zip",
+      "file": "Offline NURBS_backing.dxf",
+      "sha256": "d848cb5f862c517e1e04a8fde03570258f744b846bb04d00e06948318e4a5529",
+      "bytes": 3764,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 3,
+      "geometryEntityTypes": {
+        "SPLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "offline-nurbs.zip",
+      "file": "Offline NURBS_vinyl.dxf",
+      "sha256": "f110221b333b47f9903e5df52b35db01ee063e4ab48017b48e80aaa896ac57b8",
+      "bytes": 2235,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 2,
+      "geometryEntityTypes": {
+        "SPLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "ordinary-box.zip",
+      "file": "Browser Box_glass.dxf",
+      "sha256": "b3f6ebd3870fd34bf1a674f3634597eb59054ea08b5aebc5fac998f439d0cb98",
+      "bytes": 2682,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 5,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 2
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "ordinary-box.zip",
+      "file": "Browser Box_backing.dxf",
+      "sha256": "160631515e558acada1bef0b35cfc27ece342e34fb8a6bccb7c223b962c5f205",
+      "bytes": 2181,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 3,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "ordinary-box.zip",
+      "file": "Browser Box_vinyl.dxf",
+      "sha256": "5c4974018cf99509d7bae05a10eb4809a9228d3da8080bd6dea0c7290df24092",
+      "bytes": 1984,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 2,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": false,
+        "count": 0
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "work-area.zip",
+      "file": "Browser Work Area_glass.dxf",
+      "sha256": "8f4286239d290b0dd00354e6d4e8721a768a94fa5f16e1db9611720d6c9a72c5",
+      "bytes": 3416,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 10,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1,
+        "LINE": 4
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": true,
+        "count": 1,
+        "widthMm": 2500.0,
+        "heightMm": 1250.0,
+        "centreCadMm": [
+          -250.0,
+          150.0
+        ],
+        "geometryCentreCadMm": [
+          -250.0,
+          150.0
+        ],
+        "closed": true,
+        "noncutExclusionNote": true
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "work-area.zip",
+      "file": "Browser Work Area_backing.dxf",
+      "sha256": "752e31dd1d4b4e8850e7b1ace81beec3acbf127536a5ca86b3b892ffa8c98358",
+      "bytes": 2895,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 8,
+      "geometryEntityTypes": {
+        "LINE": 4
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": true,
+        "count": 1,
+        "widthMm": 2500.0,
+        "heightMm": 1250.0,
+        "centreCadMm": [
+          250.0,
+          150.0
+        ],
+        "geometryCentreCadMm": [
+          250.0,
+          150.0
+        ],
+        "closed": true,
+        "noncutExclusionNote": true
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "work-area.zip",
+      "file": "Browser Work Area_vinyl.dxf",
+      "sha256": "0cc94bed869371b5aef069651ba0a3097fe9d47256cc9462a1ab98cf96703fb5",
+      "bytes": 2495,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 4,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": true,
+        "count": 1,
+        "widthMm": 2500.0,
+        "heightMm": 1250.0,
+        "centreCadMm": [
+          250.0,
+          150.0
+        ],
+        "geometryCentreCadMm": [
+          250.0,
+          150.0
+        ],
+        "closed": true,
+        "noncutExclusionNote": true
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "work-area.zip",
+      "file": "Browser Work Area_supports.dxf",
+      "sha256": "a9442d9f98c114433e7a5309c662788229ec19997ad34c1cb32bfd803b570307",
+      "bytes": 2762,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 5,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1,
+        "LINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": true,
+        "count": 1,
+        "widthMm": 2500.0,
+        "heightMm": 1250.0,
+        "centreCadMm": [
+          250.0,
+          -150.0
+        ],
+        "geometryCentreCadMm": [
+          250.0,
+          -150.0
+        ],
+        "closed": true,
+        "noncutExclusionNote": true
+      },
+      "manufacturingInfoOutside": true
+    },
+    {
+      "archive": "work-area.zip",
+      "file": "Browser Work Area_vinyl-color-1-FF0000.dxf",
+      "sha256": "caa785199ff5d4162e7aa2fb4155d1c27b717ffafa6b966f66a12eb036e8d48f",
+      "bytes": 2641,
+      "errors": 0,
+      "repairs": 0,
+      "errorDetails": [],
+      "repairDetails": [],
+      "entities": 5,
+      "geometryEntityTypes": {
+        "LWPOLYLINE": 1
+      },
+      "units": 4,
+      "version": "AC1021",
+      "workArea": {
+        "expected": true,
+        "count": 1,
+        "widthMm": 2500.0,
+        "heightMm": 1250.0,
+        "centreCadMm": [
+          250.0,
+          150.0
+        ],
+        "geometryCentreCadMm": [
+          250.0,
+          150.0
+        ],
+        "closed": true,
+        "noncutExclusionNote": true
+      },
+      "manufacturingInfoOutside": true
+    }
+  ],
+  "directDownloads": [
+    {
+      "file": "ordinary-box-glass.dxf",
+      "archive": "ordinary-box.zip",
+      "member": "Browser Box_glass.dxf",
+      "sha256": "b3f6ebd3870fd34bf1a674f3634597eb59054ea08b5aebc5fac998f439d0cb98",
+      "bytes": 2682,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "offline-nurbs-glass.dxf",
+      "archive": "offline-nurbs.zip",
+      "member": "Offline NURBS_glass.dxf",
+      "sha256": "c4ac07136c475cedcde631ecf9c7feb92b9ccf5721bc9672333710131409d13d",
+      "bytes": 2434,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "work-area-0.dxf",
+      "archive": "work-area.zip",
+      "member": "Browser Work Area_glass.dxf",
+      "sha256": "8f4286239d290b0dd00354e6d4e8721a768a94fa5f16e1db9611720d6c9a72c5",
+      "bytes": 3416,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "work-area-1.dxf",
+      "archive": "work-area.zip",
+      "member": "Browser Work Area_backing.dxf",
+      "sha256": "752e31dd1d4b4e8850e7b1ace81beec3acbf127536a5ca86b3b892ffa8c98358",
+      "bytes": 2895,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "work-area-2.dxf",
+      "archive": "work-area.zip",
+      "member": "Browser Work Area_vinyl.dxf",
+      "sha256": "0cc94bed869371b5aef069651ba0a3097fe9d47256cc9462a1ab98cf96703fb5",
+      "bytes": 2495,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "work-area-3.dxf",
+      "archive": "work-area.zip",
+      "member": "Browser Work Area_supports.dxf",
+      "sha256": "a9442d9f98c114433e7a5309c662788229ec19997ad34c1cb32bfd803b570307",
+      "bytes": 2762,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    },
+    {
+      "file": "work-area-4.dxf",
+      "archive": "work-area.zip",
+      "member": "Browser Work Area_vinyl-color-1-FF0000.dxf",
+      "sha256": "caa785199ff5d4162e7aa2fb4155d1c27b717ffafa6b966f66a12eb036e8d48f",
+      "bytes": 2641,
+      "byteIdentical": true,
+      "errors": 0,
+      "repairs": 0
+    }
+  ],
+  "failures": [],
+  "totals": {
+    "archives": 3,
+    "archiveMembers": 23,
+    "manifestHashesAndSizes": 20,
+    "uniqueDxfMembers": 11,
+    "directDownloads": 7,
+    "externalCadParses": 18,
+    "cadErrors": 0,
+    "cadRepairs": 0,
+    "workAreaReferences": 5,
+    "workAreaExpectedAbsent": 6,
+    "nativeSplineFiles": 3,
+    "failures": 0
+  },
+  "passed": true,
+  "scope": "Final downloaded bytes: external CAD structure, curve entity retention, coordinate/reference readback, ZIP CRC, member identity and manifest integrity. This is not a claim that every workflow in the separate 137-case catalogue was executed."
+}

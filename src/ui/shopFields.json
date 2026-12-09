@@ -1,0 +1,158 @@
+{
+  "materials": {
+    "title": "Materials",
+    "defaults": {
+      "componentId": "",
+      "role": "glass",
+      "material": null,
+      "thicknessMm": null
+    },
+    "fields": [
+      [
+        "componentId",
+        "Component",
+        "target"
+      ],
+      [
+        "role",
+        "Part",
+        "glass|backing|vinyl|rear-support|body"
+      ],
+      [
+        "material",
+        "Material",
+        "text"
+      ],
+      [
+        "thicknessMm",
+        "Thickness",
+        "mm"
+      ]
+    ]
+  },
+  "finishes": {
+    "title": "Finishes",
+    "defaults": {
+      "componentId": "",
+      "face": "outer",
+      "color": null,
+      "system": null,
+      "coats": null
+    },
+    "fields": [
+      [
+        "componentId",
+        "Component",
+        "target"
+      ],
+      [
+        "face",
+        "Face",
+        "inner|outer|edge|all"
+      ],
+      [
+        "color",
+        "Color",
+        "text"
+      ],
+      [
+        "system",
+        "System",
+        "text"
+      ],
+      [
+        "coats",
+        "Coats",
+        "number"
+      ]
+    ]
+  },
+  "manualQuantities": {
+    "title": "Additional quantities",
+    "defaults": {
+      "kind": "component",
+      "label": "",
+      "value": null,
+      "unit": "each",
+      "reason": "",
+      "sourceIds": []
+    },
+    "fields": [
+      [
+        "kind",
+        "Kind",
+        "driver|component|hook|fastener|cable|packing|other"
+      ],
+      [
+        "label",
+        "Description",
+        "text"
+      ],
+      [
+        "value",
+        "Quantity",
+        "number"
+      ],
+      [
+        "unit",
+        "Unit",
+        "each|mm|mm2|g|ml"
+      ],
+      [
+        "reason",
+        "Source / reason",
+        "text"
+      ]
+    ]
+  },
+  "packing": {
+    "title": "Packing",
+    "defaults": {
+      "label": "",
+      "parts": [],
+      "widthMm": null,
+      "heightMm": null,
+      "depthMm": null,
+      "protectionAllowanceMm": null,
+      "weightG": null,
+      "notes": ""
+    },
+    "fields": [
+      [
+        "label",
+        "Package",
+        "text"
+      ],
+      [
+        "widthMm",
+        "Width",
+        "mm"
+      ],
+      [
+        "heightMm",
+        "Height",
+        "mm"
+      ],
+      [
+        "depthMm",
+        "Depth",
+        "mm"
+      ],
+      [
+        "protectionAllowanceMm",
+        "Protection allowance",
+        "mm"
+      ],
+      [
+        "weightG",
+        "Weight",
+        "g"
+      ],
+      [
+        "notes",
+        "Notes",
+        "text"
+      ]
+    ]
+  }
+}

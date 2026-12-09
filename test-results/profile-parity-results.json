@@ -1,0 +1,15 @@
+{
+  "tests": 511,
+  "passed": 511,
+  "failed": 0,
+  "fixtures": [
+    {
+      "file": "profile_reference_fixtures.json",
+      "sha256": "a31895b51b8c4c389262235d682c5eaa9c94cc024007093593d7522ea627c630"
+    },
+    {
+      "file": "profile_edit_cases.json",
+      "sha256": "84c859abc6523cf237fc9d0ccf349f1b170650bd9c12d994c1df35c06b3c59f6"
+    }
+  ]
+}

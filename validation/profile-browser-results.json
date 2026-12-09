@@ -1,0 +1,99 @@
+{
+  "pass": 23,
+  "fail": 0,
+  "results": [
+    {
+      "name": "All 11 profiles appear in construction order",
+      "pass": true
+    },
+    {
+      "name": "Every picker option resolves and renders its physical section",
+      "pass": true
+    },
+    {
+      "name": "Inline dimensions commit exact decimal values and undo in one step",
+      "pass": true
+    },
+    {
+      "name": "Incomplete and invalid inline dimensions stay drafts until Escape",
+      "pass": true
+    },
+    {
+      "name": "Held left, centre and right references produce exact width inverse edits",
+      "pass": true
+    },
+    {
+      "name": "Held top, centre and bottom references produce exact length inverse edits",
+      "pass": true
+    },
+    {
+      "name": "Sub-4-pixel pointer movement creates no edit",
+      "pass": true
+    },
+    {
+      "name": "Valid drag commits one snapped edit and one undo restores original",
+      "pass": true
+    },
+    {
+      "name": "Part-body drag chooses the dominant free axis",
+      "pass": true
+    },
+    {
+      "name": "Invalid release discards a previously valid ghost",
+      "pass": true
+    },
+    {
+      "name": "Escape cancels an active captured gesture",
+      "pass": true
+    },
+    {
+      "name": "Lost pointer capture cancels an active gesture",
+      "pass": true
+    },
+    {
+      "name": "A pointer-cancel event cancels an active gesture",
+      "pass": true
+    },
+    {
+      "name": "Alt bypasses 5 mm snapping",
+      "pass": true
+    },
+    {
+      "name": "Keyboard movement uses selected snap and one undo",
+      "pass": true
+    },
+    {
+      "name": "Wheel zoom fixes the physical point under pointer",
+      "pass": true
+    },
+    {
+      "name": "Background pan changes camera without an authored edit",
+      "pass": true
+    },
+    {
+      "name": "Back movement preserves entered fit and moves its receiving seat",
+      "pass": true
+    },
+    {
+      "name": "Dimension b edits back fit without moving the receiving seat",
+      "pass": true
+    },
+    {
+      "name": "Glass slot origins retain C as centre reference with C1/C2 physical walls",
+      "pass": true
+    },
+    {
+      "name": "Default held references use back bottom, ring bottom and skirt right",
+      "pass": true
+    },
+    {
+      "name": "Mobile section stacks inspector and keeps dimension input usable",
+      "pass": true
+    },
+    {
+      "name": "Production page has no uncaught browser errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

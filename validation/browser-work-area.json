@@ -1,0 +1,36 @@
+{
+  "passed": 2,
+  "results": [
+    {
+      "name": "selected work area produces glass, backing, generic/color vinyl and authored support DXFs",
+      "passed": true
+    },
+    {
+      "name": "work-area browser preparation and downloads have no uncaught application errors",
+      "passed": true
+    }
+  ],
+  "archive": "work-area.zip",
+  "downloads": [
+    {
+      "file": "work-area-0.dxf",
+      "member": "Browser Work Area_glass.dxf"
+    },
+    {
+      "file": "work-area-1.dxf",
+      "member": "Browser Work Area_backing.dxf"
+    },
+    {
+      "file": "work-area-2.dxf",
+      "member": "Browser Work Area_vinyl.dxf"
+    },
+    {
+      "file": "work-area-3.dxf",
+      "member": "Browser Work Area_supports.dxf"
+    },
+    {
+      "file": "work-area-4.dxf",
+      "member": "Browser Work Area_vinyl-color-1-FF0000.dxf"
+    }
+  ]
+}

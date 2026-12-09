@@ -1,0 +1,1651 @@
+{
+  "version": 6,
+  "keys": [
+    "glassMachining",
+    "glassRouterBitDiameter",
+    "glassRouterLinkedToChamfer",
+    "backingRouterBitDiameter",
+    "materialThickness",
+    "cutDepth",
+    "isCutDepthThrough",
+    "attachmentTrimCutDepth",
+    "isAttachmentTrimCutDepthHalf",
+    "attachmentTrimRouterBitDiameter",
+    "glassType",
+    "customGlassType",
+    "customMaterialColor",
+    "materialColor",
+    "workArea",
+    "sideDepth",
+    "sideThickness",
+    "frameFlange",
+    "frameHoleSpacing",
+    "rearFrameInset",
+    "rearFrameProfileWidth",
+    "rearFrameHoleSpacing",
+    "rearFrameEdgeClearance"
+  ],
+  "letter": [
+    {
+      "id": "builtin-letter-p6",
+      "name": "P6 starting settings",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-letter-p8",
+      "name": "P8 starting settings",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P8"
+      }
+    }
+  ],
+  "box": [
+    {
+      "id": "builtin-box-standard",
+      "name": "Standard box starting settings",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    }
+  ],
+  "jointLetter": [
+    {
+      "id": "builtin-joint-letter-P00",
+      "name": "P00 · Flat plate",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "recipe": "P00",
+          "revision": 1,
+          "T_f": 3
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P6_STEP",
+      "name": "P6 · STEP · Rimless shoulder",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P6_SLOT_STRIP",
+      "name": "P6 · SLOT · Separate strip",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P6_SLOT_METAL",
+      "name": "P6 · SLOT · Direct metal",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P8",
+      "name": "P8 · Acrylic hood",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P9_INNER",
+      "name": "P9 INNER · Hood inside metal sleeve",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P9_OUTER",
+      "name": "P9 OUTER · Hood outside metal sleeve",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P01",
+      "name": "P01 · Opaque shell",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P3",
+      "name": "P3 · Halo shell",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P4",
+      "name": "P4 · Fabricated metal cap",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    },
+    {
+      "id": "builtin-joint-letter-P5",
+      "name": "P5 · Purchased trim reference",
+      "mode": "letter",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 10,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        },
+        "profiles": {
+          "P6": {
+            "glassOffset": 2,
+            "backingOffset": 2,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          },
+          "P8": {
+            "glassOffset": 3,
+            "backingOffset": 3,
+            "chamferLength": 10,
+            "cornerTreatment": {
+              "kind": "chamfer",
+              "radiusMm": 1
+            },
+            "glassRelation": "fixed-finished"
+          }
+        },
+        "activeProfile": "P6"
+      }
+    }
+  ],
+  "jointBox": [
+    {
+      "id": "builtin-joint-box-P00",
+      "name": "P00 · Flat plate",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "recipe": "P00",
+          "revision": 1,
+          "T_f": 3
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P6_STEP",
+      "name": "P6 · STEP · Rimless shoulder",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P6_SLOT_STRIP",
+      "name": "P6 · SLOT · Separate strip",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P6_SLOT_METAL",
+      "name": "P6 · SLOT · Direct metal",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P8",
+      "name": "P8 · Acrylic hood",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P9_INNER",
+      "name": "P9 INNER · Hood inside metal sleeve",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P9_OUTER",
+      "name": "P9 OUTER · Hood outside metal sleeve",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P01",
+      "name": "P01 · Opaque shell",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P3",
+      "name": "P3 · Halo shell",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P4",
+      "name": "P4 · Fabricated metal cap",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    },
+    {
+      "id": "builtin-joint-box-P5",
+      "name": "P5 · Purchased trim reference",
+      "mode": "box",
+      "origin": "built-in",
+      "settings": {
+        "glassMachining": {
+          "contract": "through-profile-and-rebate-v1",
+          "rebateDepthMm": 1,
+          "rebateFace": "unresolved",
+          "confirmation": "unconfirmed"
+        },
+        "glassRouterBitDiameter": 3,
+        "glassRouterLinkedToChamfer": true,
+        "backingRouterBitDiameter": 3,
+        "materialThickness": 4,
+        "cutDepth": 0.2,
+        "isCutDepthThrough": true,
+        "attachmentTrimCutDepth": 0.5,
+        "isAttachmentTrimCutDepthHalf": true,
+        "attachmentTrimRouterBitDiameter": 3,
+        "glassType": "Opal",
+        "customGlassType": "",
+        "customMaterialColor": "",
+        "materialColor": "White",
+        "workArea": "default",
+        "sideDepth": 100,
+        "sideThickness": 1,
+        "frameFlange": 15,
+        "frameHoleSpacing": 50,
+        "rearFrameInset": 20,
+        "rearFrameProfileWidth": 30,
+        "rearFrameHoleSpacing": 200,
+        "rearFrameEdgeClearance": 20,
+        "joint": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        },
+        "boxCorners": {
+          "cornerTreatment": {
+            "kind": "chamfer",
+            "radiusMm": 1
+          },
+          "glassRelation": "fixed-finished",
+          "chamferLength": 3
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "valofab-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compact profile-driven Valofab workspace",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/**/*.test.mjs",
+    "check:loc": "node scripts/count-lines.mjs",
+    "start": "node scripts/serve.mjs",
+    "test:profile": "node --test tests/profile/profile.test.mjs",
+    "test:browser": "node scripts/test-browser.mjs",
+    "format": "node scripts/format.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.5.0",
+    "clipper-lib": "6.4.2",
+    "dxf-parser": "1.1.2",
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "prettier": "3.10.2"
+  }
+}

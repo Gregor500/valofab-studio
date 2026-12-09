@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "name": "Future joint is retained read only and remains downloadable",
+      "pass": true
+    },
+    {
+      "name": "Explicit replacement of a future joint uses current defaults and Undo preserves future payload",
+      "pass": true
+    },
+    {
+      "name": "Standalone recovery mounts without an editor and creates no default database",
+      "pass": true
+    },
+    {
+      "name": "Classic recovery reads the bounded six snapshots and returns exact malformed text",
+      "pass": true
+    },
+    {
+      "name": "Recovery materializes only retained original bytes and saved-version snapshots",
+      "pass": true
+    },
+    {
+      "name": "Raw download preempts pending metadata and does not change retained records",
+      "pass": true
+    },
+    {
+      "name": "No uncaught errors occur in retained-joint and recovery workflows",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

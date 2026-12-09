@@ -1,0 +1,10 @@
+{
+  "cases": 774,
+  "pass": 774,
+  "failures": 0,
+  "preservedWhitelistFields": 517,
+  "historicalNativeFiles": 8,
+  "productionLinesBefore": 2085,
+  "productionLinesAfter": 860,
+  "linesSaved": 1225
+}

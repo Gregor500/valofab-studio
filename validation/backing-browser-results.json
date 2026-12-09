@@ -1,0 +1,14 @@
+{
+  "passed": 8,
+  "checks": [
+    "member gesture moves connected endpoints from pointer-down geometry and creates one local Undo",
+    "shared endpoint drag follows original constrained endpoint and attached-member semantics",
+    "Alt detachment is captured at pointer-down even when Alt is released during the gesture",
+    "crossing an unrelated endpoint does not acquire a new attachment midway",
+    "Escape discards the whole connected gesture and adds no local history",
+    "numeric endpoint changes use the same connected-geometry solver",
+    "Apply commits the complete connected frame as one global transaction and one Undo restores it",
+    "frame editing has no browser errors"
+  ],
+  "errors": []
+}

@@ -1,0 +1,12 @@
+{
+  "passed": 6,
+  "checks": [
+    "file recovery reads the actual file-app saved namespace",
+    "independent recovery downloads the exact retained job",
+    "file recovery worker extracts a saved version",
+    "recovery remains independent of the app graph",
+    "offline recovery performs no network request",
+    "offline recovery emits no browser errors"
+  ],
+  "errors": []
+}

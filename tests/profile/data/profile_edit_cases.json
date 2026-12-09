@@ -1,0 +1,4694 @@
+{
+  "sourceCommit": "e882858cbe985e89a3ed5b9f1177812682f77019",
+  "cases": [
+    {
+      "id": "same-P00-T_f",
+      "recipe": "P00",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "recipe": "P00",
+          "revision": 1,
+          "T_f": 3
+        }
+      }
+    },
+    {
+      "id": "same-P01-T_f",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-T_b",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-D",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-r",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-t_m",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-c_b",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.20000000000000018,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-b",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-z_g",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.20000000000000018,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P01-H_m",
+      "recipe": "P01",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 76.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P01"
+        }
+      }
+    },
+    {
+      "id": "same-P3-T_f",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-T_b",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-D",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-r",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-t_m",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-c_b",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.20000000000000018,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-b",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-z_g",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.20000000000000018,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-H_m",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 76.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-S",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "S",
+      "value": 20,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P3-wall_plane",
+      "recipe": "P3",
+      "operation": "editDimension",
+      "field": "wall_plane",
+      "value": 100,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "r": 2,
+          "t_m": 1.5,
+          "z_g": 0.2,
+          "recipe": "P3",
+          "S": 20
+        }
+      }
+    },
+    {
+      "id": "same-P4-T_f",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-T_b",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-D",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-r",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-t_m",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-c_b",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_b: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P4-b",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-H_m",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 76.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-v",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "v",
+      "value": 5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-H_c",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "H_c",
+      "value": 20,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-overall_depth",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "overall_depth",
+      "value": 81,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-t_c",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "t_c",
+      "value": 1,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-c_p",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "c_p",
+      "value": 0.2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P4-z_g",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "z_g: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P4-cap_body_gap",
+      "recipe": "P4",
+      "operation": "editDimension",
+      "field": "cap_body_gap",
+      "value": 2.2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P4",
+          "t_c": 1,
+          "c_p": 0.2,
+          "r": 2,
+          "z_g": 0.2
+        }
+      }
+    },
+    {
+      "id": "same-P5-T_f",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-T_b",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-D",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-r",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 1.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-t_m",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5000000000000002,
+      "result": {
+        "ok": false,
+        "reason": "t_m: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P5-c_b",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.19999999999999973,
+      "result": {
+        "ok": false,
+        "reason": "c_b: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P5-b",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.4,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-H_m",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 77,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-v",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "v",
+      "value": 5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-H_c",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "H_c",
+      "value": 20,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-overall_depth",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "overall_depth",
+      "value": 81,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-s",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "s",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-c_c",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "c_c",
+      "value": 0.19999999999999996,
+      "result": {
+        "ok": false,
+        "reason": "c_c: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P5-e_o",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "e_o",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-p_z",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "p_z",
+      "value": 1,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P5-z_0",
+      "recipe": "P5",
+      "operation": "editDimension",
+      "field": "z_0",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "v": 5,
+          "H_c": 20,
+          "recipe": "P5",
+          "s": 1.5,
+          "c_c": 0.2,
+          "e_o": 1.5,
+          "p_z": 1,
+          "z_0": 3
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-T_f",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 10,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-T_b",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-D",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-r",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-t_m",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-c_b",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.20000000000000018,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-c_f",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "c_f",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.20000000000000018,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-z_g",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.20000000000000018,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-g",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "g",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 3.7
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-h_l",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "h_l",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-d",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "d",
+      "value": 7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "d",
+            "mm": 7
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-b",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_STEP-H_m",
+      "recipe": "P6_STEP",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 76.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-T_f",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 10,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-T_b",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-D",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-t_m",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-c_b",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_b: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-r",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-b",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-d",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "d",
+      "value": 4,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-H_m",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 70,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-g",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "g",
+      "value": 4.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 4.7
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-w",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "w",
+      "value": 2.4000000000000004,
+      "result": {
+        "ok": false,
+        "reason": "w: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-c_g",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "c_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_g: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-c_z",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "c_z",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_z: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-e",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "e",
+      "value": 3.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-skin",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "skin",
+      "value": 6,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-a",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "a",
+      "value": 3.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 4.7
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-a_inner",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "a_inner",
+      "value": 5.9,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 4.7
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-t_s",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "t_s",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-c_s",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "c_s",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_s: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_STRIP-h_s",
+      "recipe": "P6_SLOT_STRIP",
+      "operation": "editDimension",
+      "field": "h_s",
+      "value": 12,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_STRIP",
+          "t_s": 2,
+          "c_s": 0.2,
+          "h_s": 12
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-T_f",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 10,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-T_b",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-D",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-t_m",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-c_b",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_b: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-r",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-b",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-d",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "d",
+      "value": 4,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-H_m",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 73.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-g",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "g",
+      "value": 2.75,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 2.75
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-w",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "w",
+      "value": 1.9000000000000001,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "w",
+            "mm": 1.9000000000000001
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-c_g",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "c_g",
+      "value": 0.19999999999999996,
+      "result": {
+        "ok": false,
+        "reason": "c_g: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-c_z",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "c_z",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_z: distinct, representable section measurements"
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-e",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "e",
+      "value": 3.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-skin",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "skin",
+      "value": 6,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-a",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "a",
+      "value": 1.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 2.75
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P6_SLOT_METAL-a_inner",
+      "recipe": "P6_SLOT_METAL",
+      "operation": "editDimension",
+      "field": "a_inner",
+      "value": 3.7,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_m": 1.5,
+          "d": 4,
+          "c_z": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 2.75
+          },
+          "width": {
+            "by": "c_g",
+            "mm": 0.2
+          },
+          "recipe": "P6_SLOT_METAL"
+        }
+      }
+    },
+    {
+      "id": "same-P8-T_f",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-T_b",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-D",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-h",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "h",
+      "value": 0,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-t_a",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "t_a",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-c_b",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_b: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P8-b",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 3.2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P8-z_g",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "z_g: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P8-H_a",
+      "recipe": "P8",
+      "operation": "editDimension",
+      "field": "H_a",
+      "value": 76.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P8",
+          "h": 0
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-T_f",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-T_b",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-D",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-h",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "h",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-t_a",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "t_a",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-c_b",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.19999999999999996,
+      "result": {
+        "ok": false,
+        "reason": "c_b: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P9_INNER-b",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-z_g",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "z_g: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P9_INNER-H_a",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "H_a",
+      "value": 20,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-t_m",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-r",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 0.3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-H_m",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 66.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-L_o",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "L_o",
+      "value": 10,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_INNER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_INNER-c_n",
+      "recipe": "P9_INNER",
+      "operation": "editDimension",
+      "field": "c_n",
+      "value": 0.19999999999999996,
+      "result": {
+        "ok": false,
+        "reason": "c_n: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P9_OUTER-T_f",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-T_b",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "T_b",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-D",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "D",
+      "value": 80,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-h",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "h",
+      "value": 2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-t_a",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "t_a",
+      "value": 3,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-c_b",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_b: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P9_OUTER-b",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "b",
+      "value": 6.9,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-z_g",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "z_g",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "z_g: Representable section distance required"
+      }
+    },
+    {
+      "id": "same-P9_OUTER-H_a",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "H_a",
+      "value": 20,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-t_m",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "t_m",
+      "value": 1.5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-r",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "r",
+      "value": 5.2,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-H_m",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "H_m",
+      "value": 66.8,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-L_o",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "L_o",
+      "value": 10,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 3,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "t_a": 3,
+          "z_g": 0.2,
+          "recipe": "P9_OUTER",
+          "h": 2,
+          "t_m": 1.5,
+          "c_n": 0.2,
+          "H_a": 20,
+          "L_o": 10
+        }
+      }
+    },
+    {
+      "id": "same-P9_OUTER-c_n",
+      "recipe": "P9_OUTER",
+      "operation": "editDimension",
+      "field": "c_n",
+      "value": 0.20000000000000018,
+      "result": {
+        "ok": false,
+        "reason": "c_n: Representable section distance required"
+      }
+    },
+    {
+      "id": "step-g-6",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editDimension",
+      "field": "g",
+      "value": 6,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "g",
+            "mm": 6
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 3,
+            "front.shoulder": 6,
+            "body.outer": 4.3,
+            "body.inner": 5.8,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 6,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "g",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 4.3,
+            "innerInset": 5.8,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 6,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 6,
+            "depth": 7,
+            "floorZ": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "step-b-5",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editDimension",
+      "field": "b",
+      "value": 5,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 1.5,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 3,
+            "front.shoulder": 3.7,
+            "body.outer": 2,
+            "body.inner": 3.5,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 5,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 2,
+            "innerInset": 3.5,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 5,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 3.7,
+            "depth": 7,
+            "floorZ": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "step-d-4",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editDimension",
+      "field": "d",
+      "value": 4,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "d",
+            "mm": 4
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 6,
+            "front.shoulder": 3.7,
+            "body.outer": 2,
+            "body.inner": 3.5,
+            "body.start": 6.2,
+            "body.end": 80,
+            "back.edge": 3.7,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "d"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 2,
+            "innerInset": 3.5,
+            "zFront": 6.2,
+            "zRear": 80,
+            "height": 73.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 3.7,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 3.7,
+            "depth": 4,
+            "floorZ": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "step-T_f-12",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editDimension",
+      "field": "T_f",
+      "value": 12,
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 12,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 1.5,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 12,
+            "front.floor": 3,
+            "front.shoulder": 3.7,
+            "body.outer": 2,
+            "body.inner": 3.5,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 3.7,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 12
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 2,
+            "innerInset": 3.5,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 3.7,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 3.7,
+            "depth": 9,
+            "floorZ": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "step-c_b--0.1",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editDimension",
+      "field": "c_b",
+      "value": -0.1,
+      "result": {
+        "ok": false,
+        "reason": "c_b: finite and >= 0"
+      },
+      "derived": null
+    },
+    {
+      "id": "body-width-anchor-0",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editPart",
+      "edit": {
+        "part": "body",
+        "axis": "u",
+        "kind": "size",
+        "anchor": 0,
+        "value": 2
+      },
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 2,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 2
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 3,
+            "front.shoulder": 4.2,
+            "body.outer": 2,
+            "body.inner": 4,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 4.2,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 2,
+            "innerInset": 4,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 4.2,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 4.2,
+            "depth": 7,
+            "floorZ": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "body-width-anchor-0.5",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editPart",
+      "edit": {
+        "part": "body",
+        "axis": "u",
+        "kind": "size",
+        "anchor": 0.5,
+        "value": 2
+      },
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 2,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 1.75
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 3,
+            "front.shoulder": 3.95,
+            "body.outer": 1.75,
+            "body.inner": 3.75,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 3.95,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 1.75,
+            "innerInset": 3.75,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 3.95,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 3.95,
+            "depth": 7,
+            "floorZ": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "body-width-anchor-1",
+      "input": {
+        "revision": 1,
+        "T_f": 10,
+        "T_b": 3,
+        "D": 80,
+        "c_b": 0.2,
+        "recipe": "P6_STEP",
+        "t_m": 1.5,
+        "c_f": 0.2,
+        "z_g": 0.2,
+        "radial": {
+          "by": "r",
+          "mm": 2
+        },
+        "axial": {
+          "by": "h_l",
+          "mm": 3
+        }
+      },
+      "operation": "editPart",
+      "edit": {
+        "part": "body",
+        "axis": "u",
+        "kind": "size",
+        "anchor": 1,
+        "value": 2
+      },
+      "result": {
+        "ok": true,
+        "intent": {
+          "revision": 1,
+          "T_f": 10,
+          "T_b": 3,
+          "D": 80,
+          "c_b": 0.2,
+          "recipe": "P6_STEP",
+          "t_m": 2,
+          "c_f": 0.2,
+          "z_g": 0.2,
+          "radial": {
+            "by": "r",
+            "mm": 1.5
+          },
+          "axial": {
+            "by": "h_l",
+            "mm": 3
+          }
+        }
+      },
+      "derived": {
+        "section": {
+          "recipe": "P6_STEP",
+          "datum": {
+            "cut": "F=C(0)",
+            "u": "material-inward",
+            "z": "rearward",
+            "units": "mm"
+          },
+          "surfaces": {
+            "front.cut": 0,
+            "front.visible": 0,
+            "front.rear": 10,
+            "front.floor": 3,
+            "front.shoulder": 3.7,
+            "body.outer": 1.5,
+            "body.inner": 3.5,
+            "body.start": 3.2,
+            "body.end": 80,
+            "back.edge": 3.7,
+            "back.front": 77,
+            "back.rear": 80
+          },
+          "parts": {
+            "front": [
+              "front.cut",
+              "front.visible",
+              "front.rear",
+              "front.floor",
+              "front.shoulder"
+            ],
+            "body": [
+              "body.outer",
+              "body.inner",
+              "body.start",
+              "body.end"
+            ],
+            "back": [
+              "back.edge",
+              "back.front",
+              "back.rear"
+            ]
+          },
+          "dimensions": {
+            "T_f": [
+              "z",
+              "front.visible",
+              "front.rear"
+            ],
+            "T_b": [
+              "z",
+              "back.front",
+              "back.rear"
+            ],
+            "D": [
+              "z",
+              "front.visible",
+              "back.rear"
+            ],
+            "r": [
+              "u",
+              "front.cut",
+              "body.outer"
+            ],
+            "t_m": [
+              "u",
+              "body.outer",
+              "body.inner"
+            ],
+            "c_b": [
+              "u",
+              "body.inner",
+              "back.edge"
+            ],
+            "c_f": [
+              "u",
+              "body.inner",
+              "front.shoulder"
+            ],
+            "z_g": [
+              "z",
+              "front.floor",
+              "body.start"
+            ],
+            "g": [
+              "u",
+              "front.cut",
+              "front.shoulder"
+            ],
+            "h_l": [
+              "z",
+              "front.visible",
+              "front.floor"
+            ],
+            "d": [
+              "z",
+              "front.floor",
+              "front.rear"
+            ],
+            "b": [
+              "u",
+              "front.cut",
+              "back.edge"
+            ],
+            "H_m": [
+              "z",
+              "body.start",
+              "body.end"
+            ]
+          },
+          "radialDriver": "r",
+          "axialDriver": "h_l"
+        },
+        "issues": [],
+        "status": "section-valid",
+        "candidate": {
+          "front": {
+            "region": "M",
+            "cutInset": 0,
+            "zFront": 0,
+            "zRear": 10
+          },
+          "body": {
+            "region": "I(r)-I(body_inner)",
+            "outerInset": 1.5,
+            "innerInset": 3.5,
+            "zFront": 3.2,
+            "zRear": 80,
+            "height": 76.8
+          },
+          "back": {
+            "region": "I(b)",
+            "inset": 3.7,
+            "zFront": 77,
+            "zRear": 80
+          },
+          "pocket": {
+            "side": "rear",
+            "region": "M-I(g)",
+            "shoulderInset": 3.7,
+            "depth": 7,
+            "floorZ": 3
+          }
+        }
+      }
+    }
+  ]
+}

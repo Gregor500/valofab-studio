@@ -1,0 +1,29 @@
+{
+  "cadReader": "ezdxf 1.4.5",
+  "checks": [
+    {
+      "file": "Untitled job_backing.dxf",
+      "entities": 63,
+      "errors": 0,
+      "repairs": 0,
+      "sha256": "7bf1fd73e4f766e0d0198cdebff8d1656f5ab22972d8387e63e392894729edf3"
+    },
+    {
+      "file": "Untitled job_glass.dxf",
+      "entities": 5,
+      "errors": 0,
+      "repairs": 0,
+      "sha256": "6303c982a5c7cf4b88e2bb3f5548c2512e875e92372626514cf0da055c4989c6"
+    },
+    {
+      "file": "Untitled job_vinyl.dxf",
+      "entities": 2,
+      "errors": 0,
+      "repairs": 0,
+      "sha256": "5dc06640d610403fcfbd51c77f348f0ea5be71111e8cbee1d37f9395ef53852c"
+    }
+  ],
+  "zipCRC": null,
+  "sameDirectBytes": true,
+  "zipMembers": 7
+}

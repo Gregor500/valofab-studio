@@ -1,0 +1,45 @@
+{
+  "passed": 10,
+  "results": [
+    {
+      "name": "ordinary-box direct and ZIP glass are byte-identical",
+      "passed": true
+    },
+    {
+      "name": "ordinary-box manifest matches all delivered bytes",
+      "passed": true
+    },
+    {
+      "name": "ordinary Box actual roster has no unauthored supports",
+      "passed": true
+    },
+    {
+      "name": "390px workspace has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "ordinary browser has no uncaught application errors",
+      "passed": true
+    },
+    {
+      "name": "offline-nurbs direct and ZIP glass are byte-identical",
+      "passed": true
+    },
+    {
+      "name": "offline-nurbs manifest matches all delivered bytes",
+      "passed": true
+    },
+    {
+      "name": "offline native offset retains SPLINE entities",
+      "passed": true
+    },
+    {
+      "name": "self-contained offline build made no network request",
+      "passed": true
+    },
+    {
+      "name": "offline native build has no uncaught errors",
+      "passed": true
+    }
+  ]
+}

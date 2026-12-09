@@ -1,0 +1,22 @@
+[
+  {
+    "name": "DXF inspection and decode use workers and one accepted import is undoable",
+    "pass": true
+  },
+  {
+    "name": "Cancelling inspection ignores its deliberately delayed reply",
+    "pass": true
+  },
+  {
+    "name": "A newer file owns the pending import and supersedes the older worker",
+    "pass": true
+  },
+  {
+    "name": "A concurrent project revision cancels parse before atomic source replacement",
+    "pass": true
+  },
+  {
+    "name": "Import workflows have no uncaught browser errors",
+    "pass": true
+  }
+]

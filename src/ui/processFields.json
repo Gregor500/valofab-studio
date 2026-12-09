@@ -1,0 +1,1115 @@
+[
+  {
+    "key": "capStockRef",
+    "label": "Cap metal lot and gauge record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P4"
+    ]
+  },
+  {
+    "key": "capJoinRef",
+    "label": "Ring-to-skirt joining record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P4"
+    ]
+  },
+  {
+    "key": "capFormRef",
+    "label": "Cap forming and corner record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P4"
+    ]
+  },
+  {
+    "key": "trimSectionRef",
+    "label": "Installed supplier section, SKU and revision",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "trimFormRef",
+    "label": "Supplier forming and calibrated length reference",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "trimSeatRef",
+    "label": "Measured panel stop and contact range",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "hoodLot",
+    "label": "Measured acrylic side material lot",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodFormRef",
+    "label": "Acrylic forming, corner, shrink and seam record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodBondRef",
+    "label": "Face-to-side bond process",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "nestJoinRef",
+    "label": "Hood and metal assembly record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnFabRef",
+    "label": "Return fabrication / bend reference and revision",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontJoinRef",
+    "label": "Front-to-return attachment record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3"
+    ]
+  },
+  {
+    "key": "rearFixRef",
+    "label": "Back fixing / retained edge record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearRearRef",
+    "label": "Transparent rear stock / supplier specification",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P3"
+    ]
+  },
+  {
+    "key": "standoffRef",
+    "label": "Installation standoff and wall fixing record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P3"
+    ]
+  },
+  {
+    "key": "supplierRef",
+    "label": "Supplier section / revision",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "attachmentRef",
+    "label": "Attachment / joining record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "insertLot",
+    "label": "Measured insert lot",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "setupRef",
+    "label": "Fixture/setup record (both sheets, rear-up, registered about x=0)",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontLot",
+    "label": "Measured front stock / material lot",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backLot",
+    "label": "Measured back stock / material lot",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnLot",
+    "label": "Measured return stock / gauge lot",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "toolRef",
+    "label": "Measured flat endmill / process record",
+    "type": "text",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "capGaugeMm",
+    "label": "Measured cap gauge",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4"
+    ]
+  },
+  {
+    "key": "capEdgeError",
+    "label": "Installed cap or trim edge uncertainty",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5"
+    ]
+  },
+  {
+    "key": "capEndError",
+    "label": "Installed skirt end uncertainty",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5"
+    ]
+  },
+  {
+    "key": "capRadiusMin",
+    "label": "Minimum permitted cap or trim forming radius",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5"
+    ]
+  },
+  {
+    "key": "capBearingMin",
+    "label": "Minimum supported face overlap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4"
+    ]
+  },
+  {
+    "key": "trimFrontMin",
+    "label": "Minimum allowed front stock",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "trimFrontMax",
+    "label": "Maximum allowed front stock",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "trimContactMinZ",
+    "label": "Start of supplier contact range",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "trimContactMaxZ",
+    "label": "End of supplier contact range",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P5"
+    ]
+  },
+  {
+    "key": "hoodMm",
+    "label": "Measured acrylic wall thickness",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodEdgeError",
+    "label": "Acrylic assembled edge error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodFormRadiusMin",
+    "label": "Acrylic minimum forming radius",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodWebMin",
+    "label": "Minimum acrylic bond web",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "hoodEndError",
+    "label": "Hood rear plane uncertainty",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontWebMin",
+    "label": "Front minimum retained web / land",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backWebMin",
+    "label": "Back minimum retained web",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontHoleMin",
+    "label": "Front minimum finished hole diameter",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backHoleMin",
+    "label": "Back minimum finished hole diameter",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontRadiusMin",
+    "label": "Front minimum internal radius",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backRadiusMin",
+    "label": "Back minimum internal radius",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnWebMin",
+    "label": "Return minimum wall web / contact width",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnFormRadiusMin",
+    "label": "Return minimum inside forming radius",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontEdgeError",
+    "label": "Front maximum boundary position error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backEdgeError",
+    "label": "Back maximum boundary position error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnEdgeError",
+    "label": "Return maximum assembled radial error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontStockError",
+    "label": "Front stock thickness error bound",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backStockError",
+    "label": "Back stock thickness error bound",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "depthError",
+    "label": "Routing depth error bound",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "seatError",
+    "label": "Return axial seating error bound",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontGapMin",
+    "label": "Minimum permitted front joint gap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3",
+      "P4",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "frontGapMax",
+    "label": "Maximum permitted front joint gap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3",
+      "P4",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "rearContactMin",
+    "label": "Minimum retained rear edge height",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "landMin",
+    "label": "Minimum retained outer land",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "insertMm",
+    "label": "Measured insert thickness",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "insertError",
+    "label": "Insert thickness error bound",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "centringError",
+    "label": "Maximum slot centring error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "bottomMin",
+    "label": "Minimum axial bond gap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "bottomMax",
+    "label": "Maximum axial bond gap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "contactGapMax",
+    "label": "Maximum radial attachment gap",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "contactMin",
+    "label": "Minimum joint contact length",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P4",
+      "P5",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "sweepError",
+    "label": "Measured cutter sweep radial error",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "frontMm",
+    "label": "Front stock thickness",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "backMm",
+    "label": "Back stock thickness",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "returnMm",
+    "label": "Return gauge",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "diameterMm",
+    "label": "Effective flat cutter diameter",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "fluteMm",
+    "label": "Usable straight flute length",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "maxDepthMm",
+    "label": "Process maximum axial depth",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "breakthroughMm",
+    "label": "Through-cut breakthrough",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearBelowMm",
+    "label": "Measured sacrificial depth before fixture",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearMinX",
+    "label": "Clear prism X minimum",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearMaxX",
+    "label": "Clear prism X maximum",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearMinY",
+    "label": "Clear prism Y minimum",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "clearMaxY",
+    "label": "Clear prism Y maximum",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "minLipMm",
+    "label": "Minimum retained front lip",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL"
+    ]
+  },
+  {
+    "key": "minEngagementMm",
+    "label": "Minimum axial wall engagement",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  },
+  {
+    "key": "requiredFitAllowanceMm",
+    "label": "Required radial fit tolerance allowance",
+    "type": "number",
+    "nullable": true,
+    "recipes": [
+      "P00",
+      "P01",
+      "P3",
+      "P4",
+      "P5",
+      "P6_STEP",
+      "P6_SLOT_STRIP",
+      "P6_SLOT_METAL",
+      "P8",
+      "P9_INNER",
+      "P9_OUTER"
+    ]
+  }
+]

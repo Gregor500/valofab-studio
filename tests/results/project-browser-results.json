@@ -1,0 +1,17 @@
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 11,
+  "checks": [
+    "empty storage hydrated before defaults save",
+    "first atomic autosave revision",
+    "second tab sees exact current state",
+    "second atomic autosave revision",
+    "stale tab cannot overwrite",
+    "current survives conflict",
+    "previous autosave retained",
+    "portable source bytes survive browser file cycle",
+    "corrupt current exposes recoverable raw data",
+    "corrupt current not overwritten by defaults",
+    "corrupt bytes unchanged"
+  ]
+}

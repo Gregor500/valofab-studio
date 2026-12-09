@@ -1,0 +1,1006 @@
+{
+  "countedAt": "2026-12-09T22:01:22.699Z",
+  "limit": 30000,
+  "total": 29690,
+  "remaining": 310,
+  "policy": "Readable physical first-party production source lines, including comments and blank lines. Excludes tests, build tooling, static fixture/default data, unmodified vendor libraries, and compiled copies. No minified source counted as authored source.",
+  "groups": {
+    "export": 333,
+    "geometry": 8848,
+    "lighting": 11896,
+    "main.jsx": 37,
+    "nativeAssets.js": 19,
+    "profile": 887,
+    "project": 1401,
+    "recovery": 247,
+    "ui": 5948,
+    "recovery.html": 74
+  },
+  "files": [
+    {
+      "file": "src/export/core.js",
+      "lines": 58,
+      "bytes": 4149
+    },
+    {
+      "file": "src/export/dxf.js",
+      "lines": 166,
+      "bytes": 12909
+    },
+    {
+      "file": "src/export/index.js",
+      "lines": 5,
+      "bytes": 333
+    },
+    {
+      "file": "src/export/zip.js",
+      "lines": 104,
+      "bytes": 5397
+    },
+    {
+      "file": "src/geometry/builders/rearFrame.js",
+      "lines": 139,
+      "bytes": 7974
+    },
+    {
+      "file": "src/geometry/core.js",
+      "lines": 493,
+      "bytes": 31660
+    },
+    {
+      "file": "src/geometry/digest.js",
+      "lines": 45,
+      "bytes": 1986
+    },
+    {
+      "file": "src/geometry/drainage.js",
+      "lines": 91,
+      "bytes": 6393
+    },
+    {
+      "file": "src/geometry/dxf.js",
+      "lines": 149,
+      "bytes": 8539
+    },
+    {
+      "file": "src/geometry/entries.js",
+      "lines": 162,
+      "bytes": 9391
+    },
+    {
+      "file": "src/geometry/frame.js",
+      "lines": 98,
+      "bytes": 6698
+    },
+    {
+      "file": "src/geometry/holePlacement.js",
+      "lines": 21,
+      "bytes": 851
+    },
+    {
+      "file": "src/geometry/identity.js",
+      "lines": 44,
+      "bytes": 2848
+    },
+    {
+      "file": "src/geometry/index.js",
+      "lines": 7,
+      "bytes": 557
+    },
+    {
+      "file": "src/geometry/linear.js",
+      "lines": 82,
+      "bytes": 4428
+    },
+    {
+      "file": "src/geometry/manufacturing.js",
+      "lines": 39,
+      "bytes": 2499
+    },
+    {
+      "file": "src/geometry/math.js",
+      "lines": 130,
+      "bytes": 5027
+    },
+    {
+      "file": "src/geometry/mountingHoles.js",
+      "lines": 163,
+      "bytes": 8538
+    },
+    {
+      "file": "src/geometry/native/analyticJoinVerification.js",
+      "lines": 110,
+      "bytes": 7646
+    },
+    {
+      "file": "src/geometry/native/analyticJoins.js",
+      "lines": 96,
+      "bytes": 6181
+    },
+    {
+      "file": "src/geometry/native/arcAngles.js",
+      "lines": 20,
+      "bytes": 1012
+    },
+    {
+      "file": "src/geometry/native/boolean.js",
+      "lines": 75,
+      "bytes": 5630
+    },
+    {
+      "file": "src/geometry/native/canonicalCircularEdge.js",
+      "lines": 21,
+      "bytes": 748
+    },
+    {
+      "file": "src/geometry/native/clearance.js",
+      "lines": 47,
+      "bytes": 3066
+    },
+    {
+      "file": "src/geometry/native/consumedLineProof.js",
+      "lines": 34,
+      "bytes": 2857
+    },
+    {
+      "file": "src/geometry/native/contracts.js",
+      "lines": 1,
+      "bytes": 98
+    },
+    {
+      "file": "src/geometry/native/decompose.js",
+      "lines": 53,
+      "bytes": 2399
+    },
+    {
+      "file": "src/geometry/native/decompositionVerification.js",
+      "lines": 54,
+      "bytes": 2932
+    },
+    {
+      "file": "src/geometry/native/deliveryCentreFit.js",
+      "lines": 57,
+      "bytes": 3193
+    },
+    {
+      "file": "src/geometry/native/deliveryCorrespondence.js",
+      "lines": 114,
+      "bytes": 7766
+    },
+    {
+      "file": "src/geometry/native/deliveryVerification.js",
+      "lines": 641,
+      "bytes": 36672
+    },
+    {
+      "file": "src/geometry/native/derivedSeams.js",
+      "lines": 33,
+      "bytes": 2089
+    },
+    {
+      "file": "src/geometry/native/diagnosticWorkPolicy.js",
+      "lines": 7,
+      "bytes": 323
+    },
+    {
+      "file": "src/geometry/native/dxfWriter.js",
+      "lines": 90,
+      "bytes": 4694
+    },
+    {
+      "file": "src/geometry/native/finiteChainTreatment.js",
+      "lines": 184,
+      "bytes": 9005
+    },
+    {
+      "file": "src/geometry/native/finiteChainVerification.js",
+      "lines": 229,
+      "bytes": 14649
+    },
+    {
+      "file": "src/geometry/native/import.js",
+      "lines": 517,
+      "bytes": 24597
+    },
+    {
+      "file": "src/geometry/native/indexedMaterialProof.js",
+      "lines": 414,
+      "bytes": 18263
+    },
+    {
+      "file": "src/geometry/native/kernel/analyticIdentity.js",
+      "lines": 7,
+      "bytes": 522
+    },
+    {
+      "file": "src/geometry/native/kernel/buildIdentity.js",
+      "lines": 2,
+      "bytes": 171
+    },
+    {
+      "file": "src/geometry/native/kernel/evaluate.js",
+      "lines": 105,
+      "bytes": 6008
+    },
+    {
+      "file": "src/geometry/native/kernel/occt.js",
+      "lines": 76,
+      "bytes": 3938
+    },
+    {
+      "file": "src/geometry/native/kernel/ownedOcctWire.js",
+      "lines": 162,
+      "bytes": 8801
+    },
+    {
+      "file": "src/geometry/native/kernel/verifyReply.js",
+      "lines": 186,
+      "bytes": 14190
+    },
+    {
+      "file": "src/geometry/native/materialize.js",
+      "lines": 56,
+      "bytes": 2540
+    },
+    {
+      "file": "src/geometry/native/model.js",
+      "lines": 390,
+      "bytes": 18792
+    },
+    {
+      "file": "src/geometry/native/ownedAnalyticOperation.js",
+      "lines": 127,
+      "bytes": 7652
+    },
+    {
+      "file": "src/geometry/native/ownedAnalyticSource.js",
+      "lines": 98,
+      "bytes": 4731
+    },
+    {
+      "file": "src/geometry/native/ownedAnalyticWire.js",
+      "lines": 44,
+      "bytes": 2656
+    },
+    {
+      "file": "src/geometry/native/ownedArcJoins.js",
+      "lines": 79,
+      "bytes": 5415
+    },
+    {
+      "file": "src/geometry/native/ownedSupportJoins.js",
+      "lines": 82,
+      "bytes": 4358
+    },
+    {
+      "file": "src/geometry/native/ownedWireVerification.js",
+      "lines": 135,
+      "bytes": 9048
+    },
+    {
+      "file": "src/geometry/native/queries.js",
+      "lines": 682,
+      "bytes": 32035
+    },
+    {
+      "file": "src/geometry/native/queryAllocation.js",
+      "lines": 42,
+      "bytes": 1986
+    },
+    {
+      "file": "src/geometry/native/rearSupportVerification.js",
+      "lines": 486,
+      "bytes": 26760
+    },
+    {
+      "file": "src/geometry/native/verification.js",
+      "lines": 651,
+      "bytes": 33741
+    },
+    {
+      "file": "src/geometry/native-client.js",
+      "lines": 60,
+      "bytes": 3441
+    },
+    {
+      "file": "src/geometry/native-runtime.js",
+      "lines": 43,
+      "bytes": 2448
+    },
+    {
+      "file": "src/geometry/native-worker.js",
+      "lines": 24,
+      "bytes": 1415
+    },
+    {
+      "file": "src/geometry/sourceCapacity.js",
+      "lines": 463,
+      "bytes": 17001
+    },
+    {
+      "file": "src/geometry/sourceStorage.js",
+      "lines": 241,
+      "bytes": 13387
+    },
+    {
+      "file": "src/geometry/supports.js",
+      "lines": 73,
+      "bytes": 3949
+    },
+    {
+      "file": "src/geometry/types.js",
+      "lines": 3,
+      "bytes": 321
+    },
+    {
+      "file": "src/geometry/vinyl.js",
+      "lines": 71,
+      "bytes": 4349
+    },
+    {
+      "file": "src/lighting/adapter.js",
+      "lines": 113,
+      "bytes": 7544
+    },
+    {
+      "file": "src/lighting/annotations.js",
+      "lines": 22,
+      "bytes": 1456
+    },
+    {
+      "file": "src/lighting/authored.js",
+      "lines": 37,
+      "bytes": 2251
+    },
+    {
+      "file": "src/lighting/autoWire/physical.js",
+      "lines": 16,
+      "bytes": 994
+    },
+    {
+      "file": "src/lighting/autoWire/poses.js",
+      "lines": 15,
+      "bytes": 1537
+    },
+    {
+      "file": "src/lighting/autoWire/reference.js",
+      "lines": 47,
+      "bytes": 2406
+    },
+    {
+      "file": "src/lighting/autoWire/search.js",
+      "lines": 222,
+      "bytes": 13168
+    },
+    {
+      "file": "src/lighting/autoWire/settings.js",
+      "lines": 78,
+      "bytes": 3814
+    },
+    {
+      "file": "src/lighting/autoWire/verify.js",
+      "lines": 69,
+      "bytes": 5711
+    },
+    {
+      "file": "src/lighting/budget.js",
+      "lines": 40,
+      "bytes": 1350
+    },
+    {
+      "file": "src/lighting/cableGeometry.js",
+      "lines": 101,
+      "bytes": 6019
+    },
+    {
+      "file": "src/lighting/centreDistances.js",
+      "lines": 8,
+      "bytes": 438
+    },
+    {
+      "file": "src/lighting/centres.js",
+      "lines": 101,
+      "bytes": 4046
+    },
+    {
+      "file": "src/lighting/certify.js",
+      "lines": 40,
+      "bytes": 2884
+    },
+    {
+      "file": "src/lighting/coverageIndex.js",
+      "lines": 253,
+      "bytes": 10024
+    },
+    {
+      "file": "src/lighting/density.js",
+      "lines": 38,
+      "bytes": 1987
+    },
+    {
+      "file": "src/lighting/densityRecipes.js",
+      "lines": 60,
+      "bytes": 4430
+    },
+    {
+      "file": "src/lighting/digest.js",
+      "lines": 2,
+      "bytes": 166
+    },
+    {
+      "file": "src/lighting/distribute.js",
+      "lines": 583,
+      "bytes": 35201
+    },
+    {
+      "file": "src/lighting/engine.js",
+      "lines": 286,
+      "bytes": 18727
+    },
+    {
+      "file": "src/lighting/engraving.js",
+      "lines": 123,
+      "bytes": 7655
+    },
+    {
+      "file": "src/lighting/entries.js",
+      "lines": 40,
+      "bytes": 2218
+    },
+    {
+      "file": "src/lighting/firstKey.js",
+      "lines": 2,
+      "bytes": 142
+    },
+    {
+      "file": "src/lighting/firstOccurrence.js",
+      "lines": 27,
+      "bytes": 940
+    },
+    {
+      "file": "src/lighting/frame.js",
+      "lines": 128,
+      "bytes": 5759
+    },
+    {
+      "file": "src/lighting/generateCentres.js",
+      "lines": 165,
+      "bytes": 7645
+    },
+    {
+      "file": "src/lighting/generationPolicy.js",
+      "lines": 6,
+      "bytes": 605
+    },
+    {
+      "file": "src/lighting/geometry.js",
+      "lines": 234,
+      "bytes": 11688
+    },
+    {
+      "file": "src/lighting/harness.js",
+      "lines": 233,
+      "bytes": 13870
+    },
+    {
+      "file": "src/lighting/index.js",
+      "lines": 109,
+      "bytes": 4970
+    },
+    {
+      "file": "src/lighting/influencePreview.js",
+      "lines": 193,
+      "bytes": 11282
+    },
+    {
+      "file": "src/lighting/intent.js",
+      "lines": 44,
+      "bytes": 1160
+    },
+    {
+      "file": "src/lighting/keyPrefix.js",
+      "lines": 115,
+      "bytes": 3552
+    },
+    {
+      "file": "src/lighting/manufacturing/backingApertures.js",
+      "lines": 92,
+      "bytes": 6888
+    },
+    {
+      "file": "src/lighting/manufacturing/ledApertures.js",
+      "lines": 312,
+      "bytes": 17843
+    },
+    {
+      "file": "src/lighting/manufacturing/ledFeatures.js",
+      "lines": 109,
+      "bytes": 6780
+    },
+    {
+      "file": "src/lighting/manufacturing/requiredPipeline.js",
+      "lines": 6,
+      "bytes": 342
+    },
+    {
+      "file": "src/lighting/mapped/adapter.js",
+      "lines": 287,
+      "bytes": 17745
+    },
+    {
+      "file": "src/lighting/mapped/engine.js",
+      "lines": 3543,
+      "bytes": 181055
+    },
+    {
+      "file": "src/lighting/metric/adaptiveAudit.js",
+      "lines": 69,
+      "bytes": 4085
+    },
+    {
+      "file": "src/lighting/metric/adaptiveIndex.js",
+      "lines": 67,
+      "bytes": 3050
+    },
+    {
+      "file": "src/lighting/metric/adaptivePaths.js",
+      "lines": 236,
+      "bytes": 9631
+    },
+    {
+      "file": "src/lighting/metric/adaptiveSettings.js",
+      "lines": 74,
+      "bytes": 4925
+    },
+    {
+      "file": "src/lighting/metric/chainAudit.js",
+      "lines": 59,
+      "bytes": 3402
+    },
+    {
+      "file": "src/lighting/metric/chainPolicy.js",
+      "lines": 5,
+      "bytes": 389
+    },
+    {
+      "file": "src/lighting/metric/distributionBudget.js",
+      "lines": 68,
+      "bytes": 2490
+    },
+    {
+      "file": "src/lighting/metric/distributionPolicy.js",
+      "lines": 36,
+      "bytes": 1480
+    },
+    {
+      "file": "src/lighting/metric/distributionWorkBudget.js",
+      "lines": 32,
+      "bytes": 1796
+    },
+    {
+      "file": "src/lighting/metric/document.js",
+      "lines": 74,
+      "bytes": 3678
+    },
+    {
+      "file": "src/lighting/metric/integration.js",
+      "lines": 38,
+      "bytes": 1753
+    },
+    {
+      "file": "src/lighting/metric/manualLayout.js",
+      "lines": 15,
+      "bytes": 1540
+    },
+    {
+      "file": "src/lighting/metric/placement.js",
+      "lines": 198,
+      "bytes": 10703
+    },
+    {
+      "file": "src/lighting/metric/placementDiagnostics.js",
+      "lines": 16,
+      "bytes": 822
+    },
+    {
+      "file": "src/lighting/metric/practicalBudget.js",
+      "lines": 21,
+      "bytes": 857
+    },
+    {
+      "file": "src/lighting/metric/profiles.js",
+      "lines": 98,
+      "bytes": 6255
+    },
+    {
+      "file": "src/lighting/metric/softPitchMemory.js",
+      "lines": 82,
+      "bytes": 2940
+    },
+    {
+      "file": "src/lighting/offset.js",
+      "lines": 13,
+      "bytes": 697
+    },
+    {
+      "file": "src/lighting/physicalData.js",
+      "lines": 143,
+      "bytes": 7317
+    },
+    {
+      "file": "src/lighting/pointGuide.js",
+      "lines": 121,
+      "bytes": 5673
+    },
+    {
+      "file": "src/lighting/pointLayout.js",
+      "lines": 37,
+      "bytes": 1740
+    },
+    {
+      "file": "src/lighting/power.js",
+      "lines": 38,
+      "bytes": 3223
+    },
+    {
+      "file": "src/lighting/print.js",
+      "lines": 168,
+      "bytes": 8441
+    },
+    {
+      "file": "src/lighting/products.js",
+      "lines": 21,
+      "bytes": 1220
+    },
+    {
+      "file": "src/lighting/reconcile.js",
+      "lines": 50,
+      "bytes": 2808
+    },
+    {
+      "file": "src/lighting/relativeInfluence.js",
+      "lines": 147,
+      "bytes": 8949
+    },
+    {
+      "file": "src/lighting/relativeInfluenceMemory.js",
+      "lines": 42,
+      "bytes": 1808
+    },
+    {
+      "file": "src/lighting/relaxUniformity.js",
+      "lines": 94,
+      "bytes": 5427
+    },
+    {
+      "file": "src/lighting/retained.js",
+      "lines": 290,
+      "bytes": 19752
+    },
+    {
+      "file": "src/lighting/retainedAudit.js",
+      "lines": 149,
+      "bytes": 9610
+    },
+    {
+      "file": "src/lighting/routing.js",
+      "lines": 158,
+      "bytes": 6981
+    },
+    {
+      "file": "src/lighting/routingContext.js",
+      "lines": 174,
+      "bytes": 6644
+    },
+    {
+      "file": "src/lighting/searchPolicy.js",
+      "lines": 33,
+      "bytes": 2085
+    },
+    {
+      "file": "src/lighting/spatialIndex.js",
+      "lines": 433,
+      "bytes": 17355
+    },
+    {
+      "file": "src/lighting/stock.js",
+      "lines": 55,
+      "bytes": 3370
+    },
+    {
+      "file": "src/lighting/topology.js",
+      "lines": 61,
+      "bytes": 3423
+    },
+    {
+      "file": "src/lighting/uniformity.js",
+      "lines": 105,
+      "bytes": 4687
+    },
+    {
+      "file": "src/lighting/uuid.js",
+      "lines": 12,
+      "bytes": 569
+    },
+    {
+      "file": "src/lighting/validateIntent.js",
+      "lines": 237,
+      "bytes": 11019
+    },
+    {
+      "file": "src/lighting/worker.js",
+      "lines": 35,
+      "bytes": 1529
+    },
+    {
+      "file": "src/lighting/workerClient.js",
+      "lines": 102,
+      "bytes": 4890
+    },
+    {
+      "file": "src/lighting/worldCoverageRepair.js",
+      "lines": 91,
+      "bytes": 5191
+    },
+    {
+      "file": "src/main.jsx",
+      "lines": 37,
+      "bytes": 991
+    },
+    {
+      "file": "src/nativeAssets.js",
+      "lines": 19,
+      "bytes": 809
+    },
+    {
+      "file": "src/profile/cap.js",
+      "lines": 41,
+      "bytes": 3358
+    },
+    {
+      "file": "src/profile/directEdit.js",
+      "lines": 270,
+      "bytes": 15327
+    },
+    {
+      "file": "src/profile/hood.js",
+      "lines": 40,
+      "bytes": 3130
+    },
+    {
+      "file": "src/profile/index.js",
+      "lines": 6,
+      "bytes": 498
+    },
+    {
+      "file": "src/profile/measurements.js",
+      "lines": 36,
+      "bytes": 2341
+    },
+    {
+      "file": "src/profile/millimetres.js",
+      "lines": 14,
+      "bytes": 754
+    },
+    {
+      "file": "src/profile/outputOrigins.js",
+      "lines": 52,
+      "bytes": 2624
+    },
+    {
+      "file": "src/profile/presentation.js",
+      "lines": 202,
+      "bytes": 8316
+    },
+    {
+      "file": "src/profile/resolveProfile.js",
+      "lines": 120,
+      "bytes": 7465
+    },
+    {
+      "file": "src/profile/section.js",
+      "lines": 16,
+      "bytes": 871
+    },
+    {
+      "file": "src/profile/shell.js",
+      "lines": 37,
+      "bytes": 2538
+    },
+    {
+      "file": "src/profile/slotEdits.js",
+      "lines": 13,
+      "bytes": 808
+    },
+    {
+      "file": "src/profile/starterJoint.js",
+      "lines": 23,
+      "bytes": 1382
+    },
+    {
+      "file": "src/profile/stepEdits.js",
+      "lines": 17,
+      "bytes": 1168
+    },
+    {
+      "file": "src/project/authoredValidation.js",
+      "lines": 20,
+      "bytes": 1163
+    },
+    {
+      "file": "src/project/drainageSettings.js",
+      "lines": 36,
+      "bytes": 2154
+    },
+    {
+      "file": "src/project/editorTransforms.js",
+      "lines": 15,
+      "bytes": 1232
+    },
+    {
+      "file": "src/project/engravingSettings.js",
+      "lines": 9,
+      "bytes": 671
+    },
+    {
+      "file": "src/project/entryHoleSettings.js",
+      "lines": 50,
+      "bytes": 3165
+    },
+    {
+      "file": "src/project/glassMachiningSettings.js",
+      "lines": 22,
+      "bytes": 1000
+    },
+    {
+      "file": "src/project/index.js",
+      "lines": 4,
+      "bytes": 117
+    },
+    {
+      "file": "src/project/installationSettings.js",
+      "lines": 62,
+      "bytes": 2800
+    },
+    {
+      "file": "src/project/ledApertureSettings.js",
+      "lines": 90,
+      "bytes": 5051
+    },
+    {
+      "file": "src/project/ledManufacturingSettings.js",
+      "lines": 71,
+      "bytes": 4389
+    },
+    {
+      "file": "src/project/lightingLifecycle.js",
+      "lines": 69,
+      "bytes": 4700
+    },
+    {
+      "file": "src/project/lightingPreviewSettings.js",
+      "lines": 18,
+      "bytes": 905
+    },
+    {
+      "file": "src/project/presets.js",
+      "lines": 47,
+      "bytes": 2654
+    },
+    {
+      "file": "src/project/schema.js",
+      "lines": 393,
+      "bytes": 21867
+    },
+    {
+      "file": "src/project/shopSettings.js",
+      "lines": 76,
+      "bytes": 3247
+    },
+    {
+      "file": "src/project/storage.js",
+      "lines": 152,
+      "bytes": 5754
+    },
+    {
+      "file": "src/project/store.js",
+      "lines": 267,
+      "bytes": 10985
+    },
+    {
+      "file": "src/recovery/recovery-worker.js",
+      "lines": 60,
+      "bytes": 4445
+    },
+    {
+      "file": "src/recovery/recovery.js",
+      "lines": 187,
+      "bytes": 8005
+    },
+    {
+      "file": "src/ui/App.jsx",
+      "lines": 1020,
+      "bytes": 45043
+    },
+    {
+      "file": "src/ui/BackingEditor.jsx",
+      "lines": 485,
+      "bytes": 23434
+    },
+    {
+      "file": "src/ui/LightingAdvanced.jsx",
+      "lines": 277,
+      "bytes": 13574
+    },
+    {
+      "file": "src/ui/LightingEditor.jsx",
+      "lines": 837,
+      "bytes": 50633
+    },
+    {
+      "file": "src/ui/LightingFeatures.jsx",
+      "lines": 151,
+      "bytes": 10322
+    },
+    {
+      "file": "src/ui/LightingMethod.jsx",
+      "lines": 169,
+      "bytes": 11127
+    },
+    {
+      "file": "src/ui/PlanViewport.jsx",
+      "lines": 264,
+      "bytes": 11239
+    },
+    {
+      "file": "src/ui/ProfileRail.jsx",
+      "lines": 168,
+      "bytes": 8615
+    },
+    {
+      "file": "src/ui/SectionEditor.jsx",
+      "lines": 666,
+      "bytes": 34242
+    },
+    {
+      "file": "src/ui/Settings.jsx",
+      "lines": 184,
+      "bytes": 9296
+    },
+    {
+      "file": "src/ui/ShopReview.jsx",
+      "lines": 449,
+      "bytes": 20818
+    },
+    {
+      "file": "src/ui/SourceEditor.jsx",
+      "lines": 189,
+      "bytes": 8478
+    },
+    {
+      "file": "src/ui/referenceExport.js",
+      "lines": 37,
+      "bytes": 2709
+    },
+    {
+      "file": "src/ui/shared.jsx",
+      "lines": 284,
+      "bytes": 10523
+    },
+    {
+      "file": "src/ui/shopDocuments.js",
+      "lines": 381,
+      "bytes": 27875
+    },
+    {
+      "file": "src/ui/styles.css",
+      "lines": 387,
+      "bytes": 31277
+    },
+    {
+      "file": "public/recovery.html",
+      "lines": 74,
+      "bytes": 2024
+    }
+  ]
+}

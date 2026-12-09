@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "9e3c74085817d3db7f39ca7f6e58b936cfe630d8",
+  "tests": 9,
+  "passed": 9,
+  "failed": 0,
+  "compared": "Complete original document replies, plan/trace metadata, operations, memory and assembled record identities; deterministic clocks",
+  "preservedCases": [
+    "broad and narrow automatic placement",
+    "unknown material blocked exactly",
+    "selected-component protected replacement",
+    "explicit legacy-auto record replacement",
+    "explicit narrow automatic rebuild",
+    "whole-layout original tombstones",
+    "automatic/manual retained-layout checks",
+    "invalid retained-layout rejection",
+    "stale/forged/expired runtime receipts"
+  ],
+  "retainedSourceCases": {
+    "tests": 23,
+    "passed": 23,
+    "failed": 0
+  }
+}
