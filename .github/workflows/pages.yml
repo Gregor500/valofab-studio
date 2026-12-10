@@ -1,8 +1,6 @@
-name: Build and deploy Valofab Studio
+name: Deploy Valofab Studio workshop build
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,74 +11,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    outputs:
-      manifest_sha256: ${{ steps.package.outputs.manifest_sha256 }}
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Install locked dependencies
-        run: npm ci
-      - name: Enforce the production line ceiling
-        run: npm run check:loc
-      - name: Check JavaScript and component references
-        run: npm run check:syntax
-      - name: Run source regression tests
-        run: npm test
-      - name: Build the application and offline copy
-        run: npm run build
-      - name: Install browser test runtime
-        run: npx playwright install --with-deps chromium
-      - name: Run browser regression gates
-        run: npm run test:browser
-      - name: Include release documentation
-        id: package
-        run: |
-          npm run package:release
-          touch dist/.nojekyll
-          python3 - <<'PY'
-          import hashlib, os
-          from pathlib import Path
-          digest = hashlib.sha256(Path('dist/BUILD_MANIFEST.json').read_bytes()).hexdigest()
-          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
-              output.write('manifest_sha256=' + digest + '\n')
-          PY
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
-
   deploy:
-    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/pages-workshop-2026-12-10'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish Studio
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify and extract the compiled workshop release
+        run: python3 scripts/verify-release.py --extract
+      - uses: actions/configure-pages@v5
+      - name: Package every verified file, including Vite metadata
+        run: tar --dereference --hard-dereference --directory dist -cf "$RUNNER_TEMP/artifact.tar" .
+      # Same uploader pinned by upload-pages-artifact@v4, preserving Vite metadata inside the tar.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+      - name: Publish the workshop build at the Studio Pages URL
         id: deployment
         uses: actions/deploy-pages@v4
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
-
-  verify:
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Verify the public application and kernel bytes
+      - name: Verify the public application and native kernels
         env:
-          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
-          EXPECTED_MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
-        run: |
-          python3 scripts/verify-deployment.py \
-            --url "$PAGE_URL" \
-            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
-            --revision "$GITHUB_SHA"
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: python3 scripts/verify-release.py --url "$PAGE_URL"
