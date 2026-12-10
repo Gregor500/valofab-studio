@@ -1,6 +1,6 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> valofab-studio@0.1.1 build
+> valofab-studio@0.1.2 build
 > node scripts/build.mjs
 
 Built interface: 2328 KiB; complete offline file: 57.6 MiB

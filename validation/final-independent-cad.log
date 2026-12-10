@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "ordinary-box.zip",
-      "sha256": "6477bf68a27e35bc0c27c2101a996a91898af13d8f08d086174a0a74723a5851",
+      "sha256": "476f1492341f59a49564b1c073d59560b8db8a155afa66a5d6e64f55e6b97b1e",
       "crc": "passed",
       "manifestMembers": 6,
       "inventory": [
@@ -46,7 +46,7 @@
     },
     {
       "name": "offline-nurbs.zip",
-      "sha256": "c9f6edc31d982ec19b550bed0c4bbc7092c57613e5df3765bc0693c22b47d656",
+      "sha256": "fc3382d10a863036e6bc53f5381709cd5fd25c72b388443835d4644b79fc608a",
       "crc": "passed",
       "manifestMembers": 6,
       "inventory": [
@@ -89,15 +89,15 @@
   "dxfParses": 8,
   "manifestMembers": 12,
   "directMatches": 2,
-  "buildManifestSha256": "3dc6d3a6ebb9d72e72beef2455fbd67ba904defd4fcf574a67d8b4816e3d4c86",
+  "buildManifestSha256": "6b887ae7fe2638d87c085e3198d59a127b972bf9ced3b00d4e2e02fe95c5b612",
   "buildArtifacts": {
     "index.html": {
-      "bytes": 2384074,
-      "sha256": "118a1dcbb2a323251361e464d4393753e2b19f7bff1b4014df381394fe4cbf1b"
+      "bytes": 2384091,
+      "sha256": "cb29fac35224e0650de8f6cad59e76a10c91bd40e6604d2de63abdc1b6e56527"
     },
     "Valofab_Studio.html": {
-      "bytes": 60354094,
-      "sha256": "55794c5e123ab8f1ec810a14d4649ddc1a882ecb0ce7896507480724aee76864"
+      "bytes": 60354111,
+      "sha256": "cd76e9dc22ae27624aef3f9f600a68e22cdcb9e3c070f616f9a395b3bb8ac900"
     }
   }
 }

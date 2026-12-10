@@ -1,8 +1,8 @@
 {
-  "countedAt": "2026-12-10T08:43:55.393Z",
+  "countedAt": "2026-12-10T10:20:32.747Z",
   "limit": 30000,
-  "total": 29979,
-  "remaining": 21,
+  "total": 29987,
+  "remaining": 13,
   "policy": "Readable physical first-party production source lines, including comments and blank lines. Excludes tests, build tooling, static fixture/default data, unmodified vendor libraries, and compiled copies. No minified source counted as authored source.",
   "groups": {
     "export": 353,
@@ -13,7 +13,7 @@
     "profile": 887,
     "project": 1591,
     "recovery": 247,
-    "ui": 5783,
+    "ui": 5791,
     "recovery.html": 74
   },
   "files": [
@@ -964,8 +964,8 @@
     },
     {
       "file": "src/ui/PlanViewport.jsx",
-      "lines": 255,
-      "bytes": 11023
+      "lines": 263,
+      "bytes": 11154
     },
     {
       "file": "src/ui/ProfileRail.jsx",

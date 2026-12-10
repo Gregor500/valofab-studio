@@ -21,6 +21,24 @@ const setup = (recipe='P4') => {
 try {
   await page.goto(h.url);
   await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
+  for (const recipe of ['P6_STEP','P6_SLOT_STRIP','P6_SLOT_METAL']) {
+    await replace(setup(recipe));
+    await page.waitForFunction(code => document.querySelector('.construction-card .badge')?.textContent === code,recipe.replaceAll('_',' '));
+    const lengths = await page.locator('.output-card svg[aria-label="Glass"] path[stroke="#c18e43"]').evaluateAll(paths => {
+      const guides = window.__VALOFAB__.getModel().parts.glass.flatMap(part => part.guides);
+      return paths.map((path,i) => ({ actual:path.getTotalLength(), expected:guides[i].points.reduce((length,p,j,points) => {const next=points[(j+1)%points.length];return length+Math.hypot(next.x-p.x,next.y-p.y);},0) }));
+    });
+    assert.equal(lengths.length,2,recipe+' has one perimeter and one star guide');
+    assert.ok(lengths.every(({actual,expected}) => Math.abs(actual-expected)<0.01),recipe+' draws the complete closing edges of both reference loops');
+  }
+  check('all P6 closed reference loops include the rectangle right edge and star closing flank',true);
+  const openGuide = createProject({mode:'letter'});
+  openGuide.editors.letter.manualRearFrameLines = [{start:{x:10,y:15},end:{x:80,y:125},trimRole:'through'}];
+  await replace(openGuide);
+  await page.getByRole('button',{name:'Artwork & colors',exact:true}).click();
+  const openLength = await page.locator('svg[aria-label="Source artwork"] path[stroke="#c18e43"]').evaluateAll(paths => paths.map(path => path.getTotalLength()));
+  check('genuine open support guides retain their single open segment',openLength.length===1 && Math.abs(openLength[0]-Math.hypot(70,110))<0.01);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await replace(setup());
   await page.getByRole('combobox', {name:'Joint lighting', exact:true}).selectOption('FRONT_PLUS_HALO');
   check('halo variant is authorable in the core section', (await active()).joint.lighting === 'FRONT_PLUS_HALO' && (await active()).joint.S === 20);

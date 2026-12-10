@@ -187,7 +187,7 @@ export default function App() {
   }, [drafts, saveStatus, busy, project]);
   useEffect(() => {
     // Test/automation surface exposes the committed model, never a manufacturing receipt.
-    window.__VALOFAB__ = { store, getModel: () => buildGeometry(store.getSnapshot()), version: '0.1.1' };
+    window.__VALOFAB__ = { store, getModel: () => buildGeometry(store.getSnapshot()), version: '0.1.2' };
     return () => {
       delete window.__VALOFAB__;
     };

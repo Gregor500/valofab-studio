@@ -226,7 +226,15 @@ export default function PlanViewport({
             <circle key={i} cx={b.x} cy={b.y} r={b.r} fill="#fafbf9" stroke="#526d82" strokeWidth={1} vectorEffect="non-scaling-stroke" />
           ))}
           {guides.map((g, i) => (
-            <path key={g.id || i} d={g.path || (g.points ? g.points.map((p, j) => `${j ? 'L' : 'M'}${p.x},${p.y}`).join(' ') : loopPath(g))} fill="none" stroke={g.color || '#c18e43'} strokeWidth={1.2} strokeDasharray={g.dashed === false ? undefined : '5 4'} vectorEffect="non-scaling-stroke" />
+            <path
+              key={g.id || i}
+              d={g.path || (g.points && g.kind !== 'loop' ? g.points.map((p, j) => `${j ? 'L' : 'M'}${p.x},${p.y}`).join(' ') : loopPath(g))}
+              fill="none"
+              stroke={g.color || '#c18e43'}
+              strokeWidth={1.2}
+              strokeDasharray={g.dashed === false ? undefined : '5 4'}
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
           {points.map((p, i) => (
             <g key={p.id || i} className="led-point">

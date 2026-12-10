@@ -1,6 +1,8 @@
 {
-  "passed": 14,
+  "passed": 16,
   "checks": [
+    "all P6 closed reference loops include the rectangle right edge and star closing flank",
+    "genuine open support guides retain their single open segment",
     "halo variant is authorable in the core section",
     "halo supplier and standoff records are reachable",
     "blur stages process text without committing partial records",

@@ -1,10 +1,10 @@
 {
-  "version": "0.1.1",
-  "validatedAt": "2026-12-10T08:51:34.513101+00:00",
+  "version": "0.1.2",
+  "validatedAt": "2026-12-10T10:23:23.030244+00:00",
   "baseline": "12a667bc79a4314e784a6453793add913841cde1",
-  "productionLines": 29979,
+  "productionLines": 29987,
   "lineLimit": 30000,
-  "remainingLines": 21,
+  "remainingLines": 13,
   "countPolicy": "Readable physical first-party production source lines, including comments and blank lines. Excludes tests, build tooling, static fixture/default data, unmodified vendor libraries, and compiled copies. No minified source counted as authored source.",
   "source": {
     "tests": 718,
@@ -24,7 +24,7 @@
       },
       {
         "report": "tests/results/critical-ui-browser.json",
-        "passed": 14
+        "passed": 16
       },
       {
         "report": "tests/results/critical-project-browser.json",
@@ -83,7 +83,7 @@
         "passed": 6
       }
     ],
-    "passed": 171,
+    "passed": 173,
     "errors": 0
   },
   "independentCad": {
@@ -102,12 +102,13 @@
   ],
   "buildArtifacts": {
     "index.html": {
-      "bytes": 2384074,
-      "sha256": "118a1dcbb2a323251361e464d4393753e2b19f7bff1b4014df381394fe4cbf1b"
+      "bytes": 2384091,
+      "sha256": "cb29fac35224e0650de8f6cad59e76a10c91bd40e6604d2de63abdc1b6e56527"
     },
     "Valofab_Studio.html": {
-      "bytes": 60354094,
-      "sha256": "55794c5e123ab8f1ec810a14d4649ddc1a882ecb0ce7896507480724aee76864"
+      "bytes": 60354111,
+      "sha256": "cd76e9dc22ae27624aef3f9f600a68e22cdcb9e3c070f616f9a395b3bb8ac900"
     }
-  }
+  },
+  "previewFixBaseline": "60d5736b53442b068d43db414f50d3de9f55c68f"
 }

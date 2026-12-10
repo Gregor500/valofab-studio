@@ -1,4 +1,10 @@
-# Valofab Studio 0.1.1 — critical repairs and remaining compromises
+# Valofab Studio 0.1.2 — critical repairs and remaining compromises
+
+## 0.1.2 preview correction
+
+Closed profile reference contours were being serialized as open SVG paths. This omitted the rectangle's right edge and the star cutout's upper-left closing flank in the Glass preview. Closed loop guides now use the existing closed-contour renderer; genuine open support/wiring guides retain their open paths. The offset coordinates, machining geometry and export algorithms are unchanged. Browser regressions compare actual SVG path lengths with the full perimeter for all three P6 profiles and separately check that an open support guide is not closed. This additional reported defect was outside the original 113-item audit.
+
+## Critical-regression release
 
 This release repairs the principal reproduced data-loss, compatibility, geometry-admission, study-output and lighting-controller failures in Studio 0.1.0. The earlier claim that no critical core feature had been removed was too strong. These fixes improve that position; they do not prove complete equivalence with Classic. Final combined validation and deployment results belong in `VALIDATION.md`.
 

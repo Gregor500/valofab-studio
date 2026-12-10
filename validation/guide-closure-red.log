@@ -1,0 +1,206 @@
+valofab
+STUDIO
+Profiles
+Untitled job
+Saving…
+New
+Open
+Review & export
+CONSTRUCTION
+Profiles
+Search profiles
+All
+Shell
+P6
+Hood
+Cap
+P00
+None
+Flat face
+One front sheet
+SET DEFAULT
+P6
+Front
+Stepped face
+Rear shoulder in acrylic
+SET DEFAULT
+P6
+Front
+Slot · strip
+Separate piiluliist in rear slot
+SET DEFAULT
+P6
+Front
+Slot · metal
+Metal return inserted in rear slot
+SET DEFAULT
+P8
+Front + side
+Acrylic hood
+Acrylic return and rear insert
+SET DEFAULT
+P9
+Front + side
+Inner hood
+Hood inside the metal sleeve
+SET DEFAULT
+P9
+Front + side
+Outer hood
+Hood outside the metal sleeve
+SET DEFAULT
+P01
+None
+Opaque shell
+Metal return and inset back
+SET DEFAULT
+P3
+Rear
+Halo
+Shell with wall standoff
+SET DEFAULT
+P4
+Front
+Fabricated cap
+Separate retaining ring and skirt
+SET DEFAULT
+P5
+Front
+Purchased trim
+Measured supplier trim reference
+SET DEFAULT
+Save current profile
+
+Choose a construction, then edit its section. All dependent dimensions follow.
+
+ILLUMINATED LETTER / MILLIMETRES
+Stepped face
+Artwork & colors
+Backing & supports
+Lighting
+SOURCE DRAWING
+2 outlines
+Editable geometry · drawing units in mm
+Import DXF
+Drop a DXF here
+SHARED CONSTRUCTION
+Driving section
+P6 STEP
+DRIVING SECTION
+Stepped face
+Fit selected−+Joint detail
+F = C(0) · fixed front cut
+T_f 10
+g 3.7
+d 7
+1:1 axes · mm 281%
+Front face · drag handles or click a dimension
+Scroll to zoom · background to pan · Alt ignores snap
+Joint lighting
+Front
+Front + halo
+Selected part
+Front face
+Metal return
+Backing
+Front face
+Metal return
+Backing
+Held reference
+
+Resizing keeps the chosen reference fixed.
+
+Across section
+Left
+Centre
+Right
+Along depth
+Top
+Centre
+Bottom
+Inward position
+mm
+Width
+mm
+Rearward position
+mm
+Length
+mm
+Snap
+0.1
+0.5
+1
+5
+Custom snap · 0 disables snapping
+Driving dimensions
+
+Every dependent output uses this section.
+
+T_f · Front thickness
+mm
+Driving
+g · Shoulder / slot position
+mm
+Following · radialHold g
+d · Machining depth
+mm
+Following · axialHold d
+h_l · Remaining front lip
+mm
+Driving · axial
+c_f · Shoulder fit gap
+mm
+Driving
+Output line origins
+Sheet and machining lines
+Assembly references
+A
+Front outline0 mm
+B
+Back outline3.7 mm
+C
+Rear shoulder3.7 mm
+Show dimensions
+
+Front and back continue into the outline. Their drawn right edges are view crops.
+
+LINKED TO THE SAME SECTION
+Outputs
+Preview · dimensions in mm
+A
+Glass
+Front · section-driven
+1 part
+Section linked
+B
+Backing
+Rear sheet · seats & apertures
+1 part
+Section linked
+V
+Vinyl
+Artwork & color regions
+1 part
+Section linked
+1 geometry note
+Joint profiles produce inspection drawings. Their cutting qualification is unchanged.
+Use ordinary profile
+valofab studio · local workspace
+Review dimensions and setup before fabrication.
+About this build
+{ checks: [], errors: [] }
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: P6_STEP draws the complete closing edges of both reference loops
+    at file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/critical-ui-browser.mjs:31:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

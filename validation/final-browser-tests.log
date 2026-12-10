@@ -1,6 +1,6 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> valofab-studio@0.1.1 test:browser
+> valofab-studio@0.1.2 test:browser
 > node scripts/test-browser.mjs
 
 
@@ -31,8 +31,10 @@ PASS Production page has no uncaught browser errors
 
 tests/critical-ui-browser.mjs
 {
-  "passed": 14,
+  "passed": 16,
   "checks": [
+    "all P6 closed reference loops include the rectangle right edge and star closing flank",
+    "genuine open support guides retain their single open segment",
     "halo variant is authorable in the core section",
     "halo supplier and standoff records are reachable",
     "blur stages process text without committing partial records",
@@ -66,7 +68,7 @@ tests/project/critical-browser.mjs
     "A rejected material label retains its visible invalid draft until explicit discard"
   ],
   "errors": [],
-  "selectedVersionId": "a72321f3-e900-4677-9e34-9d95d9bf6be2"
+  "selectedVersionId": "9b937b68-fe72-4f4c-8a2c-43243dc7c31b"
 }
 
 tests/lighting/browser-critical.mjs

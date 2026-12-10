@@ -1,8 +1,8 @@
 # Valofab Studio
 
-**Version 0.1.1** — a compact Valofab workspace with the profile picker and driving visual section editor embedded in its main screen. The committed construction supplies the section, dependent dimensions, plan outputs, backing, lighting and delivery references.
+**Version 0.1.2** — a compact Valofab workspace with the profile picker and driving visual section editor embedded in its main screen. The committed construction supplies the section, dependent dimensions, plan outputs, backing, lighting and delivery references.
 
-[Open the app](https://gregor500.github.io/valofab-studio/) · [Download the complete offline ZIP](https://gregor500.github.io/valofab-studio/Valofab_Studio_0.1.1_Ready.zip) · [Source repository](https://github.com/Gregor500/valofab-studio)
+[Open the app](https://gregor500.github.io/valofab-studio/) · [Download the complete offline ZIP](https://gregor500.github.io/valofab-studio/Valofab_Studio_0.1.2_Ready.zip) · [Source repository](https://github.com/Gregor500/valofab-studio)
 
 This release repairs the principal data-retention, import, manufacturing-admission, profile-study and lighting failures identified in the 0.1.0 audit. [CRITICAL_FIXES.md](CRITICAL_FIXES.md) explains the repairs and remaining differences; [COMPROMISE_STATUS.csv](COMPROMISE_STATUS.csv) tracks all 113 audit findings. Complete Classic parity and measured performance equivalence have not been established.
 
