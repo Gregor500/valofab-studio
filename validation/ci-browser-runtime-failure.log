@@ -1,0 +1,18 @@
+GitHub Actions run 48509399086, build job149023472056; Chromium151 with forced single-process browser harness.
+
+tests/recovery-browser.mjs
+2026-12-10T08:58:04.8174997Z PASS Future joint is retained read only and remains downloadable
+2026-12-10T08:58:05.0171782Z PASS Explicit replacement of a future joint uses current defaults and Undo preserves future payload
+2026-12-10T08:58:07.1393628Z browser.newPage: Target page, context or browser has been closed
+2026-12-10T08:58:07.1394176Z Browser logs:
+2026-12-10T08:58:07.1394347Z
+2026-12-10T08:58:07.1407692Z <launching> /home/runner/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --disable-dev-shm-usage --no-zygote --single-process --disable-gpu --user-data-dir=/tmp/playwright_chromiumdev_profile-DyVfPb --remote-debugging-pipe --no-startup-window
+2026-12-10T08:58:07.1418691Z <launched> pid=3875
+2026-12-10T08:58:07.1420130Z [pid=3875][err] [1210/085803.090148:WARNING:media/audio/linux/audio_manager_linux.cc:53] Falling back to ALSA for audio output. PulseAudio is not available or could not be initialized.
+2026-12-10T08:58:07.1421686Z [pid=3875][err] [1210/085803.107830:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1655] drmGetDevices2() has not found any devices
+2026-12-10T08:58:07.1422859Z     at newPage (/home/runner/work/valofab-studio/valofab-studio/tests/recovery-browser.mjs:22:29)
+2026-12-10T08:58:07.1423793Z     at /home/runner/work/valofab-studio/valofab-studio/tests/recovery-browser.mjs:75:27 {
+2026-12-10T08:58:07.1424373Z   log: []
+2026-12-10T08:58:07.1424606Z }
+2026-12-10T08:58:07.1847916Z ##[error]Process completed with exit code 1.
+2026-12-10T08:58:07.2027600Z

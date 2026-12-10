@@ -78,7 +78,7 @@ try {
   await test("Standalone recovery mounts without an editor and creates no default database", async () => {
     await page.getByLabel("Saved workspace").selectOption("classic");
     await page.getByText("No retained jobs were found in this workspace.").waitFor();
-    assert.deepEqual(await page.evaluate(async () => (await indexedDB.databases()).map(x => x.name)), ["valofab-studio-projects-v1"]);
+    assert.deepEqual(await page.evaluate(async () => (await indexedDB.databases()).map(x => x.name)), []);
     assert.equal(await page.evaluate(() => typeof window.__VALOFAB__), "undefined");
   });
   await page.evaluate(

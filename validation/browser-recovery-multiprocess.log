@@ -1,0 +1,7 @@
+PASS Future joint is retained read only and remains downloadable
+PASS Explicit replacement of a future joint uses current defaults and Undo preserves future payload
+PASS Standalone recovery mounts without an editor and creates no default database
+PASS Classic recovery reads the bounded six snapshots and returns exact malformed text
+PASS Recovery materializes only retained original bytes and saved-version snapshots
+PASS Raw download preempts pending metadata and does not change retained records
+PASS No uncaught errors occur in retained-joint and recovery workflows

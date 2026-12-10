@@ -16,6 +16,6 @@ export async function browserHarness() {
   });
   await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
   const binary = process.env.VALOFAB_BROWSER_PATH || await readFile('../browser-path.txt','utf8').then(s=>s.trim()).catch(()=>undefined);
-  const browser = await chromium.launch({...(binary?{executablePath:binary}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--no-zygote','--single-process','--disable-gpu']});
+  const browser = await chromium.launch({...(binary?{executablePath:binary}:{}),headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
   return {browser,url:`http://127.0.0.1:${server.address().port}`,close:async()=>{await browser.close();await new Promise(r=>server.close(r));}};
 }
