@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { resolveProfile, sectionEntities, sectionDimensions, outputOrigins, partControls, editPart, editDimension, snapMm, partMeta, dimensionMeta, recipes } from '../profile/index.js';
-import { Button, IconButton, NumberField, Segment, Toggle, Notice, FieldGroup, fmt, useWorkspace } from './shared.jsx';
+import { resolveProfile, sectionEntities, sectionDimensions, outputOrigins, partControls, editPart, editDimension, snapMm, partMeta, dimensionMeta, recipes, compatibleLighting } from '../profile/index.js';
+import { Disclosure, Button, IconButton, NumberField, Segment, SelectField, Toggle, Notice, FieldGroup, fmt, useWorkspace } from './shared.jsx';
 
 const priorities = {
   front: ['T_f', 'g', 'd', 'w', 'h_l', 'skin', 'c_g', 'c_f', 'a', 'a_inner'],
@@ -17,7 +17,7 @@ const defaultRefs = part => ({ u: part === 'skirt' ? 1 : 0, z: part === 'back' |
 const controlLabel = c => (c.kind === 'position' ? `${c.axis === 'u' ? 'Inward' : 'Rearward'} position` : c.axis === 'u' ? 'Width' : 'Length');
 const pointsText = points => points.map(p => p.join(',')).join(' ');
 const signature = intent => JSON.stringify(intent);
-const number = raw => (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw)) ? Number(raw) : null);
+const number = raw => (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw.trim()) && Number.isFinite(Number(raw)) ? Number(raw) : null);
 
 function sceneBounds(entities) {
   const points = entities.flatMap(e => [...e.points, ...e.lines.flat()]);
@@ -102,10 +102,10 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
   }, [joint.recipe, size.width, size.height]);
   useEffect(() => {
     const g = gesture.current;
-    if (g && g.baseKey !== signature(joint)) cancelGesture('The section changed; the active drag was cancelled.');
+    if (g && (g.owner !== workspace?.store?.revision || g.baseKey !== signature(joint))) cancelGesture('The section changed; the active drag was cancelled.');
     const n = numericRef.current;
-    if (n && n.baseKey !== signature(joint)) setNumeric({ ...n, error: 'The section changed. Escape restores its current value.' });
-  }, [joint]);
+    if (n && (n.owner !== workspace?.store?.revision || n.baseKey !== signature(joint))) setNumeric({ ...n, error: 'The section changed. Escape restores its current value.' });
+  }, [joint, workspace?.store?.revision]);
   useEffect(() => {
     const keydown = event => {
       if (event.key !== 'Escape') return;
@@ -144,7 +144,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
   function commitNumeric() {
     const current = numericRef.current;
     if (!current) return true;
-    if (current.baseKey !== signature(latest.current.joint)) {
+    if (current.owner !== workspace?.store?.revision || current.baseKey !== signature(latest.current.joint)) {
       setNumeric({ ...current, error: 'The section changed. Escape restores its current value.' });
       return false;
     }
@@ -173,7 +173,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
     cancelGesture();
     setActiveDimension(dimension.id);
     setError('');
-    const next = { id: dimension.id, raw: dimension.value === null ? '' : String(dimension.value), baseKey: signature(latest.current.joint), x: Math.max(8, Math.min(size.width - 190, x - 75)), y: Math.max(8, Math.min(size.height - 110, y + 18)), error: '' };
+    const next = { id: dimension.id, raw: dimension.value === null ? '' : String(dimension.value), baseKey: signature(latest.current.joint), owner: workspace?.store?.revision, x: Math.max(8, Math.min(size.width - 190, x - 75)), y: Math.max(8, Math.min(size.height - 110, y + 18)), error: '' };
     numericRef.current = next;
     setNumeric(next);
   }
@@ -197,14 +197,14 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
       setError(control.reason || 'Measure this value before dragging.');
       return;
     }
-    gesture.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, base, baseKey: signature(base), camera: { ...cameraRef.current }, part: id, control, available, moved: false, candidate: null, raf: null };
+    gesture.current = { pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, base, baseKey: signature(base), owner: workspace?.store?.revision, camera: { ...cameraRef.current }, part: id, control, available, moved: false, candidate: null, raf: null };
     svg.current.setPointerCapture(event.pointerId);
     svg.current.focus({ preventScroll: true });
     setError('');
   }
   function updateGesture(g, point) {
     if (g !== gesture.current) return null;
-    if (g.baseKey !== signature(latest.current.joint)) {
+    if (g.owner !== workspace?.store?.revision || g.baseKey !== signature(latest.current.joint)) {
       cancelGesture('The section changed; the drag was cancelled.');
       return null;
     }
@@ -252,7 +252,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
     if (!g || event.pointerId !== g.pointerId) return;
     if (g.raf) cancelAnimationFrame(g.raf);
     updateGesture(g, { clientX: event.clientX, clientY: event.clientY, altKey: event.altKey });
-    const candidate = g.candidate, current = g.baseKey === signature(latest.current.joint);
+    const candidate = g.candidate, current = g.owner === workspace?.store?.revision && g.baseKey === signature(latest.current.joint);
     cancelGesture();
     if (g.moved && g.part && candidate && current && signature(candidate) !== g.baseKey) latest.current.onChange(candidate, `${g.control.kind === 'size' ? 'Resize' : 'Move'} ${partMeta[g.part]?.name || g.part}`);
     else if (g.failure) setError(`${g.failure} The drag was not applied.`);
@@ -262,7 +262,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
     const rect = svg.current.getBoundingClientRect();
     const px = clientX - rect.left, py = clientY - rect.top;
     setCamera(c => {
-      const scale = Math.max(0.15, Math.min(120, c.scale * factor));
+      const scale = Math.max(0.02, Math.min(300, c.scale * factor));
       return { scale, x: px - ((px - c.x) * scale) / c.scale, y: py - ((py - c.y) * scale) / c.scale };
     });
   }
@@ -275,17 +275,19 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
     node?.addEventListener('wheel', wheel, { passive: false });
     return () => node?.removeEventListener('wheel', wheel);
   }, []);
-  function keyboardMove(event) {
+  function keyboardMove(event, focused) {
     if (readonly || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
     event.preventDefault();
+    event.stopPropagation();
     const axis = event.key === 'ArrowLeft' || event.key === 'ArrowRight' ? 'u' : 'z';
-    const control = controls.find(c => c.axis === axis && c.kind === 'position' && c.enabled && c.value !== null);
+    const control = focused ? (focused.axis === axis && focused.enabled && focused.value !== null ? focused : null) : controls.find(c => c.axis === axis && c.kind === 'position' && c.enabled && c.value !== null);
     if (!control) {
       setError('This direction is constrained. Choose a resize control or edit its dimension.');
       return;
     }
     const direction = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
-    commitControl(control, snapMm(control.value + direction * Number(increment) * (event.shiftKey ? 10 : 1), Number(increment)));
+    const step = Number(increment) > 0 ? Number(increment) : 0.1;
+    commitControl(control, snapMm(control.value + direction * step * (event.shiftKey ? 10 : 1) * (control.kind === 'size' ? (control.anchor === 1 ? -1 : control.anchor === 0.5 ? 2 : 1) : 1), step));
   }
   function commitControl(control, value) {
     const edit = editPart(latest.current.joint, { part, axis: control.axis, kind: control.kind, anchor: control.anchor, value });
@@ -343,6 +345,18 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
         </div>
         <div className="section-view-tools">
           <IconButton icon="fit" label="Fit full section" onClick={() => fit()} />
+          <Button label="Fit selected" onClick={() => setCamera(fitCamera(selectedBounds, size))} />
+          {[0.8, 1.25].map(factor => (
+            <Button
+              key={factor}
+              label={factor < 1 ? '−' : '+'}
+              aria-label={factor < 1 ? 'Zoom section out' : 'Zoom section in'}
+              onClick={() => {
+                const r = svg.current.getBoundingClientRect();
+                zoomAt(r.left + r.width / 2, r.top + r.height / 2, factor);
+              }}
+            />
+          ))}
           <Button onClick={() => fit(true)} label={'Joint detail'} />
           <IconButton icon="grid" label="Toggle section grid" active={showGrid} onClick={() => setShowGrid(v => !v)} />
           {onExpand && (
@@ -480,6 +494,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
                     aria-label={`${c.kind === 'size' ? 'Resize' : 'Move'} ${partMeta[part]?.name} ${c.axis === 'u' ? 'horizontally' : 'vertically'}`}
                     onPointerDown={e => beginPointer(e, part, c)}
                     onKeyDown={e => {
+                      keyboardMove(e, c);
                       if (e.key === 'Enter') {
                         const field = viewport.current.parentElement.parentElement.querySelector(`[aria-label="${controlLabel(c)}"]`);
                         field?.focus();
@@ -549,6 +564,23 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
           {result.issues.length > 0 && <Notice tone={result.status === 'invalid' ? 'error' : 'warning'} label={result.issues.map(i => `${i.field}: ${i.rule}`).join(' · ')} />}
         </div>
         <aside className="section-inspector">
+          {compatibleLighting(joint.recipe) && (
+            <SelectField
+              label="Joint lighting"
+              value={joint.lighting || 'front'}
+              disabled={readonly}
+              options={[
+                { value: 'front', label: 'Front' },
+                { value: 'FRONT_PLUS_HALO', label: 'Front + halo' },
+              ]}
+              onChange={value => {
+                if (!commitNumeric() || (workspace?.guard && !workspace.guard())) return;
+                cancelGesture();
+                const { lighting, S, ...base } = joint;
+                onChange(value === 'front' ? base : { ...base, lighting: value, S: 20 }, 'Change joint lighting');
+              }}
+            />
+          )}
           <FieldGroup title="Selected part">
             <select aria-label="Selected section part" value={part} onChange={e => selectPart(e.target.value)}>
               {Object.keys(result.section.parts).map(id => (
@@ -567,38 +599,22 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
             </div>
           </FieldGroup>
           <FieldGroup title="Held reference" detail="Resizing keeps the chosen reference fixed.">
-            <span className="field-label">Across section</span>
-            <Segment
-              label="Radial held reference"
-              value={effectiveRefs.u}
-              options={[
-                { value: 0, label: 'Left' },
-                { value: 0.5, label: 'Centre' },
-                { value: 1, label: 'Right' },
-              ]}
-              onChange={u => {
-                if (commitNumeric()) {
-                  cancelGesture();
-                  setReferences(v => ({ ...v, [part]: { ...refs, u } }));
-                }
-              }}
-            />
-            <span className="field-label">Along depth</span>
-            <Segment
-              label="Axial held reference"
-              value={refs.z}
-              options={[
-                { value: 0, label: 'Top' },
-                { value: 0.5, label: 'Centre' },
-                { value: 1, label: 'Bottom' },
-              ]}
-              onChange={z => {
-                if (commitNumeric()) {
-                  cancelGesture();
-                  setReferences(v => ({ ...v, [part]: { ...refs, z } }));
-                }
-              }}
-            />
+            {['u', 'z'].map(axis => (
+              <React.Fragment key={axis}>
+                <span className="field-label">{axis === 'u' ? 'Across section' : 'Along depth'}</span>
+                <Segment
+                  label={axis === 'u' ? 'Radial held reference' : 'Axial held reference'}
+                  value={effectiveRefs[axis]}
+                  options={(axis === 'u' ? ['Left', 'Centre', 'Right'] : ['Top', 'Centre', 'Bottom']).map((label, index) => ({ value: index / 2, label }))}
+                  onChange={value => {
+                    if (commitNumeric()) {
+                      cancelGesture();
+                      setReferences(v => ({ ...v, [part]: { ...refs, [axis]: value } }));
+                    }
+                  }}
+                />
+              </React.Fragment>
+            ))}
             {controls.map(c => (
               <NumberField
                 key={part + c.axis + c.kind + c.anchor}
@@ -612,6 +628,10 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
             ))}
             <span className="field-label">Snap</span>
             <Segment label="Section snap" value={increment} options={['0.1', '0.5', '1', '5']} onChange={setIncrement} />
+            <label className="number-field">
+              <span className="field-label">Custom snap · 0 disables snapping</span>
+              <input aria-label="Custom section snap" inputMode="decimal" value={increment} onChange={e => setIncrement(e.target.value)} />
+            </label>
           </FieldGroup>
           <FieldGroup title="Driving dimensions" detail="Every dependent output uses this section.">
             {selectedFields.map(d => (
@@ -620,12 +640,12 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
                 <span className="dimension-relation">
                   {d.driving ? 'Driving' : 'Following'}
                   {d.driverGroup ? ` · ${d.driverGroup}` : ''}
+                  {d.driverGroup && !d.driving && d.value !== null && <Button disabled={readonly} label={`Hold ${d.id}`} onClick={() => commitDimension(d.id, d.value)} />}
                 </span>
               </div>
             ))}
           </FieldGroup>
-          <details className="section-output-details" open>
-            <summary>Output line origins</summary>
+          <Disclosure className="section-output-details" open title="Output line origins">
             <Toggle checked={showOrigins} onChange={setShowOrigins} label={'Sheet and machining lines'} />
             <Toggle checked={showAssembly} onChange={setShowAssembly} label={'Assembly references'} />
             <div className="origin-list">
@@ -656,7 +676,7 @@ export default function SectionEditor({ joint, onChange, expanded = false, onExp
                 <p>{activeOrigin.meaning}</p>
               </div>
             )}
-          </details>
+          </Disclosure>
           <Toggle checked={showDimensions} onChange={setShowDimensions} label={'Show dimensions'} />
           <p className="muted small">Front and back continue into the outline. Their drawn right edges are view crops.</p>
         </aside>

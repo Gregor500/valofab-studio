@@ -2,17 +2,19 @@ import facts from './shopFields.json';
 import React, { useEffect, useRef, useState } from 'react';
 import { preparePacket, makeZip } from '../export/index.js';
 import { hashBytes } from '../geometry/digest.js';
+import { resetNativePreparation } from '../geometry/index.js';
 import { serializePortable } from '../project/index.js';
 import { shopDocuments, shopParts } from './shopDocuments.js';
-import { useWorkspace, Modal, Button, IconButton, Icon, NumberField, Fields, SelectField, Toggle, FieldGroup, Notice, download, safeName, clone, uid, fmt } from './shared.jsx';
+import { Disclosure, useWorkspace, Modal, Button, IconButton, Icon, NumberField, Fields, SelectField, Toggle, FieldGroup, Notice, download, safeName, clone, uid, fmt } from './shared.jsx';
 
 export default function ShopReview({ onClose }) {
-  const { project, editor, model, store, commitEditor, toast, guard, setBusy } = useWorkspace();
+  const { project, editor, model, store, commitEditor, toast, guard, setBusy, commitField } = useWorkspace();
   const [purpose, setPurpose] = useState('geometry');
   const [portable, setPortable] = useState('full');
   const [packet, setPacket] = useState(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
+  const [expired, setExpired] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [warnings, setWarnings] = useState([]);
   const [acknowledged, setAcknowledged] = useState(false);
@@ -56,6 +58,7 @@ export default function ShopReview({ onClose }) {
     setPending(true);
     setBusy(true);
     setError('');
+    setExpired(false);
     setPacket(null);
     abort.current = new AbortController();
     const expected = store.revision;
@@ -99,6 +102,7 @@ export default function ShopReview({ onClose }) {
       setPacket({ ...prepared, files, manifest, zip: makeZip(files) });
       revision.current = expected;
     } catch (e) {
+      setExpired(e.code === 'native_expired');
       if (e.name !== 'AbortError') setError(e.message);
     } finally {
       setPending(false);
@@ -113,10 +117,10 @@ export default function ShopReview({ onClose }) {
     }
     return true;
   };
-  const downloadZip = () => {
+  const downloadFile = (data, name, mime) => {
     if (!current()) return;
     try {
-      download(packet.zip, isDraft ? 'draft-reference-NONCUT.zip' : isJoint ? 'joint-inspection-NONCUT.zip' : 'lightbox-dxfs.zip', 'application/zip');
+      download(data, name, mime);
     } catch (e) {
       setError('Download failed: ' + e.message);
     }
@@ -127,6 +131,7 @@ export default function ShopReview({ onClose }) {
       if (record) record[key] = value;
     });
   const totalArea = parts.reduce((s, p) => s + (p.area || 0), 0) / 1e6;
+  const updateMember = (category, record, index, change) => updateFact(category, record.id, 'parts', change === null ? record.parts.filter((_, i) => i !== index) : record.parts.map((p, i) => (i === index ? { ...p, ...change } : p)));
   return (
     <Modal
       title="Review & export"
@@ -139,20 +144,27 @@ export default function ShopReview({ onClose }) {
         <>
           <span className="muted">{isDraft ? 'DRAFT references · no cutting DXFs' : isJoint ? 'NONCUT joint inspection' : packet ? 'Current geometry and final bytes verified' : 'Prepare the current job to enable downloads'}</span>
           <Button onClick={() => download(serializePortable(store.portable), safeName(project.name) + '.lightbox.json', 'application/json')} label={'Download job'} />
-          <Button disabled={!packet || pending || (!['geometry', 'draft'].includes(purpose) && !confirmed)} variant="primary" icon="download" onClick={downloadZip} label={isDraft ? 'Download DRAFT references' : isJoint ? 'Download inspection ZIP' : 'Download DXFs + documents'} />
+          <Button
+            disabled={!packet || pending || (!['geometry', 'draft'].includes(purpose) && !confirmed)}
+            variant="primary"
+            icon="download"
+            onClick={() => downloadFile(packet.zip, isDraft ? 'draft-reference-NONCUT.zip' : isJoint ? 'joint-inspection-NONCUT.zip' : 'lightbox-dxfs.zip', 'application/zip')}
+            label={isDraft ? 'Download DRAFT references' : isJoint ? 'Download inspection ZIP' : 'Download DXFs + documents'}
+          />
         </>
       }>
       <div className="review-layout">
         <div>
           <div className="review-summary">
-            <div className="review-stat">
-              <span>Physical part records</span>
-              <strong>{parts.length}</strong>
-            </div>
-            <div className="review-stat">
-              <span>Nominal area</span>
-              <strong>{fmt(totalArea, 3)} m²</strong>
-            </div>
+            {[
+              ['Physical part records', parts.length],
+              ['Nominal area', `${fmt(totalArea, 3)} m²`],
+            ].map(([label, value]) => (
+              <div className="review-stat" key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </div>
+            ))}
             <div className="review-stat">
               <span>Active profile</span>
               <strong style={{ fontSize: 13 }}>{editor.joint?.recipe.replaceAll('_', ' ') || editor.activeProfile || 'Box'}</strong>
@@ -160,6 +172,17 @@ export default function ShopReview({ onClose }) {
           </div>
           {isJoint && <Notice label={'Joint profiles are available as bounded inspection drawings. Their nominal dimensions and section validity do not qualify cutting output.'} />}
           {error && <Notice tone="error" label={error} />}
+          {expired && (
+            <Button
+              onClick={() => {
+                resetNativePreparation(project);
+                setExpired(false);
+                setError('');
+                setPacket(null);
+              }}
+              label="Reset exact checks"
+            />
+          )}
           {packet ? (
             <div className="review-files">
               {packet.files.map(file => (
@@ -169,19 +192,7 @@ export default function ShopReview({ onClose }) {
                     <strong>{file.name}</strong>
                     <span>{fmt(file.bytes.length / 1024, 1)} KiB</span>
                   </div>
-                  <IconButton
-                    icon="download"
-                    label={`Download ${file.name}`}
-                    onClick={() => {
-                      if (current()) {
-                        try {
-                          download(file.bytes, file.name, file.mime);
-                        } catch (error) {
-                          setError('Download failed: ' + error.message);
-                        }
-                      }
-                    }}
-                  />
+                  <IconButton icon="download" label={`Download ${file.name}`} onClick={() => downloadFile(file.bytes, file.name, file.mime)} />
                 </div>
               ))}
             </div>
@@ -205,21 +216,9 @@ export default function ShopReview({ onClose }) {
                 ))}
             </div>
           )}
-          <details className="geometry-details" open={openFacts} onToggle={e => setOpenFacts(e.currentTarget.open)}>
-            <summary>Shop facts & quantities</summary>
+          <Disclosure className="geometry-details" open={openFacts} onToggle={e => setOpenFacts(e.currentTarget.open)} title="Shop facts & quantities">
             <div style={{ paddingTop: 14 }}>
-              <NumberField
-                label="Order quantity"
-                value={editor.shop.orderQuantity}
-                min={1}
-                unit="pcs"
-                nullable
-                onCommit={v =>
-                  commitEditor('Change order quantity', e => {
-                    e.shop.orderQuantity = v;
-                  })
-                }
-              />
+              <NumberField label="Order quantity" value={editor.shop.orderQuantity} min={1} unit="pcs" nullable onCommit={v => commitField(['shop', 'orderQuantity'], v, 'Change order quantity')} />
               {Object.entries(facts).map(([category, definition]) => (
                 <FieldGroup key={category} title={definition.title}>
                   {editor.shop[category].map(record => (
@@ -243,46 +242,9 @@ export default function ShopReview({ onClose }) {
                           <h4>Contents</h4>
                           {record.parts.map((part, index) => (
                             <div className="field-grid" key={index}>
-                              <SelectField
-                                label="Part"
-                                value={part.partId}
-                                options={targetOptions.filter(option => packingTargets.includes(option.value))}
-                                onChange={v =>
-                                  updateFact(
-                                    category,
-                                    record.id,
-                                    'parts',
-                                    record.parts.map((p, i) => (i === index ? { ...p, partId: v } : p)),
-                                  )
-                                }
-                              />
-                              <NumberField
-                                label="Count"
-                                value={part.count}
-                                min={0}
-                                max={1000000}
-                                unit="each"
-                                nullable
-                                onCommit={v =>
-                                  updateFact(
-                                    category,
-                                    record.id,
-                                    'parts',
-                                    record.parts.map((p, i) => (i === index ? { ...p, count: v } : p)),
-                                  )
-                                }
-                              />
-                              <Button
-                                onClick={() =>
-                                  updateFact(
-                                    category,
-                                    record.id,
-                                    'parts',
-                                    record.parts.filter((_, i) => i !== index),
-                                  )
-                                }
-                                label={'Remove part'}
-                              />
+                              <SelectField label="Part" value={part.partId} options={targetOptions.filter(option => packingTargets.includes(option.value))} onChange={v => updateMember(category, record, index, { partId: v })} />
+                              <NumberField label="Count" value={part.count} min={0} max={1000000} unit="each" nullable onCommit={v => updateMember(category, record, index, { count: v })} />
+                              <Button onClick={() => updateMember(category, record, index, null)} label={'Remove part'} />
                             </div>
                           ))}
                           <Button
@@ -293,23 +255,23 @@ export default function ShopReview({ onClose }) {
                         </>
                       )}
                       {category === 'manualQuantities' && (
-                        <label className="text-field">
-                          <span className="field-label">Linked component IDs (comma separated)</span>
-                          <input
-                            defaultValue={record.sourceIds.join(', ')}
-                            onBlur={e =>
-                              updateFact(
-                                category,
-                                record.id,
-                                'sourceIds',
-                                e.target.value
-                                  .split(',')
-                                  .map(s => s.trim())
-                                  .filter(Boolean),
-                              )
-                            }
-                          />
-                        </label>
+                        <NumberField
+                          text
+                          unit=""
+                          label="Linked component IDs (comma separated)"
+                          value={record.sourceIds.join(', ')}
+                          onCommit={value =>
+                            updateFact(
+                              category,
+                              record.id,
+                              'sourceIds',
+                              value
+                                .split(',')
+                                .map(s => s.trim())
+                                .filter(Boolean),
+                            )
+                          }
+                        />
                       )}
                       <Button
                         icon="trash"
@@ -335,7 +297,7 @@ export default function ShopReview({ onClose }) {
                 </FieldGroup>
               ))}
             </div>
-          </details>
+          </Disclosure>
         </div>
         <aside className="review-aside">
           <h3>Package</h3>
@@ -403,26 +365,8 @@ export default function ShopReview({ onClose }) {
                   })
                 }
               />
-              <Toggle
-                checked={editor.lighting.stockSideConfirmed}
-                onChange={value =>
-                  commitEditor('Confirm print side', e => {
-                    e.lighting.stockSideConfirmed = value;
-                  })
-                }
-                label={'I checked the print side'}
-              />
-              <NumberField
-                label="Installation down"
-                value={editor.backingDrainage.installationDownDeg}
-                nullable
-                unit="°"
-                onCommit={value =>
-                  commitEditor('Change installation down', e => {
-                    e.backingDrainage.installationDownDeg = value;
-                  })
-                }
-              />
+              <Toggle checked={editor.lighting.stockSideConfirmed} onChange={value => commitField(['lighting', 'stockSideConfirmed'], value, 'Confirm print side')} label={'I checked the print side'} />
+              <NumberField label="Installation down" value={editor.backingDrainage.installationDownDeg} nullable unit="°" onCommit={value => commitField(['backingDrainage', 'installationDownDeg'], value, 'Change installation down')} />
             </FieldGroup>
           )}
           {pending ? (

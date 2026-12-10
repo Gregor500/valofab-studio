@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> valofab-studio@0.1.1 package:release
+> python3 scripts/package-release.py
+
+Packaged Valofab_Studio_0.1.1_Ready.zip: 18,492,534 bytes; all 9 members verified.

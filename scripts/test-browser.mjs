@@ -2,6 +2,9 @@ import { spawnSync } from 'node:child_process';
 
 const suites = [
   'tests/profile-browser.mjs',
+  'tests/critical-ui-browser.mjs',
+  'tests/project/critical-browser.mjs',
+  'tests/lighting/browser-critical.mjs',
   'tests/backing-browser.mjs',
   'tests/project/browser-storage.mjs',
   'tests/project/browser-originals.mjs',

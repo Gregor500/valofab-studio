@@ -1,0 +1,317 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> valofab-studio@0.1.1 test:browser
+> node scripts/test-browser.mjs
+
+
+tests/profile-browser.mjs
+PASS All 11 profiles appear in construction order
+PASS Every picker option resolves and renders its physical section
+PASS Inline dimensions commit exact decimal values and undo in one step
+PASS Incomplete and invalid inline dimensions stay drafts until Escape
+PASS Held left, centre and right references produce exact width inverse edits
+PASS Held top, centre and bottom references produce exact length inverse edits
+PASS Sub-4-pixel pointer movement creates no edit
+PASS Valid drag commits one snapped edit and one undo restores original
+PASS Part-body drag chooses the dominant free axis
+PASS Invalid release discards a previously valid ghost
+PASS Escape cancels an active captured gesture
+PASS Lost pointer capture cancels an active gesture
+PASS A pointer-cancel event cancels an active gesture
+PASS Alt bypasses 5 mm snapping
+PASS Keyboard movement uses selected snap and one undo
+PASS Wheel zoom fixes the physical point under pointer
+PASS Background pan changes camera without an authored edit
+PASS Back movement preserves entered fit and moves its receiving seat
+PASS Dimension b edits back fit without moving the receiving seat
+PASS Glass slot origins retain C as centre reference with C1/C2 physical walls
+PASS Default held references use back bottom, ring bottom and skirt right
+PASS Mobile section stacks inspector and keeps dimension input usable
+PASS Production page has no uncaught browser errors
+
+tests/critical-ui-browser.mjs
+{
+  "passed": 14,
+  "checks": [
+    "halo variant is authorable in the core section",
+    "halo supplier and standoff records are reachable",
+    "blur stages process text without committing partial records",
+    "invalid reference cannot enter a committed process record",
+    "unfinished numeric process field blocks whole-record Save",
+    "complete process record commits atomically",
+    "Escape restores text without changing committed evidence",
+    "selecting the current profile preserves measured process evidence",
+    "focused resize keyboard gesture honors its held right reference",
+    "identical-section A–B–A ownership change cannot revive an old inline draft",
+    "changing one source role retains saved color assignments for review",
+    "invalid staged backing input requires explicit discard before closing",
+    "confirmed discard closes backing without changing saved geometry",
+    "critical UI flows emit no uncaught application errors"
+  ],
+  "errors": []
+}
+
+tests/project/critical-browser.mjs
+{
+  "passed": 9,
+  "checks": [
+    "New retains the active owner while outgoing data is durable and incoming save waits",
+    "New activates only after the actual IndexedDB candidate commit and preserves outgoing previous",
+    "Saved-version UI writes durable metadata and downloads the chosen snapshot",
+    "Version deletion becomes visible only after its metadata is durable",
+    "Reselecting the same profile preserves its measured process and produces no history revision",
+    "An actual failed incoming IndexedDB Open leaves job, history and outgoing save intact",
+    "Reload saved copy recovers a usable writer after the failed operation",
+    "A delayed initial storage read rejects profile edits before hydration can replace the owner",
+    "A rejected material label retains its visible invalid draft until explicit discard"
+  ],
+  "errors": [],
+  "selectedVersionId": "a72321f3-e900-4677-9e34-9d95d9bf6be2"
+}
+
+tests/lighting/browser-critical.mjs
+{
+  "passed": 11,
+  "checks": [
+    "pristine physical LED enable selects the original adaptive default",
+    "fresh jobs do not offer historical algorithms as creation tools",
+    "Reset pitches restores Auto and clears all three advanced multipliers",
+    "source envelope drafts cannot overwrite a newer committed source",
+    "discarding the source draft displays the current source facts",
+    "Classic remains a proposal until explicit Apply",
+    "unapplied stock SVG and tiled print retain actual strands, entries and source envelope",
+    "Classic Apply persists promoted finished-member identities and entry anchors",
+    "Classic numeric editing refuses an outside full body without changing saved pose",
+    "UI deletion preserves a locked strand and its module exactly",
+    "critical lighting browser workflows have no page errors"
+  ],
+  "errors": []
+}
+
+tests/backing-browser.mjs
+{
+  "passed": 8,
+  "checks": [
+    "member gesture moves connected endpoints from pointer-down geometry and creates one local Undo",
+    "shared endpoint drag follows original constrained endpoint and attached-member semantics",
+    "Alt detachment is captured at pointer-down even when Alt is released during the gesture",
+    "crossing an unrelated endpoint does not acquire a new attachment midway",
+    "Escape discards the whole connected gesture and adds no local history",
+    "numeric endpoint changes use the same connected-geometry solver",
+    "Apply commits the complete connected frame as one global transaction and one Undo restores it",
+    "frame editing has no browser errors"
+  ],
+  "errors": []
+}
+
+tests/project/browser-storage.mjs
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 11,
+  "checks": [
+    "empty storage hydrated before defaults save",
+    "first atomic autosave revision",
+    "second tab sees exact current state",
+    "second atomic autosave revision",
+    "stale tab cannot overwrite",
+    "current survives conflict",
+    "previous autosave retained",
+    "portable source bytes survive browser file cycle",
+    "corrupt current exposes recoverable raw data",
+    "corrupt current not overwritten by defaults",
+    "corrupt bytes unchanged"
+  ]
+}
+
+tests/project/browser-originals.mjs
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 4,
+  "checks": [
+    "real DXF upload retains UTF-8 BOM and CRLF bytes exactly",
+    "original import name and provenance survive source replacement",
+    "original download is byte-identical to uploaded file",
+    "source import and original download have no browser errors"
+  ],
+  "filename": "retained-bom.dxf",
+  "errors": []
+}
+
+tests/import-browser.mjs
+PASS DXF inspection and decode use workers and one accepted import is undoable
+PASS Unitless DXF reaches units review and applies the explicitly chosen scale
+PASS Cancelling inspection ignores its deliberately delayed reply
+PASS A newer file owns the pending import and supersedes the older worker
+PASS A concurrent project revision cancels parse before atomic source replacement
+PASS Import workflows have no uncaught browser errors
+
+tests/recovery-browser.mjs
+PASS Future joint is retained read only and remains downloadable
+PASS Explicit replacement of a future joint uses current defaults and Undo preserves future payload
+PASS Standalone recovery mounts without an editor and creates no default database
+PASS Classic recovery reads the bounded six snapshots and returns exact malformed text
+PASS Recovery materializes only retained original bytes and saved-version snapshots
+PASS Raw download preempts pending metadata and does not change retained records
+PASS No uncaught errors occur in retained-joint and recovery workflows
+
+tests/lighting/browser-lighting.mjs
+{
+  "engine": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "passed": 9,
+  "checks": [
+    "primary worker generates saved centre positions",
+    "centre generation leaves physical modules separate",
+    "wire guide toggle preserves centre IDs and poses",
+    "manual centre coordinate edit retains stable identity",
+    "physical proposal leaves existing committed modules intact",
+    "physical Apply commits the source solver proposal",
+    "switching physical LEDs off retains exact saved modules",
+    "browser restart restores primary and physical positions exactly",
+    "browser execution has no page errors"
+  ],
+  "errors": []
+}
+
+tests/lighting/browser-features.mjs
+{
+  "passed": 21,
+  "checks": [
+    "centre replacement consent decline preserves exact prior roster",
+    "accepted centre regeneration is one reversible transaction",
+    "eraser pan threshold stays sticky after returning to the down point",
+    "eraser tap deletes one centre and Undo retains the active tool",
+    "selected centre neighbour distance uses fixed 14 CSS pixel labels",
+    "standalone centre reference contains exactly one DXF POINT per saved centre",
+    "editing one Auto pitch persists a complete resolved along/across pair",
+    "Classic relayout durably retains a before version",
+    "supplied electrical data importer retains unknown module/source ratings",
+    "Apply to Backing freezes actual saved module IDs and poses",
+    "identical feature Apply creates neither duplicate history nor operands",
+    "saved relative-field v2 runs its original bounded model and clips receiving holes",
+    "stock SVG and tiled print download the source scale-checked NONCUT documents",
+    "authored placement curves retain explicit editable paths",
+    "manual strand editor retains ordered identities and explicit lock",
+    "installation authoring preserves unknown equipment envelopes and independent NONCUT routes",
+    "directed external corridor permission remains explicit authored reference intent",
+    "explicit adaptive transition preserves existing physical module identities and poses",
+    "manual manufacturer choice retains a consistent declared immutable product snapshot",
+    "adaptive body override persists without silently resizing saved module products",
+    "expanded lighting workflows have no browser errors"
+  ],
+  "errors": []
+}
+
+tests/lighting/browser-mapped.mjs
+{
+  "passed": 6,
+  "checks": [
+    "mapped automatic result remains a proposal until Apply",
+    "exact mapped Apply retains role-origin bindings for each generated body",
+    "practical Check audits retained positions without regeneration",
+    "component-scope regeneration is enabled by explicit owner selection",
+    "selected-component replacement passes the owned mapped assembly",
+    "mapped and practical browser paths have no browser errors"
+  ],
+  "errors": []
+}
+
+tests/lighting/browser-references.mjs
+{
+  "passed": 8,
+  "checks": [
+    "legacy product copies preserve immutable parent/root measurements and explicit reasons",
+    "manual Add uses current exact geometry and retains three independently identified bodies",
+    "successful verified Auto-wire is saved in its original action",
+    "current Auto-wire downloads the source-exact NONCUT 100 mm scale reference",
+    "reopened saved reference retains geometry without preserving runtime acceptance",
+    "body visibility leaves identity hit targets and labels available",
+    "cone/view assumptions remain local visual state and do not alter engineering intent",
+    "custom product, wire reference and view controls have no browser errors"
+  ],
+  "errors": []
+}
+
+tests/browser-exports.mjs
+{
+  "passed": 10,
+  "results": [
+    {
+      "name": "ordinary-box direct and ZIP glass are byte-identical",
+      "passed": true
+    },
+    {
+      "name": "ordinary-box manifest matches all delivered bytes",
+      "passed": true
+    },
+    {
+      "name": "ordinary Box actual roster has no unauthored supports",
+      "passed": true
+    },
+    {
+      "name": "390px workspace has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "name": "ordinary browser has no uncaught application errors",
+      "passed": true
+    },
+    {
+      "name": "offline-nurbs direct and ZIP glass are byte-identical",
+      "passed": true
+    },
+    {
+      "name": "offline-nurbs manifest matches all delivered bytes",
+      "passed": true
+    },
+    {
+      "name": "offline native offset retains SPLINE entities",
+      "passed": true
+    },
+    {
+      "name": "self-contained offline build made no network request",
+      "passed": true
+    },
+    {
+      "name": "offline native build has no uncaught errors",
+      "passed": true
+    }
+  ]
+}
+
+tests/browser-workspace.mjs
+{
+  "passed": 18,
+  "checks": [
+    "incomplete numeric draft never changes committed width",
+    "unfinished measurement blocks export navigation",
+    "Escape restores the current numeric value",
+    "A to B to A never revives a stale numeric draft",
+    "unfinished hidden Settings field reopens and focuses its owner",
+    "saved profile is selectable from the profile picker",
+    "custom profile update persists current dimensions",
+    "custom profile deletion preserves current job dimensions",
+    "ordinary Glass opens its actual construction settings without a section crash",
+    "named version download is a complete portable snapshot",
+    "version delete leaves the current job untouched",
+    "cable placement is staged and leaves committed job intact",
+    "actual confirmed staged cable Apply preserves exact receipt",
+    "backing Apply is one undoable transaction",
+    "DRAFT package contains no cutting DXF",
+    "DRAFT includes all references and a portable job",
+    "DRAFT findings preserve unresolved production facts",
+    "workspace flows emit no uncaught application errors"
+  ]
+}
+
+tests/offline-recovery-browser.mjs
+{
+  "passed": 6,
+  "checks": [
+    "file recovery reads the actual file-app saved namespace",
+    "independent recovery downloads the exact retained job",
+    "file recovery worker extracts a saved version",
+    "recovery remains independent of the app graph",
+    "offline recovery performs no network request",
+    "offline recovery emits no browser errors"
+  ]
+}

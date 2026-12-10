@@ -6,6 +6,22 @@ import { writeDxf, circleEntity } from '../../src/export/dxf.js';
 import { shopDocuments, shopParts } from '../../src/ui/shopDocuments.js';
 import { calculateLighting, applyLightingProposal, projectLightingSnapshot } from '../../src/lighting/index.js';
 const decode = bytes => new TextDecoder().decode(bytes);
+test('fabrication Glass mirrors every outline, bore and rebate shoulder without changing cut geometry', async () => {
+  const project = createProject({mode:'box'}), geometry = structuredClone(await prepareGeometry(project));
+  const glass = geometry.parts.glass[0];
+  glass.bores.push({x:31,y:47,radius:3,diameter:6});
+  const before = structuredClone(geometry);
+  const result = shopDocuments(project, geometry, {purpose:'fabrication',draft:true});
+  const html = decode(result.files.find(file => file.name === 'fabrication.html').bytes);
+  const view = html.split('<h2>glass</h2>')[1].split('<h2>backing</h2>')[0];
+  assert.match(view, /L-500,0/);
+  assert.match(view, /cx="-31" cy="47" r="3"/);
+  assert.match(view, /data-operation="rebate-shoulder"/);
+  assert.match(view, /L-498,2/);
+  assert.match(html, /Glass is shown rear face up, reflected about X=0/);
+  assert.match(html, /Remaining skin mm/);
+  assert.deepEqual(geometry, before);
+});
 function completeFacts(project, geometry) {
   const e=project.editors[project.activeMode], parts=shopParts(project,geometry);
   e.shop.orderQuantity=3;

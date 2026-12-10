@@ -1,5 +1,5 @@
 import { browserHarness } from "./browser-helpers.mjs";
-import { createProject, parsePortable, serializePortable, ProjectStore, makeSourceAsset } from "../src/project/index.js";
+import { createProject, serializePortable, ProjectStore, createSourceProvenance } from "../src/project/index.js";
 import { starterJoint } from "../src/profile/index.js";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -36,16 +36,16 @@ async function download(p, button) {
 }
 const activeJoint = (d) => d.project.editors[d.project.activeMode].joint;
 const original = new Uint8Array([0xef, 0xbb, 0xbf, ...new TextEncoder().encode("original DXF\r\n0\r\nEOF\r\n")]);
-const base = parsePortable(createProject());
-base.provenance.assets.push(makeSourceAsset(original));
-base.provenance.imports.push({ id: "recovery-original", assetId: base.provenance.assets[0].id, displayName: "exact-original.dxf", borderIds: [], flipY: true });
+const base = createProject();
 const fixtureStore = new ProjectStore(base);
-fixtureStore.addVersion("Retained version");
+fixtureStore.importSource(createSourceProvenance({ borders: base.editors.letter.borders, units: { basis: 'declared', unit: 'mm', headerCode: 4, scaleToMm: 1 }, diagnostics: [], omissions: {} }, original, { displayName: 'exact-original.dxf' }));
+await fixtureStore.checkpoint("Retained version", async () => {});
 const valid = serializePortable(fixtureStore.portable);
 const malformed = " {invalid JSON retained exactly\r\nwith whitespace  ";
 try {
   page = await newPage();
   await page.goto(h.url);
+  await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
   await test("Future joint is retained read only and remains downloadable", async () => {
     const p = createProject({ mode: "box" });
     p.editors.box.joint = { recipe: "P6_SLOT_STRIP", revision: 42, T_f: 999, futureData: { identity: "opaque", values: [7, 8] } };

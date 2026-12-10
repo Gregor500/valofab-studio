@@ -1,10 +1,11 @@
 import { build } from 'esbuild';
-import { readFile, writeFile, mkdir, cp, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, cp, readdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 
+await rm('dist', { recursive: true, force: true });
 await mkdir('dist', { recursive: true });
 await cp('public', 'dist', { recursive: true });
 await cp('src/recovery', 'dist', { recursive: true });
@@ -85,13 +86,20 @@ await writeFile('dist/Valofab_Studio.html', offline);
 const inputs=[...new Set(Object.values(graph).flatMap(entries=>Object.keys(entries)))].sort();
 if(inputs.some(file=>file.startsWith('tests/')||file.includes('/reference/')))throw Error('Test/reference code entered the production bundle.');
 const sha256=bytes=>createHash('sha256').update(bytes).digest('hex');
+async function assetFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  return (await Promise.all(entries.map(entry => {
+    const file = path.join(directory, entry.name);
+    return entry.isDirectory() ? assetFiles(file) : file;
+  }))).flat().sort();
+}
 await writeFile('dist/BUILD_MANIFEST.json',JSON.stringify({
-  version:'0.1.0',sourceBaseline:'9e3c74085817d3db7f39ca7f6e58b936cfe630d8',
+  version:JSON.parse(await readFile('package.json','utf8')).version,sourceBaseline:'9e3c74085817d3db7f39ca7f6e58b936cfe630d8',
   lockfileSha256:sha256(await readFile('package-lock.json')),
   firstPartyBundledInputs:inputs.filter(file=>file.startsWith('src/')&&!file.startsWith('src/geometry/vendor/')),
   firstPartyStandaloneInputs:['public/recovery.html','src/recovery/recovery.js','src/recovery/recovery-worker.js','src/ui/styles.css'],
   externalPackages:inputs.filter(file=>!file.startsWith('src/')),
-  assets:Object.fromEntries(await Promise.all(['dist/index.html','dist/Valofab_Studio.html','dist/recovery.html','src/geometry/vendor/smooth.wasm','src/geometry/vendor/analytic.wasm'].map(async file=>{const bytes=await readFile(file);return[file,{bytes:bytes.length,sha256:sha256(bytes)}];}))),
+  assets:Object.fromEntries(await Promise.all((await assetFiles('dist')).map(async file=>{const bytes=await readFile(file);return[file,{bytes:bytes.length,sha256:sha256(bytes)}];}))),
 },null,2));
 console.log(`Built interface: ${(Buffer.byteLength(html) / 1024).toFixed(0)} KiB; complete offline file: ${(Buffer.byteLength(offline)/1024/1024).toFixed(1)} MiB`);
 

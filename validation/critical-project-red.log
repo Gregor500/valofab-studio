@@ -1,0 +1,200 @@
+✖ durable New/Open writes outgoing then incoming and publishes only after success (24.300634ms)
+✖ failed replacement and version writes preserve owner, metadata, history and drafts (9.064845ms)
+✖ named/recovery limits reject explicitly without evicting any version (9.131654ms)
+✖ original bytes and versions do not consume engineering Undo capacity (3681.845077ms)
+✖ non-retained imports use legacy lineage; repeated retained imports have disjoint identity (6.171292ms)
+✖ provenance canonicalization v1 matches the original input transformation (5.262682ms)
+✖ portable provenance rejects dangling, ambiguous, malformed and unacknowledged records (8.018908ms)
+✖ process validation preserves valid historical records and rejects malformed records (1.800355ms)
+✖ preset libraries validate before use and migrate historical defaults/settings (0.385593ms)
+✖ serialized writer accepts explicit candidates and does not rotate previous on duplicate notifications (3.815771ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 0
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3898.651799
+
+✖ failing tests:
+
+test at tests/project/critical-data.test.mjs:17:1
+✖ durable New/Open writes outgoing then incoming and publishes only after success (24.300634ms)
+  TypeError [Error]: store.replaceDurably is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:23:25)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+
+test at tests/project/critical-data.test.mjs:35:1
+✖ failed replacement and version writes preserve owner, metadata, history and drafts (9.064845ms)
+  TypeError [Error]: store.replaceDurably is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:40:30)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at tests/project/critical-data.test.mjs:53:1
+✖ named/recovery limits reject explicitly without evicting any version (9.131654ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:57:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /limit|20/,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:65:1
+✖ original bytes and versions do not consume engineering Undo capacity (3681.845077ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 4
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:75:1
+✖ non-retained imports use legacy lineage; repeated retained imports have disjoint identity (6.171292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + {
+  +   assetId: '319efd27df6095a2899023fffeaea06b96f99ceb6fd16023e7c46a3842adbf89',
+  +   borderIds: [
+  +     'R0',
+  +     'H0'
+  +   ],
+  +   canonicalizationVersion: 1,
+  +   decoderVersion: 'v4-dxf-native-1',
+  +   diagnostics: [],
+  +   displayName: 'art.dxf',
+  +   flipY: true,
+  +   geometrySha256: '2badc4b01c54585dc1260081cae397242bccbd9f60056619e6ff39b2765600c8',
+  +   id: 'import-eda00245-b530-44fa-9e6c-dd40aa08a94f',
+  +   importedAt: '2026-12-10T07:39:58.731Z',
+  +   textEncoding: 'utf-8',
+  +   units: {
+  +     basis: 'declared',
+  +     headerCode: 4,
+  +     scaleToMm: 1,
+  +     unit: 'mm'
+  +   },
+  +   warningsAcknowledged: true
+  + }
+  - undefined
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:77:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'import-eda00245-b530-44fa-9e6c-dd40aa08a94f', assetId: '319efd27df6095a2899023fffeaea06b96f99ceb6fd16023e7c46a3842adbf89', displayName: 'art.dxf', importedAt: '2026-12-10T07:39:58.731Z', decoderVersion: 'v4-dxf-native-1', textEncoding: 'utf-8', units: { basis: 'declared', unit: 'mm', headerCode: 4, scaleToMm: 1 }, flipY: true, borderIds: [ 'R0', 'H0' ], geometrySha256: '2badc4b01c54585dc1260081cae397242bccbd9f60056619e6ff39b2765600c8', canonicalizationVersion: 1, diagnostics: [], warningsAcknowledged: true },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:87:1
+✖ provenance canonicalization v1 matches the original input transformation (5.262682ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + '2badc4b01c54585dc1260081cae397242bccbd9f60056619e6ff39b2765600c8'
+  - 'b1bef82316c9def84a2f0c24fb16f71fe5a2dce72be39d7c6757ca30da8de48a'
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:93:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '2badc4b01c54585dc1260081cae397242bccbd9f60056619e6ff39b2765600c8',
+    expected: 'b1bef82316c9def84a2f0c24fb16f71fe5a2dce72be39d7c6757ca30da8de48a',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:96:1
+✖ portable provenance rejects dangling, ambiguous, malformed and unacknowledged records (8.018908ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception: invalid provenance variant 0
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:119:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:128:1
+✖ process validation preserves valid historical records and rejects malformed records (1.800355ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:132:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /process/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:141:1
+✖ preset libraries validate before use and migrate historical defaults/settings (0.385593ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:143:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /preset|profile/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests/project/critical-data.test.mjs:158:1
+✖ serialized writer accepts explicit candidates and does not rotate previous on duplicate notifications (3.815771ms)
+  TypeError [Error]: store.replaceDurably is not a function
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/valofab-studio/tests/project/critical-data.test.mjs:163:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

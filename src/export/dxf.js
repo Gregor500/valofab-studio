@@ -1,7 +1,6 @@
 import { buildUntrustedNativeEntities } from '../geometry/native/dxfWriter.js';
 import { transformNative } from '../geometry/native/model.js';
-import { DeliveryLedger, verifyDeliveryFile, decodeDeliveryDXF } from '../geometry/native/deliveryVerification.js';
-import { hashBytes } from '../geometry/digest.js';
+import { DeliveryLedger, verifyDeliveryFile } from '../geometry/native/deliveryVerification.js';
 import { nativeFromPoints } from '../geometry/dxf.js';
 import { boundsOf } from '../geometry/math.js';
 
@@ -66,14 +65,53 @@ export function lineEntity(a, b, layer, mirrorY = true) {
   return entity('LINE', layer, 'AcDbLine', point(reflect(a)) + point(reflect(b), 11));
 }
 
+function processNotes(model, family) {
+  const s = model.input.settings, glass = family === 'glass', stock = s.materialThickness ?? 4, tool = glass ? (s.glassRouterBitDiameter ?? (model.input.mode === 'box' ? 3 : 10)) : family === 'vinyl' ? 0 : (s.backingRouterBitDiameter ?? 3);
+  const label = (custom, fallback) => {
+    const text = (custom || '').trim() || fallback || 'unspecified';
+    return /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(text) ? text.replace(/^#(.)(.)(.)$/, '#$1$1$2$2$3$3').toUpperCase() : text;
+  };
+  const notes = [
+    `Type: ${family === 'supports' ? 'REARFRAME' : family.toUpperCase()}`,
+    glass ? 'Coordinates: CAD Y-up; intentional Glass X mirror retained' : 'Coordinates: CAD Y-up; editor (x,y) maps to (x,-y); source orientation retained',
+    glass && tool === 0 ? 'Router Bit Diameter: unspecified (geometry only)' : `Router Bit Diameter: ${tool}mm`,
+    `Material Thickness: ${stock}mm`,
+    `Glass Type: ${label(s.customGlassType, s.glassType)}`,
+    `Material Color: ${label(s.customMaterialColor, s.materialColor)}`,
+  ];
+  if (glass) {
+    const rebate = model.parts.glass.flatMap(p => p.operations).find(o => o.kind === 'rebate');
+    notes.push(
+      'Glass contract: through-profile-and-rebate-v1',
+      `Glass_Original + Glass_Original_Holes: THROUGH; nominal stock ${stock}mm`,
+      rebate ? `Glass_Offset + Glass_Offset_Holes: REBATE shoulder; depth ${rebate.depth}mm; face ${rebate.face}; remaining ${stock - rebate.depth}mm` : 'Glass_Offset + Glass_Offset_Holes: NO-OP (zero width); cutting contours omitted',
+      'Rebate region: through material minus full-thickness interior; reference only, NOT CAM toolpath',
+    );
+  } else {
+    notes.push(`Cut Depth: ${s.isCutDepthThrough === false ? `${s.cutDepth}mm` : 'Through'}`);
+    if (s.attachmentTrimCutDepth !== undefined) notes.push(`Attachment Trim Cut Depth: ${s.isAttachmentTrimCutDepthHalf ? 'Half' : `${s.attachmentTrimCutDepth}mm`}`);
+    if (s.attachmentTrimRouterBitDiameter !== undefined) notes.push(`Attachment Trim Router Bit Dia: ${s.attachmentTrimRouterBitDiameter}mm`);
+  }
+  for (const [key, name] of Object.entries({
+    sideDepth: 'Side Depth',
+    sideThickness: 'Side Thickness',
+    frameFlange: 'Frame Flange',
+    frameHoleSpacing: 'Frame Hole Spacing',
+    rearFrameInset: 'Rear Frame Inset',
+    rearFrameProfileWidth: 'Rear Frame Profile Width',
+    rearFrameHoleSpacing: 'Rear Frame Hole Spacing',
+  }))
+    if (s[key] !== undefined) notes.push(`${name}: ${s[key]}mm`);
+  return notes.map(safeText);
+}
+
 export function productionDxf(model, family, options = {}) {
   const parts = options.parts || model.parts[family];
   const chunks = [], boundaries = [], auxiliary = [], centres = [];
   const s = model.input.settings;
-  const labels = [safeText(`Valofab ${family}; millimetres; project ${model.input.name || 'Untitled'}`)];
+  const labels = [safeText(`Valofab ${family}; millimetres; project ${model.input.name || 'Untitled'}`), ...processNotes(model, family)];
   if (options.color) labels.push(safeText(`Vinyl film color ${options.color}`));
-  if (family === 'glass') labels.push(safeText(`Front stock ${s.materialThickness ?? 4} mm; router diameter ${s.glassRouterBitDiameter ?? 0} mm; globally mirrored X`));
-  if (family === 'backing') labels.push(safeText(`Backing router diameter ${s.backingRouterBitDiameter ?? 0} mm; final perimeter is the bending reference`));
+  if (family === 'backing') labels.push('The final Backing perimeter is the bending reference.');
   const addLoop = (part, loop, layer, operationKind = 'stock', operationPartId = part.id) => {
     if (!loop.native) throw new Error('Display-only geometry cannot be exported as a cut.');
     const native = family === 'glass' ? transformNative(loop.native, -1, 1) : loop.native;
@@ -145,18 +183,13 @@ export function productionDxf(model, family, options = {}) {
   return { bytes, intent };
 }
 
-export function inspectionDxf(model) {
-  const labels = ['NONCUT INSPECTION ONLY - exclude every layer from CAM.', safeText(`Profile ${model.input.joint?.recipe || 'legacy'}; no machining approval`)];
-  const chunks = [];
-  for (const contour of model.source.contours) chunks.push(buildUntrustedNativeEntities(transformNative(contour.native, 1, -1), 'Joint_Inspection_NONCUT'));
-  for (const part of model.parts.glass)
-    for (const guide of part.guides.filter(g => g.kind === 'loop')) {
-      for (let i = 0; i < guide.points.length; i++) chunks.push(lineEntity(guide.points[i], guide.points[(i + 1) % guide.points.length], 'Joint_Interior_NONCUT'));
-    }
-  const bytes = writeDxf(chunks, labels);
-  const decoded = decodeDeliveryDXF(bytes, new DeliveryLedger(0));
-  if (decoded.entities.some(e => !['Joint_Inspection_NONCUT', 'Joint_Interior_NONCUT', 'Manufacturing_Info'].includes(e.layer))) throw new Error('Inspection output contains an unexpected cutting layer.');
-  return { bytes, proof: { sha256: hashBytes(bytes), bytes: bytes.length, scope: 'NONCUT', entities: decoded.entities.length } };
+export function inspectionDxf(model, intent = model.study?.[0], used = 0) {
+  if (!model.inspectionVerified || !intent || !model.study.includes(intent)) throw Error('The complete joint study is not prepared.');
+  const bytes = writeDxf(
+    intent.boundaries.map(b => buildUntrustedNativeEntities(b.contour, b.layer)),
+    intent.labels,
+  );
+  return { bytes, intent, proof: { ...verifyProductionFile({ bytes, intent }, used), scope: 'NONCUT' } };
 }
 
 export function verifyProductionFile(file, used = 0) {

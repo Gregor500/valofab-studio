@@ -67,9 +67,9 @@ test('generic commands cannot mint an acceptance receipt; audited Apply cannot c
   assert.equal(invalidateChangedLightingAcceptance(before, after, 'box').editors.box.lighting.acceptedDigest, null);
 });
 
-test('committed edits and history cannot resurrect stale physical confirmations, and undo retains saved versions', () => {
+test('committed edits and history cannot resurrect stale physical confirmations, and undo retains saved versions', async () => {
   const store = new ProjectStore(approved());
-  const version = store.addVersion('Before physical edit');
+  const { id: version } = await store.checkpoint('Before physical edit', async () => {});
   store.updateEditor('Change physical width', e => {
     e.boxWidth++;
   });

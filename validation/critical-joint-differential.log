@@ -1,0 +1,34 @@
+✔ P00 box: complete original study inventory, every nominal boundary and stock/Z label (26.999106ms)
+✔ P01 box: complete original study inventory, every nominal boundary and stock/Z label (32.167657ms)
+✔ P3 box: complete original study inventory, every nominal boundary and stock/Z label (16.492572ms)
+✔ P4 box: complete original study inventory, every nominal boundary and stock/Z label (24.153536ms)
+✔ P5 box: complete original study inventory, every nominal boundary and stock/Z label (15.356243ms)
+✔ P6_STEP box: complete original study inventory, every nominal boundary and stock/Z label (17.796278ms)
+✔ P6_SLOT_STRIP box: complete original study inventory, every nominal boundary and stock/Z label (19.999904ms)
+✔ P6_SLOT_METAL box: complete original study inventory, every nominal boundary and stock/Z label (16.09466ms)
+✔ P8 box: complete original study inventory, every nominal boundary and stock/Z label (11.21003ms)
+✔ P9_INNER box: complete original study inventory, every nominal boundary and stock/Z label (14.736021ms)
+✔ P9_OUTER box: complete original study inventory, every nominal boundary and stock/Z label (13.923753ms)
+✔ P00 letter: complete original study inventory, every nominal boundary and stock/Z label (191.978607ms)
+✔ P01 letter: complete original study inventory, every nominal boundary and stock/Z label (431.542477ms)
+✔ P3 letter: complete original study inventory, every nominal boundary and stock/Z label (311.513379ms)
+✔ P4 letter: complete original study inventory, every nominal boundary and stock/Z label (516.773047ms)
+✔ P5 letter: complete original study inventory, every nominal boundary and stock/Z label (327.572333ms)
+✔ P6_STEP letter: complete original study inventory, every nominal boundary and stock/Z label (384.58184ms)
+✔ P6_SLOT_STRIP letter: complete original study inventory, every nominal boundary and stock/Z label (546.325573ms)
+✔ P6_SLOT_METAL letter: complete original study inventory, every nominal boundary and stock/Z label (530.402661ms)
+✔ P8 letter: complete original study inventory, every nominal boundary and stock/Z label (250.994317ms)
+✔ P9_INNER letter: complete original study inventory, every nominal boundary and stock/Z label (437.036466ms)
+✔ P9_OUTER letter: complete original study inventory, every nominal boundary and stock/Z label (411.105528ms)
+✔ collapsed rectangle and circle-seat ownership fail in both original and repaired study builders (29.224211ms)
+✔ a generated-box flag on a foreign source does not establish Box study authority (5.117675ms)
+✔ nominal study proof rejects deleted, moved and extra final entities and missing stock/Z notes (17.860906ms)
+✔ final process labels preserve loaded manual depth, Half trim, custom material and frame dimensions (30.01935ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4840.916924

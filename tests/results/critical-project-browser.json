@@ -1,0 +1,16 @@
+{
+  "passed": 9,
+  "checks": [
+    "New retains the active owner while outgoing data is durable and incoming save waits",
+    "New activates only after the actual IndexedDB candidate commit and preserves outgoing previous",
+    "Saved-version UI writes durable metadata and downloads the chosen snapshot",
+    "Version deletion becomes visible only after its metadata is durable",
+    "Reselecting the same profile preserves its measured process and produces no history revision",
+    "An actual failed incoming IndexedDB Open leaves job, history and outgoing save intact",
+    "Reload saved copy recovers a usable writer after the failed operation",
+    "A delayed initial storage read rejects profile edits before hydration can replace the owner",
+    "A rejected material label retains its visible invalid draft until explicit discard"
+  ],
+  "errors": [],
+  "selectedVersionId": "a72321f3-e900-4677-9e34-9d95d9bf6be2"
+}

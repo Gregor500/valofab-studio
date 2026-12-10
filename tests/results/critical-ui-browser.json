@@ -1,0 +1,20 @@
+{
+  "passed": 14,
+  "checks": [
+    "halo variant is authorable in the core section",
+    "halo supplier and standoff records are reachable",
+    "blur stages process text without committing partial records",
+    "invalid reference cannot enter a committed process record",
+    "unfinished numeric process field blocks whole-record Save",
+    "complete process record commits atomically",
+    "Escape restores text without changing committed evidence",
+    "selecting the current profile preserves measured process evidence",
+    "focused resize keyboard gesture honors its held right reference",
+    "identical-section A–B–A ownership change cannot revive an old inline draft",
+    "changing one source role retains saved color assignments for review",
+    "invalid staged backing input requires explicit discard before closing",
+    "confirmed discard closes backing without changing saved geometry",
+    "critical UI flows emit no uncaught application errors"
+  ],
+  "errors": []
+}

@@ -1,5 +1,6 @@
 import defaults from './defaultCore.json' with { type: 'json' };
 import { validateJoint } from '../profile/index.js';
+import { validateJointProcess } from './jointProcess.js';
 import { validateLayout, emptyLayout } from '../lighting/pointLayout.js';
 import { createLightingIntent } from '../lighting/intent.js';
 import { validateLightingIntent } from '../lighting/validateIntent.js';
@@ -70,7 +71,7 @@ function point(value) {
   number(value.x, 'point X');
   number(value.y, 'point Y');
 }
-function corners(value) {
+export function corners(value) {
   if (value.cornerTreatment !== undefined) {
     keys(value.cornerTreatment, ['kind', 'radiusMm']);
     if (!['chamfer', 'fillet'].includes(value.cornerTreatment.kind)) throw new Error('Invalid corner treatment.');
@@ -170,7 +171,7 @@ export function validateProject(project, { historical = false } = {}) {
     }
     if (editor.pointLayout) validateLayout(editor.pointLayout);
     if (editor.joint) validateJoint(editor.joint);
-    if (editor.jointProcess && (!editor.joint || editor.jointProcess.recipe !== editor.joint.recipe || editor.jointProcess.revision !== 1)) throw new Error('Joint process is not bound to the current profile.');
+    if (editor.jointProcess !== undefined) validateJointProcess(editor.jointProcess);
     if (editor.lighting) validateLightingRecord(editor.lighting);
     for (const [field, validator] of Object.entries({
       installation: validateInstallationSettings,
@@ -257,15 +258,42 @@ function migrateCore(value) {
 
 export function asPortable(value) {
   if (value.format === 'lightbox-project') return clone(value);
-  return { format: 'lightbox-project', schemaVersion: 12, project: clone(value), sourceContext: emptyContext(), provenance: emptyProvenance(), revisions: [] };
+  return { format: 'lightbox-project', schemaVersion: 12, project: clone(value), sourceContext: { importIds: [], legacyBorderIds: value.editors.letter.isImported ? value.editors.letter.borders.map(border => border.id) : [] }, provenance: emptyProvenance(), revisions: [] };
 }
 
-function sourceContext(context) {
-  keys(context, ['importIds', 'legacyBorderIds']);
-  for (const field of ['importIds', 'legacyBorderIds']) {
-    array(context[field], field);
-    if (context[field].some(value => typeof value !== 'string') || new Set(context[field]).size !== context[field].length) throw new Error('Invalid source context.');
+export function synchronizeLinks(project) {
+  for (const mode of ['letter', 'box']) {
+    const editor = project.editors[mode], active = mode === 'letter' ? editor.profiles[editor.activeProfile] : editor;
+    if (editor.glassRouterLinkedToChamfer && active.cornerTreatment?.kind === 'chamfer') editor.glassRouterBitDiameter = active.chamferLength;
   }
+  return project;
+}
+
+const checkedAssets = new WeakSet(), hashPattern = /^[0-9a-f]{64}$/;
+function identifier(value, name, maximum = 1000) {
+  text(value, name, maximum);
+  if (!value.length) throw new Error(`Empty ${name}.`);
+}
+function timestamp(value) {
+  identifier(value, 'saved timestamp', 255);
+  if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) throw new Error('Invalid saved timestamp.');
+}
+function identifiers(values, name, maximum = 50000) {
+  array(values, name, maximum);
+  values.forEach(value => identifier(value, name));
+  if (new Set(values).size !== values.length) throw new Error('Duplicate ' + name + '.');
+}
+function sourceContext(context, project, imports, borderOwners) {
+  keys(context, ['importIds', 'legacyBorderIds']);
+  identifiers(context.importIds, 'source imports', 256);
+  identifiers(context.legacyBorderIds, 'legacy borders');
+  const owned = new Set(context.legacyBorderIds);
+  if (context.legacyBorderIds.some(id => borderOwners.has(id))) throw new Error('Legacy source context conflicts with retained provenance.');
+  for (const id of context.importIds) {
+    if (!imports.has(id)) throw new Error('Source context references a missing import.');
+    imports.get(id).borderIds.forEach(borderId => owned.add(borderId));
+  }
+  if (project.editors.letter.isImported && project.editors.letter.borders.some(border => !owned.has(border.id))) throw new Error('Imported border is missing its source context.');
 }
 
 export function validatePortable(value) {
@@ -273,35 +301,70 @@ export function validatePortable(value) {
   keys(value, ['format', 'schemaVersion', 'project', 'sourceContext', 'provenance', 'revisions']);
   if (value.format !== 'lightbox-project' || value.schemaVersion !== 12) throw new Error('Unsupported portable job version.');
   validateProject(value.project);
-  sourceContext(value.sourceContext);
   keys(value.provenance, ['manifestVersion', 'assets', 'imports']);
   if (value.provenance.manifestVersion !== 1) throw new Error('Unsupported original-source manifest.');
-  array(value.provenance.assets, 'source assets', 1000);
-  array(value.provenance.imports, 'source imports', 1000);
+  array(value.provenance.assets, 'source assets', 256);
+  array(value.provenance.imports, 'source imports', 256);
   const assetIds = new Set();
   for (const asset of value.provenance.assets) {
     keys(asset, ['id', 'byteLength', 'bytesBase64']);
-    if (assetIds.has(asset.id)) throw new Error('Duplicate original-source asset.');
+    if (!hashPattern.test(asset.id) || assetIds.has(asset.id)) throw new Error('Invalid or duplicate original-source asset.');
     assetIds.add(asset.id);
+    if (checkedAssets.has(asset)) continue;
+    if (!Number.isInteger(asset.byteLength) || asset.byteLength < 0 || asset.byteLength > 10 * 1024 * 1024 || typeof asset.bytesBase64 !== 'string' || asset.bytesBase64.length !== 4 * Math.ceil(asset.byteLength / 3))
+      throw new Error('Invalid original-source asset; each drawing is limited to 10 MiB.');
     const bytes = decodeBase64(asset.bytesBase64);
-    const digest = hex(sha256(bytes));
-    if (bytes.length !== asset.byteLength || ![digest, `sha256:${digest}`].includes(asset.id)) throw new Error('An original drawing fails its byte-length or SHA-256 integrity check.');
+    if (bytes.length !== asset.byteLength || encodeBase64(bytes) !== asset.bytesBase64 || hex(sha256(bytes)) !== asset.id) throw new Error('An original drawing fails its byte-length or SHA-256 integrity check.');
+    Object.freeze(asset);
+    checkedAssets.add(asset);
   }
-  const imports = new Set();
+  const imports = new Map(), borderOwners = new Set();
   for (const entry of value.provenance.imports) {
-    if (!entry || typeof entry.id !== 'string' || imports.has(entry.id) || typeof entry.assetId !== 'string' || !Array.isArray(entry.borderIds) || entry.flipY !== true) throw new Error('Invalid import provenance.');
-    imports.add(entry.id);
+    keys(entry, ['id', 'assetId', 'displayName', 'importedAt', 'decoderVersion', 'textEncoding', 'units', 'flipY', 'borderIds', 'geometrySha256', 'canonicalizationVersion', 'diagnostics', 'warningsAcknowledged'], [], 'import provenance');
+    identifier(entry.id, 'import identifier');
+    identifier(entry.displayName, 'original filename', 255);
+    timestamp(entry.importedAt);
+    if (
+      imports.has(entry.id) ||
+      !assetIds.has(entry.assetId) ||
+      !hashPattern.test(entry.geometrySha256) ||
+      /[\\/\u0000-\u001f]/.test(entry.displayName) ||
+      !['v4-dxf-1', 'v4-dxf-native-1'].includes(entry.decoderVersion) ||
+      entry.textEncoding !== 'utf-8' ||
+      entry.flipY !== true ||
+      entry.canonicalizationVersion !== 1
+    )
+      throw new Error('Invalid import provenance.');
+    keys(entry.units, ['basis', 'unit', 'headerCode', 'scaleToMm'], [], 'import units');
+    const unit = { mm: [4, 1], cm: [5, 10], m: [6, 1000], in: [1, 25.4], ft: [2, 304.8] }[entry.units.unit];
+    if (!unit || entry.units.scaleToMm !== unit[1] || (entry.units.basis === 'declared' ? entry.units.headerCode !== unit[0] : entry.units.basis !== 'user-selected' || ![null, 0].includes(entry.units.headerCode))) throw new Error('Invalid import units.');
+    identifiers(entry.borderIds, 'import border identifiers');
+    if (!entry.borderIds.length || entry.borderIds.some(id => borderOwners.has(id))) throw new Error('Ambiguous import border ownership.');
+    entry.borderIds.forEach(id => borderOwners.add(id));
+    array(entry.diagnostics, 'import diagnostics', 1000);
+    if (typeof entry.warningsAcknowledged !== 'boolean') throw new Error('Invalid import warning acknowledgment.');
+    for (const diagnostic of entry.diagnostics) {
+      keys(diagnostic, ['code', 'severity', 'message', 'actionStage', 'repairApplied'], ['entityRef', 'rootId', 'borderId'], 'import diagnostic');
+      for (const [field, maximum] of Object.entries({ code: 255, actionStage: 255, message: 4000, entityRef: 1000, rootId: 1000, borderId: 1000 })) if (Object.hasOwn(diagnostic, field)) identifier(diagnostic[field], 'diagnostic ' + field, maximum);
+      if (!['info', 'warning'].includes(diagnostic.severity) || typeof diagnostic.repairApplied !== 'boolean' || (diagnostic.severity === 'warning' && !entry.warningsAcknowledged)) throw new Error('An import has errors or unacknowledged warnings.');
+    }
+    imports.set(entry.id, entry);
   }
+  sourceContext(value.sourceContext, value.project, imports, borderOwners);
   array(value.revisions, 'saved versions', 25);
   if (value.revisions.filter(revision => revision.kind === 'named').length > 20 || value.revisions.filter(revision => revision.kind === 'before-restore').length > 5) throw new Error('Saved version retention limit exceeded.');
   const revisionIds = new Set();
   for (const revision of value.revisions) {
     keys(revision, ['id', 'name', 'savedAt', 'kind', 'snapshot']);
+    identifier(revision.id, 'version identifier', 255);
+    timestamp(revision.savedAt);
     if (!['named', 'before-restore'].includes(revision.kind) || revisionIds.has(revision.id)) throw new Error('Invalid saved version.');
     revisionIds.add(revision.id);
-    text(revision.name, 'version name', 160);
+    identifier(revision.name, 'version name', 160);
+    keys(revision.snapshot, ['project', 'sourceContext'], [], 'version snapshot');
     validateProject(revision.snapshot.project);
-    sourceContext(revision.snapshot.sourceContext);
+    if (revision.snapshot.project.id !== value.project.id) throw new Error('A saved version belongs to a different job.');
+    sourceContext(revision.snapshot.sourceContext, revision.snapshot.project, imports, borderOwners);
   }
   return value;
 }
@@ -367,14 +430,26 @@ export function makeSourceAsset(bytes) {
 }
 /** Prepare provenance before replacing source. Original bytes are optional; their identity is not inferred. */
 export function createSourceProvenance(result, originalBytes, { retainOriginal = true, displayName } = {}) {
-  const bytes = originalBytes instanceof Uint8Array ? originalBytes : typeof originalBytes === 'string' ? new TextEncoder().encode(originalBytes) : new Uint8Array(originalBytes);
-  const asset = makeSourceAsset(bytes);
+  const id = 'import-' + createUUID();
   const borders = (result.borders ?? result.contours ?? []).map(border => {
     const { points, kind, ...saved } = border;
-    return saved;
+    return { ...clone(saved), id: id + ':' + saved.id, parentId: saved.parentId === null ? null : id + ':' + saved.parentId };
   });
+  if (!retainOriginal) return { borders };
+  const bytes = originalBytes instanceof Uint8Array ? originalBytes : typeof originalBytes === 'string' ? new TextEncoder().encode(originalBytes) : new Uint8Array(originalBytes);
+  const asset = makeSourceAsset(bytes);
+  const canonical = [...borders]
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    .map(border => ({
+      id: border.id,
+      ...(border.native ? { native: border.native } : { polygon: border.polygon.points.map(point => [point.x, point.y]), segments: border.loop.segments.map(segment => ({ type: segment.type, points: segment.points.map(point => [point.x, point.y]) })) }),
+      role: border.role,
+      manualRole: border.manualRole ?? null,
+      depth: border.depth,
+      parentId: border.parentId,
+    }));
   const record = {
-    id: 'import-' + createUUID(),
+    id,
     assetId: asset.id,
     displayName: displayName ?? result.name ?? result.filename ?? 'Drawing.dxf',
     importedAt: nowISO(),
@@ -383,11 +458,11 @@ export function createSourceProvenance(result, originalBytes, { retainOriginal =
     units: clone(result.units),
     flipY: true,
     borderIds: borders.map(border => border.id),
-    geometrySha256: engineeringDigest(borders),
+    geometrySha256: hex(sha256(new TextEncoder().encode(JSON.stringify(canonical)))),
     canonicalizationVersion: 1,
     diagnostics: clone(result.diagnostics ?? []),
     warningsAcknowledged: Object.values(result.omissions ?? {}).every(count => count === 0) || result.omissionAcknowledged === true,
   };
-  return { borders, record, asset: retainOriginal ? asset : null };
+  return { borders, record, asset };
 }
 export { engineeringDigest, emptyLayout };

@@ -1,6 +1,7 @@
 import { productionDxf, inspectionDxf, verifyProductionFile } from './dxf.js';
 import { makeZip } from './zip.js';
 import { hashBytes } from '../geometry/digest.js';
+import { requirePreparedGeometry } from '../geometry/core.js';
 const encoder = new TextEncoder();
 const nameSafe = value =>
   String(value || 'Valofab')
@@ -9,6 +10,8 @@ const nameSafe = value =>
 const csv = value => '"' + String(value ?? '').replaceAll('"', '""') + '"';
 
 export function makePacket(model, { scope = 'production', project = null } = {}) {
+  if (!['production', 'inspection'].includes(scope)) throw Error('Unknown packet scope.');
+  requirePreparedGeometry(model, project);
   const files = [], reports = [], name = nameSafe(model.input.name);
   const textFile = (name, text, mime = 'text/plain') => files.push({ name, bytes: encoder.encode(text), mime });
   if (scope === 'production') {
@@ -29,16 +32,22 @@ export function makePacket(model, { scope = 'production', project = null } = {})
     }
   } else {
     if (model.input.joint && !model.inspectionVerified) throw new Error('The bounded joint inspection study was not verified.');
-    const { bytes, proof } = inspectionDxf(model);
-    reports.push(proof);
-    files.push({ name: `${name}_inspection_NONCUT.dxf`, bytes, mime: 'application/dxf' });
+    let used = 0;
+    for (const intent of model.study || []) {
+      const { bytes, proof } = inspectionDxf(model, intent, used);
+      used = proof.workUsed;
+      reports.push(proof);
+      files.push({ name: `${intent.id}_NONCUT.dxf`, bytes, mime: 'application/dxf' });
+    }
+    if (!reports.length) throw Error('The complete joint inspection inventory is missing.');
   }
   const rows = [['Part', 'Family', 'Quantity', 'Area mm2', 'Width mm', 'Height mm', 'Holes', 'Scope']];
-  for (const family of ['glass', 'backing', 'vinyl', 'supports']) for (const part of model.parts[family]) rows.push([part.id, family, 1, part.area, part.bounds.width, part.bounds.height, part.bores.length, scope]);
+  if (scope === 'inspection') for (const intent of model.study) rows.push([intent.id, 'joint-study', 'REFERENCE', '', '', '', '', 'NONCUT: nominal region, not stock or process approval']);
+  else for (const family of ['glass', 'backing', 'vinyl', 'supports']) for (const part of model.parts[family]) rows.push([part.id, family, 1, part.area, part.bounds.width, part.bounds.height, part.bores.length, scope]);
   textFile(`${name}_parts.csv`, rows.map(r => r.map(csv).join(',')).join('\n'), 'text/csv');
   textFile(
     `${name}_shop-notes.md`,
-    `# ${name}\n\nScope: ${scope === 'production' ? 'Verified current geometry and final DXF bytes' : 'NONCUT inspection only'}.\n\nAll lengths are in millimetres. Glass is mirrored about the global X origin for output. Backing and Vinyl retain source X; model Y is converted to CAD Y once.\n\nThe Backing perimeter is the bending reference. A separate developed side strip, tooling compensation or CNC pocket-clearing program is not supplied.\n\nLED_CENTRES_NONCUT crosses and RearFrame_Centerline are references and must be excluded from cutting.\n\n${model.issues.map(i => `- ${i.message}`).join('\n')}\n\n## Section origins\n\n${model.origins.map(o => `- ${o.code}: ${o.label}; ${o.formula}; ${o.offset ?? 'unresolved'} mm`).join('\n')}\n`,
+    `# ${name}\n\nScope: ${scope === 'production' ? 'Verified current geometry and final DXF bytes' : 'NONCUT inspection only'}.\n\nAll lengths are in millimetres. ${scope === 'inspection' ? 'Nominal joint regions preserve source X and use CAD Y-up. Each DXF carries its stock/Z notes. No mounts, supports, LEDs or other job features are approved by this study.' : 'Glass is mirrored about the global X origin for output. Backing and Vinyl retain source X; model Y is converted to CAD Y once.'}\n\nThe Backing perimeter is the bending reference. A separate developed side strip, tooling compensation or CNC pocket-clearing program is not supplied.\n\nLED_CENTRES_NONCUT crosses and RearFrame_Centerline are references and must be excluded from cutting.\n\n${model.issues.map(i => `- ${i.message}`).join('\n')}\n\n## Section origins\n\n${model.origins.map(o => `- ${o.code}: ${o.label}; ${o.formula}; ${o.offset ?? 'unresolved'} mm`).join('\n')}\n`,
     'text/markdown',
   );
   if (project?.format === 'lightbox-project-core') textFile(`${name}.valofab.json`, JSON.stringify(project, null, 2), 'application/json');

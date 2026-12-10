@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sourceBaseline": "9e3c74085817d3db7f39ca7f6e58b936cfe630d8",
-  "lockfileSha256": "943642c30e681104a60774ee49ba35cabd94382439354da84ed88bd67ca8f8c2",
+  "lockfileSha256": "dcac2a65fcaf96e68e357791306ce9ca1d9237b0540ad139ad4257686340cd81",
   "firstPartyBundledInputs": [
     "src/export/core.js",
     "src/export/dxf.js",
@@ -17,11 +17,13 @@
     "src/geometry/holePlacement.js",
     "src/geometry/identity.js",
     "src/geometry/index.js",
+    "src/geometry/joint-study.js",
     "src/geometry/linear.js",
     "src/geometry/manufacturing.js",
     "src/geometry/math.js",
     "src/geometry/mountingHoles.js",
     "src/geometry/native-client.js",
+    "src/geometry/native-protocol.js",
     "src/geometry/native-runtime.js",
     "src/geometry/native-worker.js",
     "src/geometry/native/analyticJoinVerification.js",
@@ -174,6 +176,7 @@
     "src/project/glassMachiningSettings.js",
     "src/project/index.js",
     "src/project/installationSettings.js",
+    "src/project/jointProcess.js",
     "src/project/ledApertureSettings.js",
     "src/project/ledManufacturingSettings.js",
     "src/project/lightingLifecycle.js",
@@ -249,25 +252,141 @@
     "node_modules/scheduler/index.js"
   ],
   "assets": {
-    "dist/index.html": {
-      "bytes": 2347775,
-      "sha256": "0857ed209d5c1c9a61cb974cc68c87735ec83ec36605c0a0d6498b17bb29fc19"
+    "dist/COMPROMISE_STATUS.csv": {
+      "bytes": 25732,
+      "sha256": "9378206b81f12eec9ecd2a999238b33a07e5ed0c8a03f2b4d1dad362d0942c5f"
+    },
+    "dist/CRITICAL_FIXES.md": {
+      "bytes": 9391,
+      "sha256": "1ea75216d4a3271cd74ee6aabac07d1cbd93af279f7dfde7633d913e564e2e9a"
+    },
+    "dist/LINE_COUNT.json": {
+      "bytes": 20581,
+      "sha256": "56419249a2c62e9e149b26be99b53ef80d98fa8352e8f71ce0f313a36d304e63"
+    },
+    "dist/README.md": {
+      "bytes": 4550,
+      "sha256": "afc2f7cba9665743026913f30347f55738c572cb6dec13cf7acec29ea176633f"
+    },
+    "dist/THIRD_PARTY_NOTICES.txt": {
+      "bytes": 190025,
+      "sha256": "c95d50f7795219fd758133864c8eb20a657da713e979ef009a8aae5b20d4aa1a"
+    },
+    "dist/VALIDATION.md": {
+      "bytes": 6591,
+      "sha256": "c9c6e0f16848a8951c5835192e82f4e7698e959d56b84deb3533c3c3e8fa646d"
     },
     "dist/Valofab_Studio.html": {
-      "bytes": 60317795,
-      "sha256": "aae93958c36e1cd1886377491d5b4dc9673345168bad5ea43b13f4746f22f008"
+      "bytes": 60354094,
+      "sha256": "55794c5e123ab8f1ec810a14d4649ddc1a882ecb0ce7896507480724aee76864"
+    },
+    "dist/Valofab_Studio_0.1.1_Ready.zip": {
+      "bytes": 18492534,
+      "sha256": "e0901bf846a9ee623dbf137a5756b356a9a188b85d5f9a8eef7194320ffff890"
+    },
+    "dist/centres-worker.js": {
+      "bytes": 533564,
+      "sha256": "5f0fe8ca9dbdd4b28bfef81bf32c09a59451ea14e0ecf0806d0414c811c4f116"
+    },
+    "dist/index.html": {
+      "bytes": 2384074,
+      "sha256": "118a1dcbb2a323251361e464d4393753e2b19f7bff1b4014df381394fe4cbf1b"
+    },
+    "dist/native-kernel/analytic.js": {
+      "bytes": 66912,
+      "sha256": "43017c31911ed46c7c4d7ef6fd00d1195681dd3acec1dc744558a0ae30ef6283"
+    },
+    "dist/native-kernel/analytic.wasm": {
+      "bytes": 42751731,
+      "sha256": "e81d5c9c99d36eca319d3388d83ec53935875ebb81e16a6c53c97ca0e79f6fc3"
+    },
+    "dist/native-kernel/licenses/LICENSE.LGPL-2.1": {
+      "bytes": 26526,
+      "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+    },
+    "dist/native-kernel/licenses/LICENSE.OCCT-Exception": {
+      "bytes": 947,
+      "sha256": "121ba3ff45b104d133fd1bd5072e1b821c20dbcf217c560f437b9e341b11e61d"
+    },
+    "dist/native-kernel/licenses/LICENSE.mimalloc": {
+      "bytes": 1096,
+      "sha256": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+    },
+    "dist/native-kernel/licenses/NOTICE.txt": {
+      "bytes": 1090,
+      "sha256": "55d001e5ee48c419616541af2092b119c26369a799284837df10c3ecce1fce0f"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE": {
+      "bytes": 26526,
+      "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType": {
+      "bytes": 6743,
+      "sha256": "08c135755dd589039470f1fdbb400daaabaaa50d0b366d19cebff4d22986baa1"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType-BDF": {
+      "bytes": 5972,
+      "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType-HarfBuzz-source.txt": {
+      "bytes": 3310,
+      "sha256": "a0b98af32fd8e0f92bcf0167abc767d4d68838a68b7ab4e5aec6b24c02992ee1"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType-PCF": {
+      "bytes": 3311,
+      "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType-choice": {
+      "bytes": 2074,
+      "sha256": "2e3bbb7d7c5c396368dd0853a790ec29ce5b8647163dde42a0493fb0d6556b2b"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.FreeType-zlib-source.txt": {
+      "bytes": 98004,
+      "sha256": "b3bff4c483860d26cec9587c3b287b79b0d40b5f5fe6bb6000deb663b03955bb"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.OCCT-Exception": {
+      "bytes": 947,
+      "sha256": "121ba3ff45b104d133fd1bd5072e1b821c20dbcf217c560f437b9e341b11e61d"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.RapidJSON": {
+      "bytes": 5152,
+      "sha256": "a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32"
+    },
+    "dist/native-kernel/licenses/analytic/LICENSE.mimalloc": {
+      "bytes": 1096,
+      "sha256": "82ade5d7d9b029044b5fbbc326207fc47c2d44ee4dd71e8a559c36d728217de9"
+    },
+    "dist/native-kernel/licenses/analytic/NOTICE.txt": {
+      "bytes": 1689,
+      "sha256": "86bc21a02b0430d175a1ce4a83a82a478fae210097f55244b818b2402b049a35"
+    },
+    "dist/native-kernel/smooth.js": {
+      "bytes": 27736,
+      "sha256": "ea778b64472de91cf6d49f1e6f3d1a648d0e0a9235f274343da2a0764b46be7b"
+    },
+    "dist/native-kernel/smooth.wasm": {
+      "bytes": 652874,
+      "sha256": "669ae02a9cb08ef854c3ace6d9c49e1fa8bfd355dcc1409e4c95751fcd271e40"
+    },
+    "dist/native-worker.js": {
+      "bytes": 519335,
+      "sha256": "dcdc5f9258f4f50856fec450518a153537de5b6702715b83228fe15fbb199168"
+    },
+    "dist/paper-mono.woff2": {
+      "bytes": 53276,
+      "sha256": "57b28aaaffc46f85ed5b5adeda22bc7bce0fcdbf3e6f84850c327765fe6fdc6b"
+    },
+    "dist/recovery-worker.js": {
+      "bytes": 4445,
+      "sha256": "f01fa6d749a52ed8ae120aff69f04e6f83674a6a3482195decef689d07fde18b"
     },
     "dist/recovery.html": {
       "bytes": 14628,
       "sha256": "2019d787884f2c466ccac03eb9ae1faa30b5c0a6f3a6e835e97337642cf266cf"
     },
-    "src/geometry/vendor/smooth.wasm": {
-      "bytes": 652874,
-      "sha256": "669ae02a9cb08ef854c3ace6d9c49e1fa8bfd355dcc1409e4c95751fcd271e40"
-    },
-    "src/geometry/vendor/analytic.wasm": {
-      "bytes": 42751731,
-      "sha256": "e81d5c9c99d36eca319d3388d83ec53935875ebb81e16a6c53c97ca0e79f6fc3"
+    "dist/recovery.js": {
+      "bytes": 8005,
+      "sha256": "d06bba417e76364e2e6b7b6e550ab52a38e520087a178ad405d2356150977b22"
     }
   }
 }

@@ -76,16 +76,16 @@ export class BrowserStorage {
       let nextRevision;
       const request = store.get('current');
       request.onsuccess = () => {
-        const current = request.result;
-        const revision = current?.revision ?? 0;
-        if (revision !== expectedRevision) {
-          error = new StorageConflictError();
+        try {
+          const current = request.result, revision = current?.revision ?? 0;
+          if (revision !== expectedRevision) throw new StorageConflictError();
+          nextRevision = revision + 1;
+          if (current) store.put(current, 'previous');
+          store.put({ portable: value, revision: nextRevision, savedAt: nowISO(), writer: 'valofab-studio-1', schemaVersion: 12 }, 'current');
+        } catch (failure) {
+          error = failure;
           transaction.abort();
-          return;
         }
-        nextRevision = revision + 1;
-        if (current) store.put(current, 'previous');
-        store.put({ portable: value, revision: nextRevision, savedAt: nowISO(), writer: 'valofab-studio-1', schemaVersion: 12 }, 'current');
       };
       transaction.oncomplete = () => resolve(nextRevision);
       transaction.onabort = transaction.onerror = () => reject(error || transaction.error || new Error('Local save failed. Download the current job to keep your work.'));
@@ -109,20 +109,22 @@ export class BrowserStorage {
 }
 
 /** Serializes autosaves; no late request can publish an earlier in-memory snapshot. */
-export function attachAutosave(store, storage, { delay = 400, revision = 0, onStatus = () => {} } = {}) {
+export function attachAutosave(store, storage, { delay = 400, revision = 0, saved, onStatus = () => {} } = {}) {
   let savedRevision = revision;
   let timer;
   let disposed = false;
   let queue = Promise.resolve();
-  const flush = () => {
+  let lastSaved = saved;
+  const flush = (portable = store.portable) => {
     clearTimeout(timer);
-    if (disposed) return queue;
-    const portable = clone(store.portable);
     queue = queue
       .then(async () => {
-        if (disposed) return;
+        if (disposed) throw new Error('The storage owner is closed. Reopen the job before saving.');
+        if (lastSaved === portable) return;
         onStatus('saving');
-        savedRevision = await storage.save(portable, savedRevision);
+        savedRevision = await storage.save(clone(portable), savedRevision);
+        if (disposed) throw new Error('The storage owner closed before activation.');
+        lastSaved = Object.isFrozen(portable) ? portable : undefined;
         onStatus('saved');
       })
       .catch(error => {
@@ -135,6 +137,7 @@ export function attachAutosave(store, storage, { delay = 400, revision = 0, onSt
   };
   const unsubscribe = store.subscribe(() => {
     clearTimeout(timer);
+    if (store.portable === lastSaved) return;
     onStatus('unsaved');
     timer = setTimeout(flush, delay);
   });

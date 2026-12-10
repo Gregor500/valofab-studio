@@ -1,0 +1,113 @@
+{
+  "version": "0.1.1",
+  "validatedAt": "2026-12-10T08:51:34.513101+00:00",
+  "baseline": "12a667bc79a4314e784a6453793add913841cde1",
+  "productionLines": 29979,
+  "lineLimit": 30000,
+  "remainingLines": 21,
+  "countPolicy": "Readable physical first-party production source lines, including comments and blank lines. Excludes tests, build tooling, static fixture/default data, unmodified vendor libraries, and compiled copies. No minified source counted as authored source.",
+  "source": {
+    "tests": 718,
+    "pass": 718,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "syntax": "passed",
+  "browser": {
+    "engine": "Chromium 158.0.8127.0",
+    "suites": [
+      {
+        "report": "test-results/profile-browser-results.json",
+        "passed": 23
+      },
+      {
+        "report": "tests/results/critical-ui-browser.json",
+        "passed": 14
+      },
+      {
+        "report": "tests/results/critical-project-browser.json",
+        "passed": 9
+      },
+      {
+        "report": "tests/results/critical-lighting-browser-results.json",
+        "passed": 11
+      },
+      {
+        "report": "test-results/backing-browser-results.json",
+        "passed": 8
+      },
+      {
+        "report": "tests/results/project-browser-results.json",
+        "passed": 11
+      },
+      {
+        "report": "tests/results/originals-browser-results.json",
+        "passed": 4
+      },
+      {
+        "report": "test-results/import-browser-results.json",
+        "passed": 6
+      },
+      {
+        "report": "test-results/recovery-browser-results.json",
+        "passed": 7
+      },
+      {
+        "report": "tests/results/lighting-browser-results.json",
+        "passed": 9
+      },
+      {
+        "report": "tests/results/lighting-features-browser-results.json",
+        "passed": 21
+      },
+      {
+        "report": "tests/results/lighting-mapped-browser-results.json",
+        "passed": 6
+      },
+      {
+        "report": "tests/results/lighting-reference-browser-results.json",
+        "passed": 8
+      },
+      {
+        "report": "tests/results/browser-exports.json",
+        "passed": 10
+      },
+      {
+        "report": "tests/results/browser-workspace.json",
+        "passed": 18
+      },
+      {
+        "report": "tests/results/offline-recovery-browser-results.json",
+        "passed": 6
+      }
+    ],
+    "passed": 171,
+    "errors": 0
+  },
+  "independentCad": {
+    "reader": "ezdxf 1.4.5",
+    "packages": 2,
+    "dxfParses": 8,
+    "manifestMembers": 12,
+    "directMatches": 2,
+    "status": "passed"
+  },
+  "qualifiedLimitations": [
+    "137-workflow old/new acceptance catalogue incomplete",
+    "16 matched-environment performance gates incomplete",
+    "Firefox, Safari and physical touch unqualified",
+    "G08/G09/G10 remain partly addressed; see CRITICAL_FIXES.md"
+  ],
+  "buildArtifacts": {
+    "index.html": {
+      "bytes": 2384074,
+      "sha256": "118a1dcbb2a323251361e464d4393753e2b19f7bff1b4014df381394fe4cbf1b"
+    },
+    "Valofab_Studio.html": {
+      "bytes": 60354094,
+      "sha256": "55794c5e123ab8f1ec810a14d4649ddc1a882ecb0ce7896507480724aee76864"
+    }
+  }
+}

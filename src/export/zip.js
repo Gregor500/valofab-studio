@@ -11,6 +11,14 @@ export function crc32(bytes) {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
+function zipRecord(size, words, integers, name = new Uint8Array()) {
+  const bytes = new Uint8Array(size + name.length), view = new DataView(bytes.buffer);
+  for (const [at, value] of Object.entries(words)) view.setUint16(Number(at), value, true);
+  for (const [at, value] of Object.entries(integers)) view.setUint32(Number(at), value, true);
+  bytes.set(name, size);
+  return bytes;
+}
+
 /** Stored ZIP members use the exact same immutable byte arrays as direct download. */
 export function makeZip(files) {
   if (files.length > 100) throw new Error('A package may contain at most 100 files.');
@@ -21,55 +29,25 @@ export function makeZip(files) {
     names.add(file.name);
     const name = encoder.encode(file.name), bytes = file.bytes || encoder.encode(file.text || '');
     if (!(bytes instanceof Uint8Array) || bytes.length > 0xffffffff || name.length > 65535) throw new Error('Invalid package member size.');
-    const header = new Uint8Array(30 + name.length), view = new DataView(header.buffer), crc = crc32(bytes);
-    view.setUint32(0, 0x04034b50, true);
-    view.setUint16(4, 20, true);
-    view.setUint16(6, 0x800, true);
-    view.setUint32(14, crc, true);
-    view.setUint32(18, bytes.length, true);
-    view.setUint32(22, bytes.length, true);
-    view.setUint16(26, name.length, true);
-    header.set(name, 30);
+    const crc = crc32(bytes), header = zipRecord(30, { 4: 20, 6: 0x800, 26: name.length }, { 0: 0x04034b50, 14: crc, 18: bytes.length, 22: bytes.length }, name);
     members.push({ file, name, bytes, header, crc, offset });
     offset += header.length + bytes.length;
     if (offset > 20 * 1024 * 1024) throw new Error('The package exceeds the 20 MiB delivery limit.');
   }
   const centralOffset = offset, central = [];
   for (const member of members) {
-    const record = new Uint8Array(46 + member.name.length), view = new DataView(record.buffer);
-    view.setUint32(0, 0x02014b50, true);
-    view.setUint16(4, 20, true);
-    view.setUint16(6, 20, true);
-    view.setUint16(8, 0x800, true);
-    view.setUint32(16, member.crc, true);
-    view.setUint32(20, member.bytes.length, true);
-    view.setUint32(24, member.bytes.length, true);
-    view.setUint16(28, member.name.length, true);
-    view.setUint32(42, member.offset, true);
-    record.set(member.name, 46);
+    const record = zipRecord(46, { 4: 20, 6: 20, 8: 0x800, 28: member.name.length }, { 0: 0x02014b50, 16: member.crc, 20: member.bytes.length, 24: member.bytes.length, 42: member.offset }, member.name);
     central.push(record);
     offset += record.length;
   }
   if (offset + 22 > 20 * 1024 * 1024) throw new Error('The package exceeds the 20 MiB delivery limit.');
-  const end = new Uint8Array(22), view = new DataView(end.buffer);
-  view.setUint32(0, 0x06054b50, true);
-  view.setUint16(8, files.length, true);
-  view.setUint16(10, files.length, true);
-  view.setUint32(12, offset - centralOffset, true);
-  view.setUint32(16, centralOffset, true);
+  const end = zipRecord(22, { 8: files.length, 10: files.length }, { 0: 0x06054b50, 12: offset - centralOffset, 16: centralOffset });
   const result = new Uint8Array(offset + 22);
   let at = 0;
-  for (const member of members) {
-    result.set(member.header, at);
-    at += member.header.length;
-    result.set(member.bytes, at);
-    at += member.bytes.length;
-  }
-  for (const record of central) {
+  for (const record of [...members.flatMap(member => [member.header, member.bytes]), ...central, end]) {
     result.set(record, at);
     at += record.length;
   }
-  result.set(end, at);
   verifyZip(result, files);
   return result;
 }

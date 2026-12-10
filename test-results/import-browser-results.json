@@ -4,6 +4,10 @@
     "pass": true
   },
   {
+    "name": "Unitless DXF reaches units review and applies the explicitly chosen scale",
+    "pass": true
+  },
+  {
     "name": "Cancelling inspection ignores its deliberately delayed reply",
     "pass": true
   },

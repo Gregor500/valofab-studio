@@ -36,7 +36,7 @@ try {
   await page.goto(h.url);
   await page.waitForFunction(() => window.__VALOFAB__);
   await page.getByRole('button', { name: 'New', exact: true }).click();
-  await page.locator('.new-job-choices button').filter({ hasText: 'Box' }).click();
+  await page.locator('.new-job-choices button').filter({ hasText: 'Box' }).click(); await page.locator('.new-job-choices').waitFor({state:'hidden'});
   await page.evaluate(lines => window.__VALOFAB__.store.updateEditor('Frame regression fixture', e => { e.manualRearFrameLines = lines; }), initial);
   await page.getByRole('button', { name: 'Backing & supports', exact: true }).click();
   dialog = page.locator('dialog'); svg = dialog.locator('svg[aria-label="Backing · inner face"]');

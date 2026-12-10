@@ -96,11 +96,11 @@ function resultFor(request, settings, poses, warnings, passed, operations, start
 }
 /** Classic's accepted retained-layout route fixes improve:false. Its unreachable
  * optimization experiment is intentionally absent; both original safety audits remain. */
-function practicalCheck(request, settings, started) {
+function practicalCheck(request, settings, started, remainingMs) {
   const intent = request.intent, poses = modulePoses(intent), domains = request.snapshot.domains;
   if (!poses.length) throw Error('Practical seed unavailable: no authored bodies.');
   if (intent.modules.some(m => !same(m.product, metricProductSnapshot(settings.product)))) throw Error('Practical saved product mismatch.');
-  const budget = new PracticalBudget(generationLimits(request.generationPolicy).deadlineMs - (performance.now() - started), 24000000);
+  const budget = new PracticalBudget(Math.min(generationLimits(request.generationPolicy).deadlineMs, remainingMs) - (performance.now() - started), 24000000);
   const initial = budget.measure('practical-seed-safety', () => auditAdaptiveBodies(domains, poses, settings.product.body, settings.edgeMm, settings.gapMm, budget));
   let practical;
   if (!initial.valid) practical = { policy: PRACTICAL_POLICY, digest: request.identity, poses, physical: 'failed', search: 'unavailable', quality: 'review', warnings: initial.issues, operations: budget.operations };
@@ -128,12 +128,12 @@ function practicalCheck(request, settings, started) {
   }
   return { practical, result: resultFor(request, settings, poses, practical.warnings, practical.physical === 'passed', budget.operations, started) };
 }
-export function calculatePlacement(request, onPrepared) {
+export function calculatePlacement(request, onPrepared, remainingMs = generationLimits(request.generationPolicy).deadlineMs) {
   verifyRequest(request);
   const started = performance.now(), settings = settingsFor(request);
-  if (!mappedRequest(request)) return practicalCheck(request, settings, started);
+  if (!mappedRequest(request)) return practicalCheck(request, settings, started, remainingMs);
   if (typeof onPrepared !== 'function') throw Error('Mapped placement requires an owned prepared-plan handoff.');
-  const r = createPlacementResources(generationLimits(request.generationPolicy).deadlineMs, 0, undefined, 0, request.generationPolicy);
+  const r = createPlacementResources(Math.min(generationLimits(request.generationPolicy).deadlineMs, remainingMs) - (performance.now() - started), 0, undefined, 0, request.generationPolicy);
   try {
     r.memory.reserve('production geometry and adapter conservative envelope', 8 * 1024 * 1024);
     const snapshot = request.snapshot, intent = sourceFor(request), regenerating = ['components', 'legacy', 'narrow'].includes(request.action);
@@ -211,7 +211,7 @@ export function acceptPreparedPlacement(request, envelope) {
 }
 export function validatePlacementReply(request, prepared, reply) {
   verifyRequest(request);
-  if (!reply?.practical || !reply.result || reply.practical.digest !== request.identity || !same(reply.result.seats, reply.practical.poses)) throw Error('Placement reply identity or roster changed.');
+  if (reply?.practical?.policy !== PRACTICAL_POLICY || reply.result?.policyKey !== PRACTICAL_POLICY || reply.practical.digest !== request.identity || !same(reply.result.seats, reply.practical.poses)) throw Error('Placement reply policy, identity or roster changed.');
   let binding = { request };
   if (mappedRequest(request)) {
     const m = reply.mapped, limits = generationLimits(request.generationPolicy);

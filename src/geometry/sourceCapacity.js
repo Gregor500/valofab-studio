@@ -423,12 +423,7 @@ function createImportBudget(options = {}) {
 function requireImportBudget(budget) {
   if (!runtimeImports.has(budget)) capacityFailure('import-owner');
 }
-function importAdd(a, b) {
-  importInteger(a);
-  importInteger(b);
-  if (b > Number.MAX_SAFE_INTEGER - a) capacityFailure('import-overflow');
-  return a + b;
-}
+const importAdd = (a, b) => importSum(a, b);
 function checkImportExpansionCore(actual, upper, budget) {
   requireImportBudget(budget);
   budget.check();

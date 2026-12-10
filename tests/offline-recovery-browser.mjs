@@ -10,7 +10,7 @@ const bytes=async download=>{const chunks=[];for await(const chunk of await down
 page.on('pageerror',error=>errors.push(error.message));
 try {
  await page.goto('file://'+resolve('dist/Valofab_Studio.html'));await page.waitForFunction(()=>window.__VALOFAB__&&document.querySelector('.save-status')?.textContent==='Saved on this device');
- await page.evaluate(project=>{window.__VALOFAB__.store.replace(project);window.__VALOFAB__.store.addVersion('Offline snapshot');},createProject({mode:'box',name:'Offline recovery job'}));
+ await page.evaluate(async project=>{window.__VALOFAB__.store.replace(project);await window.__VALOFAB__.store.checkpoint('Offline snapshot', async () => {});},createProject({mode:'box',name:'Offline recovery job'}));
  // This browser runtime treats a Promise-returning waitForFunction predicate as truthy before it settles.
  // Await the real read explicitly, and open recovery only after the fixture's committed revision exists.
  let saved;

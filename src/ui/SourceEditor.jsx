@@ -6,13 +6,17 @@ import { useWorkspace, Modal, Button, Fields, Segment, Notice, FieldGroup, clone
 
 const palette = ['#FF0000', '#0000FF', '#00FF00', '#FFFF00', '#FF00FF', '#00FFFF', '#000000', '#FFFFFF'];
 export default function SourceEditor({ onClose }) {
-  const { project, editor, commitEditor, model, toast } = useWorkspace();
+  const { project, editor, commitEditor, model, toast, store, commitField } = useWorkspace();
   const [tool, setTool] = useState('select');
   const [selected, setSelected] = useState(null);
   const [color, setColor] = useState('#FF0000');
   const [ghost, setGhost] = useState(null);
   const [error, setError] = useState('');
   const drag = useRef();
+  const cancelVertex = () => {
+    drag.current = null;
+    setGhost(null);
+  };
   const borders = ghost || editor.borders || [];
   const loops = project.activeMode === 'box' ? model.source.contours : borders;
   const supportGuides = (editor.manualRearFrameLines || []).map(line => ({ points: [line.start, line.end] }));
@@ -47,7 +51,6 @@ export default function SourceEditor({ onClose }) {
       const border = e.borders.find(b => b.id === id);
       border.role = border.role === 'perimeter' ? 'hole' : 'perimeter';
       border.manualRole = border.role;
-      e.vinylRegions = [];
     });
   const acceptVertex = () => {
     const current = drag.current;
@@ -57,12 +60,12 @@ export default function SourceEditor({ onClose }) {
       return;
     }
     try {
+      if (current.owner !== store.revision) throw Error('The job changed during this drag. The current drawing was retained.');
       const normalized = normalizeSource(current.next);
       const check = certifyNativeSource(normalized.contours.map(b => ({ id: b.id, contour: b.native })));
       if (check.status !== 'verified') throw new Error(check.message || 'This edit creates an invalid or crossing outline.');
       commitEditor('Move artwork vertex', e => {
         e.borders = current.next;
-        e.vinylRegions = [];
       });
     } catch (e) {
       setError(e.message);
@@ -72,15 +75,7 @@ export default function SourceEditor({ onClose }) {
   return (
     <Modal title={project.activeMode === 'box' ? 'Driving rectangle' : 'Artwork & colors'} onClose={onClose} wide>
       {project.activeMode === 'box' ? (
-        <Fields
-          values={editor}
-          fields={['boxWidth', 'boxHeight']}
-          onChange={(key, value) =>
-            commitEditor('Change Box dimensions', e => {
-              e[key] = value;
-            })
-          }
-        />
+        <Fields values={editor} fields={['boxWidth', 'boxHeight']} onChange={(key, value) => commitField(key, value, 'Change Box dimensions')} />
       ) : (
         <div className="editor-toolbar">
           <Segment
@@ -125,7 +120,7 @@ export default function SourceEditor({ onClose }) {
                     vectorEffect="non-scaling-stroke"
                     onPointerDown={e => {
                       e.stopPropagation();
-                      drag.current = { id: selected, index, borders: clone(editor.borders) };
+                      drag.current = { id: selected, index, borders: clone(editor.borders), owner: store.revision };
                       e.currentTarget.setPointerCapture(e.pointerId);
                     }}
                     onPointerMove={e => {
@@ -138,16 +133,8 @@ export default function SourceEditor({ onClose }) {
                       setGhost(next);
                     }}
                     onPointerUp={acceptVertex}
-                    onPointerCancel={() => {
-                      drag.current = null;
-                      setGhost(null);
-                    }}
-                    onLostPointerCapture={() => {
-                      if (drag.current) {
-                        drag.current = null;
-                        setGhost(null);
-                      }
-                    }}
+                    onPointerCancel={cancelVertex}
+                    onLostPointerCapture={cancelVertex}
                   />
                 ))}
             </>

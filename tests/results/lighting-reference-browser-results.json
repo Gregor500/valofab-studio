@@ -1,10 +1,11 @@
 {
-  "passed": 7,
+  "passed": 8,
   "checks": [
     "legacy product copies preserve immutable parent/root measurements and explicit reasons",
     "manual Add uses current exact geometry and retains three independently identified bodies",
+    "successful verified Auto-wire is saved in its original action",
     "current Auto-wire downloads the source-exact NONCUT 100 mm scale reference",
-    "saved reference retains geometry without preserving runtime acceptance",
+    "reopened saved reference retains geometry without preserving runtime acceptance",
     "body visibility leaves identity hit targets and labels available",
     "cone/view assumptions remain local visual state and do not alter engineering intent",
     "custom product, wire reference and view controls have no browser errors"

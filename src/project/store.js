@@ -1,4 +1,4 @@
-import { asPortable, assertPlainData, clone, createProject, emptyContext, nowISO, parsePortable, validateProject, validatePortable, engineeringDigest } from './schema.js';
+import { assertPlainData, clone, createProject, nowISO, parsePortable, validateProject, validatePortable, serializePortable, engineeringDigest, synchronizeLinks } from './schema.js';
 import { createUUID } from '../lighting/uuid.js';
 import { invalidateChangedBackingEntries } from './entryHoleSettings.js';
 import { clearSourceBoundLighting, invalidateToggledLighting, invalidateChangedEngraving, invalidateChangedDrainage, invalidateChangedLightingAcceptance } from './lightingLifecycle.js';
@@ -12,14 +12,6 @@ const freeze = value => {
   }
   return value;
 };
-
-function synchronizeLinks(project) {
-  for (const mode of ['letter', 'box']) {
-    const editor = project.editors[mode];
-    const active = mode === 'letter' ? editor.profiles[editor.activeProfile] : editor;
-    if (editor.glassRouterLinkedToChamfer && active.cornerTreatment?.kind === 'chamfer') editor.glassRouterBitDiameter = active.chamferLength;
-  }
-}
 
 function invalidatePhysicalChanges(before, after, acceptedMode, acceptedFeatures, acceptedBacking) {
   const entries = invalidateChangedBackingEntries(before, after, acceptedBacking);
@@ -38,6 +30,7 @@ export class ProjectStore {
   #revision = 0;
   #group = null;
   #drafts = new Map();
+  #pending = false;
 
   constructor(value = createProject()) {
     this.#portable = freeze(parsePortable(value));
@@ -85,16 +78,19 @@ export class ProjectStore {
   }
 
   #record(before, after, label) {
+    before = { project: before.project, sourceContext: before.sourceContext };
+    after = { project: after.project, sourceContext: after.sourceContext };
     const bytes = new TextEncoder().encode(JSON.stringify(before) + JSON.stringify(after)).length;
     this.#past.push({ before, after, label, bytes, time: nowISO() });
     let total = this.#past.reduce((sum, entry) => sum + entry.bytes, 0);
-    while (this.#past.length > MAX_HISTORY || (total > MAX_HISTORY_BYTES && this.#past.length)) {
+    while (this.#past.length > MAX_HISTORY || (total > MAX_HISTORY_BYTES && this.#past.length > 1)) {
       total -= this.#past.shift().bytes;
     }
     this.#future = [];
   }
 
   transact(label, mutateDraft, { expectedRevision = this.#revision, context, preserveDrafts = true, acceptedMode, acceptedFeatures, acceptedBacking } = {}) {
+    this.#writable();
     if (expectedRevision !== this.#revision) throw new Error('The job changed before this edit could apply.');
     const before = this.#portable;
     const draft = clone(before.project);
@@ -109,7 +105,7 @@ export class ProjectStore {
     const nextContext = context ?? before.sourceContext;
     if (engineeringDigest(compared) === engineeringDigest(before.project) && engineeringDigest(nextContext) === engineeringDigest(before.sourceContext)) return false;
     project.updatedAt = nowISO();
-    const after = freeze({ ...clone(before), project, sourceContext: clone(nextContext) });
+    const after = freeze({ ...before, project, sourceContext: clone(nextContext) });
     if (!this.#group) this.#record(before, after, label || 'Edit job');
     this.#portable = after;
     if (!preserveDrafts) this.#drafts.clear();
@@ -122,15 +118,18 @@ export class ProjectStore {
   }
 
   begin(label) {
+    this.#writable();
     if (this.#group) throw new Error('An edit transaction is already active.');
     this.#group = { label, before: this.#portable };
   }
   end() {
+    this.#writable();
     const group = this.#group;
     this.#group = null;
     if (group && group.before !== this.#portable) this.#record(group.before, this.#portable, group.label);
   }
   cancelGroup() {
+    this.#writable();
     const group = this.#group;
     this.#group = null;
     if (group && group.before !== this.#portable) {
@@ -139,107 +138,128 @@ export class ProjectStore {
     }
   }
 
-  undo = () => {
-    if (this.#group) this.cancelGroup();
-    const entry = this.#past.pop();
+  #travel(backward) {
+    this.#writable();
+    if (backward && this.#group) this.cancelGroup();
+    const source = backward ? this.#past : this.#future, target = backward ? this.#future : this.#past;
+    const entry = source.pop();
     if (!entry) return false;
-    this.#future.push(entry);
-    this.#portable = this.#historySnapshot(entry.before);
+    target.push(entry);
+    this.#portable = this.#historySnapshot(entry[backward ? 'before' : 'after']);
     this.#drafts.clear();
     this.#notify();
     return true;
-  };
-  redo = () => {
-    const entry = this.#future.pop();
-    if (!entry) return false;
-    this.#past.push(entry);
-    this.#portable = this.#historySnapshot(entry.after);
-    this.#drafts.clear();
-    this.#notify();
-    return true;
-  };
+  }
+  undo = () => this.#travel(true);
+  redo = () => this.#travel(false);
 
   #historySnapshot(portable) {
-    return freeze({ ...portable, revisions: this.#portable.revisions, project: invalidatePhysicalChanges(this.#portable.project, clone(portable.project)) });
+    return freeze({ ...this.#portable, ...portable, project: invalidatePhysicalChanges(this.#portable.project, clone(portable.project)) });
+  }
+
+  #writable() {
+    if (this.#pending) throw new Error('A durable save is in progress. Wait before editing.');
+  }
+
+  #publish(portable, action, label) {
+    if (action === 'replace') {
+      this.#past = [];
+      this.#future = [];
+    }
+    if (action === 'edit') this.#record(this.#portable, portable, label);
+    this.#portable = portable;
+    if (action !== 'metadata') {
+      this.#group = null;
+      this.#drafts.clear();
+    }
+    this.#notify();
+  }
+
+  /** Private candidates become visible only after both outgoing and incoming saves commit. */
+  async #persist(candidate, persist, action, label) {
+    this.#writable();
+    if (this.#group || typeof persist !== 'function') throw new Error('Finish the edit and provide a durable save before continuing.');
+    serializePortable(candidate, { pretty: false });
+    const portable = freeze(candidate);
+    this.#pending = true;
+    try {
+      await persist(this.#portable);
+      await persist(portable);
+      this.#publish(portable, action, label);
+    } finally {
+      this.#pending = false;
+    }
   }
 
   /** Parsing finishes first; a rejected replacement cannot clear current drafts. */
   replace(value, { expectedRevision = this.#revision, keepHistory = false } = {}) {
+    this.#writable();
     const parsed = parsePortable(value);
     const portable = freeze({ ...parsed, project: invalidatePhysicalChanges(this.#portable.project, parsed.project) });
     if (expectedRevision !== this.#revision) throw new Error('The job changed before replacement completed.');
-    if (keepHistory) this.#record(this.#portable, portable, 'Open job');
-    else {
-      this.#past = [];
-      this.#future = [];
-    }
-    this.#portable = portable;
-    this.#group = null;
-    this.#drafts.clear();
-    this.#notify();
+    this.#publish(portable, keepHistory ? 'edit' : 'replace', 'Open job');
+  }
+
+  async replaceDurably(value, persist, { expectedRevision = this.#revision } = {}) {
+    const parsed = parsePortable(value);
+    if (expectedRevision !== this.#revision) throw new Error('The job changed before replacement completed.');
+    return this.#persist({ ...parsed, project: invalidatePhysicalChanges(this.#portable.project, parsed.project) }, persist, 'replace');
   }
 
   setDraft(key, value) {
+    this.#writable();
     this.#drafts.set(key, value);
   }
   getDraft(key) {
     return this.#drafts.get(key);
   }
   discardDraft(key) {
+    this.#writable();
     this.#drafts.delete(key);
   }
   cancelDrafts() {
+    this.#writable();
     this.#drafts.clear();
   }
 
-  addVersion(name, kind = 'named') {
+  #version(name, kind) {
+    this.#writable();
     if (!['named', 'before-restore'].includes(kind)) throw new Error('Invalid version kind.');
     const label = String(name).trim();
     if (!label || label.length > 160) throw new Error('Enter a version name of 1–160 characters.');
     const revision = { id: createUUID(), name: label, kind, savedAt: nowISO(), snapshot: { project: clone(this.#portable.project), sourceContext: clone(this.#portable.sourceContext) } };
     const maximum = kind === 'named' ? 20 : 5;
-    const retained = this.#portable.revisions.filter(item => item.kind === kind).slice(-(maximum - 1));
-    const revisions = [...this.#portable.revisions.filter(item => item.kind !== kind), ...retained, revision];
-    this.#portable = freeze({ ...this.#portable, project: clone(this.#portable.project), revisions });
-    this.#notify();
-    return revision.id;
+    if (this.#portable.revisions.filter(item => item.kind === kind).length >= maximum) throw new Error(`The ${maximum} ${kind} version limit is reached. Download and delete a saved version before adding another.`);
+    return revision;
   }
 
-  deleteVersion(id) {
+  async deleteVersion(id, persist) {
+    this.#writable();
     const revisions = this.#portable.revisions.filter(item => item.id !== id);
     if (revisions.length === this.#portable.revisions.length) return false;
-    this.#portable = freeze({ ...this.#portable, project: clone(this.#portable.project), revisions });
-    this.#notify();
+    await this.#persist({ ...this.#portable, project: clone(this.#portable.project), revisions }, persist, 'metadata');
     return true;
   }
 
   /** A destructive follow-up may start only after this exact revision is durable. */
   async checkpoint(name, persist, kind = 'named') {
-    if (typeof persist !== 'function') throw new Error('A durable save is required before continuing.');
-    const id = this.addVersion(name, kind);
-    const revision = this.#revision;
-    await persist(this.#portable);
-    if (revision !== this.#revision) throw new Error('The job changed while its recovery version was saving. Try again.');
-    return Object.freeze({ id, revision });
+    const version = this.#version(name, kind);
+    await this.#persist({ ...this.#portable, project: clone(this.#portable.project), revisions: [...this.#portable.revisions, version] }, persist, 'metadata');
+    return Object.freeze({ id: version.id, revision: this.#revision });
   }
 
   async restoreVersion(id, persist) {
     const revision = this.#portable.revisions.find(item => item.id === id);
     if (!revision) throw new Error('This saved version no longer exists.');
-    validateProject(revision.snapshot.project);
-    await this.checkpoint('Before restoring ' + revision.name, persist, 'before-restore');
-    const before = this.#portable;
-    const after = freeze({ ...clone(this.#portable), project: invalidatePhysicalChanges(before.project, clone(revision.snapshot.project)), sourceContext: clone(revision.snapshot.sourceContext) });
-    this.#record(before, after, 'Restore ' + revision.name);
-    this.#portable = after;
-    this.#drafts.clear();
-    this.#notify();
+    const recovery = this.#version(('Before restoring ' + revision.name).slice(0, 160), 'before-restore');
+    await this.#persist({ ...this.#portable, revisions: [...this.#portable.revisions, recovery], project: invalidatePhysicalChanges(this.#portable.project, clone(revision.snapshot.project)), sourceContext: clone(revision.snapshot.sourceContext) }, persist, 'edit', 'Restore ' + revision.name);
   }
 
   /** Add source bytes and provenance only with a successful import transaction. */
   importSource({ borders, record, asset, expectedRevision = this.#revision }) {
+    this.#writable();
     if (expectedRevision !== this.#revision) throw new Error('Import became stale. The current drawing was retained.');
-    const candidate = clone(this.#portable);
+    const candidate = { ...this.#portable, project: clone(this.#portable.project), provenance: { ...this.#portable.provenance, assets: [...this.#portable.provenance.assets], imports: [...this.#portable.provenance.imports] } };
     const editor = candidate.project.editors.letter;
     editor.borders = clone(borders);
     editor.isImported = true;
@@ -259,9 +279,6 @@ export class ProjectStore {
     candidate.project = invalidatePhysicalChanges(this.#portable.project, candidate.project);
     validatePortable(candidate);
     const after = freeze(candidate);
-    this.#record(this.#portable, after, 'Import drawing');
-    this.#portable = after;
-    this.#drafts.clear();
-    this.#notify();
+    this.#publish(after, 'edit', 'Import drawing');
   }
 }

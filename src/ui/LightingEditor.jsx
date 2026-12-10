@@ -11,6 +11,7 @@ import {
   influenceFrameAsync,
   calculateLightingAsync,
   calculatePlacementAsync,
+  revalidatePlacementAsync,
   applyLightingProposal,
   auditLighting,
   editModule,
@@ -24,11 +25,12 @@ import {
   createWireSettings,
   retainWireReference,
   nearestCentreDistances,
-  autoWireCurrent,
   prepareFeatureApplicationAsync,
   PRODUCTS,
+  createLightingIntent,
+  createAdaptiveIntent,
 } from '../lighting/index.js';
-import { buildGeometryExact } from '../geometry/index.js';
+import { buildGeometryExact, isVerifiedGeometry } from '../geometry/index.js';
 import { prepareCentreReference } from './referenceExport.js';
 import PlanViewport, { partsLoops, ringPath } from './PlanViewport.jsx';
 import LightingFeatures from './LightingFeatures.jsx';
@@ -37,18 +39,38 @@ import LightingAdvanced from './LightingAdvanced.jsx';
 import { validatePhysicalData } from '../lighting/physicalData.js';
 import { resolveInfluenceDistance } from '../lighting/influencePreview.js';
 import { retainedInfluenceBytes } from '../lighting/relativeInfluenceMemory.js';
-import { engineeringDigest } from '../lighting/digest.js';
+import { engineeringDigest, canonicalJSON } from '../lighting/digest.js';
+import { metricProductSnapshot } from '../lighting/metric/integration.js';
 import { draftSVG, draftPrintHTML } from '../lighting/print.js';
 import { adoptManualProduct } from '../lighting/metric/manualLayout.js';
 import { resolveAdaptiveSettings } from '../lighting/metric/adaptiveSettings.js';
 import { wireReferenceSVG } from '../lighting/autoWire/reference.js';
-import { preparePlacementRequest, applyPlacementProposal, legacyAutomaticCandidates, narrowAutomaticCandidates } from '../lighting/mapped/adapter.js';
-import { useWorkspace, Modal, Button, IconButton, NumberField, SelectField, Segment, Toggle, FieldGroup, Fields, Notice, clone, fmt, download } from './shared.jsx';
+import { preparePlacementRequest, legacyAutomaticCandidates, narrowAutomaticCandidates } from '../lighting/mapped/adapter.js';
+import { Disclosure, useWorkspace, Modal, Button, IconButton, NumberField, SelectField, Segment, Toggle, FieldGroup, Fields, Notice, clone, fmt, download } from './shared.jsx';
 
 let lightingWorkerUrl;
 const workerUrl = () => (lightingWorkerUrl ||= window.__VALOFAB_WORKER_SOURCE__ ? URL.createObjectURL(new Blob([window.__VALOFAB_WORKER_SOURCE__], { type: 'application/javascript' })) : new URL('centres-worker.js', document.baseURI));
+function useGuardedMemo(read, dependencies, recover = null) {
+  return useMemo(() => {
+    try {
+      return read();
+    } catch (error) {
+      return typeof recover === 'function' ? recover(error) : recover;
+    }
+  }, dependencies);
+}
+const Findings = ({ title, issues, count = false }) =>
+  issues?.length > 0 && (
+    <Disclosure title={title + (count ? ` (${issues.length})` : '')}>
+      {issues.map((issue, index) => (
+        <p key={index} className="small muted">
+          {typeof issue === 'string' ? issue : issue.message || issue.reason}
+        </p>
+      ))}
+    </Disclosure>
+  );
 export default function LightingEditor({ onClose }) {
-  const { project, editor, store, model, commitEditor, toast, durableCheckpoint } = useWorkspace();
+  const { project, editor, store, model, commitEditor, commitField, toast, durableCheckpoint } = useWorkspace();
   const [mode, setMode] = useState('centres');
   const [tool, setTool] = useState('select');
   const [selection, setSelection] = useState(null);
@@ -81,43 +103,20 @@ export default function LightingEditor({ onClose }) {
   const scopedComponents = scope.filter(id => parts.some(part => (part.componentId ?? part.id) === id));
   const legacyCandidates = legacyAutomaticCandidates(lighting, scopedComponents), narrowCandidates = narrowAutomaticCandidates(lighting, scopedComponents);
   const currentPoints = mode === 'centres' ? ghost || layout.points : ghost || lighting.modules;
-  const cableEntries = useMemo(() => {
-    try {
-      return projectCableEntries(project, currentGeometry).holes;
-    } catch {
-      return editor.backingEntries.holes;
-    }
-  }, [project, currentGeometry]);
+  const cableEntries = useGuardedMemo(() => projectCableEntries(project, currentGeometry).holes, [project, currentGeometry], editor.backingEntries.holes);
   const lightingOptions = geometry => ({ depthMm: editor.joint?.D ?? editor.sideDepth ?? 100, snapshot: projectLightingSnapshot(project, geometry), jobId: project.id, mode: project.activeMode });
-  const options = useMemo(() => {
-    try {
-      return lightingOptions(currentGeometry);
-    } catch (error) {
-      return { error: error.message };
-    }
-  }, [currentGeometry, project]);
-  const fit = useMemo(() => {
-    try {
-      return checkCentreFit(parts, layout);
-    } catch {
-      return { issues: [] };
-    }
-  }, [parts, layout]);
-  const audit = useMemo(() => {
-    try {
-      if (options.error) throw Error(options.error);
-      return auditLighting(lighting, parts, options);
-    } catch (e) {
-      return { ok: false, issues: [e.message] };
-    }
-  }, [parts, lighting, options]);
-  const guide = useMemo(() => {
-    try {
-      return layout.guide ? buildWireGuide(parts, layout.points) : null;
-    } catch {
-      return null;
-    }
-  }, [parts, layout]);
+  const options = useGuardedMemo(
+    () => lightingOptions(currentGeometry),
+    [currentGeometry, project],
+    error => ({ error: error.message }),
+  );
+  const fit = useGuardedMemo(() => checkCentreFit(parts, layout), [parts, layout], { issues: [] });
+  const audit = useGuardedMemo(
+    () => (options.error ? { ok: false, issues: [options.error] } : auditLighting(lighting, parts, options)),
+    [parts, lighting, options],
+    error => ({ ok: false, issues: [error.message] }),
+  );
+  const guide = useGuardedMemo(() => (layout.guide ? buildWireGuide(parts, layout.points) : null), [parts, layout]);
   useEffect(() => {
     setPreviewResult({ frame: null });
     if (!influence) return;
@@ -152,50 +151,43 @@ export default function LightingEditor({ onClose }) {
   useEffect(() => () => abort.current?.abort(), []);
   useEffect(() => {
     setProposal(null);
-    setWire(null);
+    if (wireOwner.current?.revision !== store.revision) setWire(null);
   }, [project.updatedAt]);
-  const setLayout = (next, label = 'Edit LED centres') =>
-    commitEditor(label, e => {
-      e.pointLayout = next;
-    });
-  const setLighting = (next, label = 'Edit physical LEDs', options) =>
-    commitEditor(
-      label,
-      e => {
-        e.lighting = next;
-      },
-      options,
-    );
+  const setLayout = (next, label = 'Edit LED centres') => commitField('pointLayout', next, label);
+  const setLighting = (next, label = 'Edit physical LEDs', options) => commitField('lighting', next, label, options);
   const setParameter = (key, value) => setLighting({ ...lighting, [key]: value, acceptedDigest: null }, `Change LED ${key}`);
-  const setPreview = (key, value) =>
-    commitEditor('Change influence preview', draft => {
-      draft.lightingPreview = { ...draft.lightingPreview, [key]: value };
-    });
-  const setWireSetting = (key, value) =>
-    commitEditor('Edit wiring settings', e => {
-      e.installation.autoWire = { ...(e.installation.autoWire || createWireSettings()), [key]: value };
-    });
+  const setPreview = (key, value) => commitField(['lightingPreview', key], value, 'Change influence preview');
+  const setWireSetting = (key, value) => commitField(['installation', 'autoWire'], { ...wireSettings, [key]: value }, 'Edit wiring settings');
   const run = async (action, checkpoint) => {
+    abort.current?.abort();
+    const controller = new AbortController();
     setPending(true);
     setError('');
-    abort.current = new AbortController();
+    abort.current = controller;
     try {
       if (checkpoint) await durableCheckpoint(checkpoint);
-      if (abort.current.signal.aborted) throw new DOMException('Calculation cancelled.', 'AbortError');
+      if (controller.signal.aborted) throw new DOMException('Calculation cancelled.', 'AbortError');
       const revision = store.revision;
-      const workerOptions = { signal: abort.current.signal, workerUrl: workerUrl(), isCurrent: () => store.revision === revision };
+      const workerOptions = { signal: controller.signal, workerUrl: workerUrl(), isCurrent: () => abort.current === controller && store.revision === revision };
       await action(workerOptions);
     } catch (e) {
       if (e.name !== 'AbortError') setError(e.message);
     } finally {
-      setPending(false);
-      abort.current = null;
+      if (abort.current === controller) {
+        setPending(false);
+        abort.current = null;
+      }
     }
   };
-  const generate = () =>
+  const runExact = (action, checkpoint) =>
     run(async workerOptions => {
       const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-      if (!workerOptions.isCurrent()) throw Error('The job changed before generation.');
+      if (!workerOptions.isCurrent()) throw Error('The job changed before preparation.');
+      setExactGeometry({ model: exact, revision: store.revision });
+      return action(exact, lightingOptions(exact), workerOptions);
+    }, checkpoint);
+  const generate = () =>
+    runExact(async (exact, _, workerOptions) => {
       const points = await generateCentresAsync(exact.parts.backing, layout.pitchMm, workerOptions);
       if (layout.points.length && !confirm(`Replace all ${layout.points.length} saved centres with ${points.length} generated centres? One Undo restores the previous layout.`)) return;
       if (!workerOptions.isCurrent()) throw Error('The job changed before replacement.');
@@ -204,13 +196,18 @@ export default function LightingEditor({ onClose }) {
     });
   const calculate = (regenerate = true, extended = false, action = regenerate ? 'whole' : 'calculate', previousRequest) => {
     const whole = action === 'whole', replacing = ['components', 'legacy', 'narrow'].includes(action);
-    if (!previousRequest && whole && lighting.modules.length && !confirm('Save a before-version and propose a new whole layout? Pins, counts, exclusions and locked strands are released only in the proposal.')) return;
+    if (
+      !previousRequest &&
+      whole &&
+      lighting.modules.length &&
+      !confirm(
+        lighting.metric ? 'Save a before-version and propose a new whole layout? Pins, counts, exclusions and locked strands are released only in the proposal.' : 'Save a before-version and reposition eligible automatic Classic LEDs? Pins, manual records, counts and protected strands remain.',
+      )
+    )
+      return;
     if (!previousRequest && replacing && !confirm(`Propose ${action === 'components' ? 'a replacement for the selected components' : 'replacement of the selected saved LED records'}? Other records remain protected until you review and Apply.`)) return;
-    return run(
-      async workerOptions => {
-        const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-        if (!workerOptions.isCurrent()) throw Error('The job changed before generation.');
-        setExactGeometry({ model: exact, revision: store.revision });
+    return runExact(
+      async (exact, exactOptions, workerOptions) => {
         const result =
           lighting.metric?.version === 3
             ? await calculatePlacementAsync(
@@ -223,7 +220,7 @@ export default function LightingEditor({ onClose }) {
                 }),
                 workerOptions,
               )
-            : await calculateLightingAsync(lighting, exact.parts.backing, { ...lightingOptions(exact), regenerate, extended }, workerOptions);
+            : await calculateLightingAsync(lighting, exact.parts.backing, { ...exactOptions, regenerate, extended }, workerOptions);
         setProposal(result);
       },
       whole && !previousRequest ? 'Before whole-layout LED Regenerate' : null,
@@ -245,46 +242,32 @@ export default function LightingEditor({ onClose }) {
     }
   };
   const applyFeatures = () =>
-    run(async workerOptions => {
-      const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-      if (!workerOptions.isCurrent()) throw Error('The job changed before feature preparation.');
+    runExact(async (exact, _, workerOptions) => {
       const prepared = await prepareFeatureApplicationAsync(project, exact, workerOptions);
       commitEditor('Apply LED features to Backing', draft => Object.assign(draft, prepared), { acceptedMode: project.activeMode, acceptedFeatures: true });
     });
   const adoptProduct = () =>
-    run(async workerOptions => {
-      const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-      if (!workerOptions.isCurrent()) throw Error('The job changed before product adoption.');
+    runExact(async exact => {
       const settings = resolveAdaptiveSettings(lighting.metric, editor.joint?.D ?? editor.sideDepth);
       if (settings.status !== 'selected') throw Error(settings.issue);
       const next = adoptManualProduct(lighting, projectLightingSnapshot(project, exact).domains, settings.product, settings.edgeMm, settings.gapMm);
       setLighting(next, 'Apply product to manual LED positions');
     });
   const wireLayout = () =>
-    run(async workerOptions => {
+    runExact(async (exact, _, workerOptions) => {
       if (!wireSettings.entry) throw Error('Choose a cable hole or an explicit wiring point.');
-      const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-      if (!workerOptions.isCurrent()) throw Error('The job changed before wiring.');
-      setExactGeometry({ model: exact, revision: store.revision });
       const request = createProjectWireRequest(project, exact, wireSettings.entry, wireLimits);
       const result = await autoWireAsync(request, workerOptions);
+      if (['complete-unverified', 'supplied-data-feasible'].includes(result.status)) {
+        const next = retainWireReference(wireSettings, request, result);
+        const committed = commitField(['installation', 'autoWire'], next, 'Auto-wire LEDs');
+        if (!committed.ok) throw Error(committed.reason || 'The verified wiring reference could not be saved.');
+        setExactGeometry({ model: exact, revision: store.revision });
+      }
       wireOwner.current = { request, revision: store.revision };
       setWire(result);
       if (result.issues?.length) setError(result.issues.join('; '));
     });
-  const saveWire = () => {
-    try {
-      if (wireOwner.current?.revision !== store.revision) throw Error('The job changed. Calculate the wire reference again.');
-      const request = createProjectWireRequest(project, currentGeometry, wireSettings.entry, wireLimits);
-      if (!autoWireCurrent(wire, request)) throw Error('The wiring settings changed. Calculate again.');
-      const next = retainWireReference(wireSettings, request, wire);
-      commitEditor('Save NONCUT wire reference', e => {
-        e.installation.autoWire = next;
-      });
-    } catch (error) {
-      setError(error.message);
-    }
-  };
   const downloadWire = () => {
     try {
       if (wireOwner.current?.revision !== store.revision) throw Error('The job changed. Calculate the wire reference again.');
@@ -300,6 +283,23 @@ export default function LightingEditor({ onClose }) {
       if (!workerOptions.isCurrent()) throw Error('The job changed before the reference was ready.');
       download(result.bytes, result.name, result.mime);
     });
+  const printReference = kind =>
+    runExact(async (exact, exactOptions, workerOptions) => {
+      const calculated = await calculateLightingAsync(lighting, exact.parts.backing, exactOptions, workerOptions);
+      if (!calculated.ok || !calculated.result.annotations) throw Error('A current complete reference calculation is required.');
+      download((kind === 'svg' ? draftSVG : draftPrintHTML)(calculated.result.annotations, lighting.stockSide, lighting.stockSideConfirmed), 'led-stock-reference.' + kind, kind === 'svg' ? 'image/svg+xml' : 'text/html');
+    });
+  const applyProposal = () =>
+    runExact(async (exact, exactOptions, workerOptions) => {
+      const next = proposal.mapped ? await revalidatePlacementAsync(lighting, exactOptions.snapshot, proposal, workerOptions) : applyLightingProposal(lighting, proposal, exact.parts.backing, exactOptions);
+      const committed = setLighting(next, 'Apply regenerated LED layout', { acceptedMode: project.activeMode });
+      if (!committed.ok) throw Error(committed.reason || 'The reviewed layout could not be committed.');
+      setProposal(null);
+    });
+  const saveModulePose = (id, fields, label) => {
+    if (!lighting.metric && !isVerifiedGeometry(currentGeometry, project)) throw Error('Calculate or refresh current manufacturing geometry before Classic body edits.');
+    return setLighting(editModule(lighting, id, fields, options.snapshot), label);
+  };
   const click = (p, event) => {
     if (pending) return;
     if (tool === 'erase' && mode === 'centres') {
@@ -319,10 +319,10 @@ export default function LightingEditor({ onClose }) {
         setLayout(next.layout, 'Add LED centre');
         setSelection(next.centre.id);
       } else {
-        run(async workerOptions => {
-          const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-          if (!workerOptions.isCurrent()) throw Error('The job changed before the module could be added.');
-          const next = addModule(lighting, exact.parts.backing, p);
+        runExact(async (exact, exactOptions) => {
+          const settings = lighting.metric?.version === 3 ? resolveAdaptiveSettings(lighting.metric, exactOptions.depthMm) : null;
+          if (settings && settings.status !== 'selected') throw Error(settings.issue);
+          const next = addModule(lighting, exact.parts.backing, p, settings ? metricProductSnapshot(settings.product) : lighting.product, exactOptions);
           setLighting(next, 'Add LED module');
           setSelection(next.modules.at(-1).id);
         });
@@ -332,15 +332,19 @@ export default function LightingEditor({ onClose }) {
     }
   };
   const remove = () => {
-    if (mode === 'centres') setLayout({ ...layout, points: layout.points.filter(p => p.id !== selection) }, 'Remove LED centre');
-    else setLighting(deleteModule(lighting, selection), 'Remove LED module');
-    setSelection(null);
+    try {
+      if (mode === 'centres') setLayout({ ...layout, points: layout.points.filter(p => p.id !== selection) }, 'Remove LED centre');
+      else setLighting(deleteModule(lighting, selection), 'Remove LED module');
+      setSelection(null);
+    } catch (error) {
+      setError(error.message);
+    }
   };
   const selected = currentPoints.find(p => p.id === selection);
   const changePose = (key, value) => {
     try {
       if (mode === 'centres') return setLayout(moveCentre(layout, parts, selection, { x: key === 'x' ? value : selected.x, y: key === 'y' ? value : selected.y }));
-      return setLighting(editModule(lighting, selection, { [key]: value }));
+      return saveModulePose(selection, { [key]: value });
     } catch (e) {
       return { ok: false, reason: e.message };
     }
@@ -494,7 +498,7 @@ export default function LightingEditor({ onClose }) {
                     if (!d?.next || d.revision !== store.revision) return;
                     try {
                       if (mode === 'centres') setLayout(moveCentre(layout, parts, d.id, d.next), 'Move LED centre');
-                      else setLighting(editModule(lighting, d.id, { x: d.next.x, y: d.next.y }), 'Move LED module');
+                      else saveModulePose(d.id, { x: d.next.x, y: d.next.y }, 'Move LED module');
                     } catch (error) {
                       setError(error.message);
                     }
@@ -581,18 +585,21 @@ export default function LightingEditor({ onClose }) {
           ) : (
             <>
               <FieldGroup title="Physical modules">
-                <Toggle checked={lighting.enabled} onChange={v => setParameter('enabled', v)} label={'LED modules on'} />
+                <Toggle
+                  checked={lighting.enabled}
+                  onChange={enabled => setLighting(enabled && canonicalJSON(lighting) === canonicalJSON(createLightingIntent()) ? { ...createAdaptiveIntent(editor.joint?.D ?? editor.sideDepth), enabled } : { ...lighting, enabled }, 'Toggle LEDs')}
+                  label={'LED modules on'}
+                />
                 <LightingMethod lighting={lighting} onChange={setLighting} run={run} adoptProduct={adoptProduct} />
                 <NumberField label="Confirmed depth" value={lighting.confirmedSourceDepthMm} min={0.00001} nullable onCommit={value => setParameter('confirmedSourceDepthMm', value)} />
                 <Toggle checked={lighting.unitsConfirmed} onChange={v => setParameter('unitsConfirmed', v)} label={'Drawing units confirmed'} />
-                <Button icon="light" disabled={pending || !parts.length} onClick={() => calculate(true)} label={pending ? 'Calculating…' : 'Regenerate layout'} />
+                <Button icon="light" disabled={pending || !parts.length || (lighting.metric && lighting.metric.version !== 3)} onClick={() => calculate(true)} label={pending ? 'Calculating…' : lighting.metric ? 'Regenerate layout' : 'Reposition automatic Classic LEDs'} />
                 <Button disabled={pending || !parts.length} onClick={() => calculate(false)} label={'Check / calculate current intent'} />
                 <Button disabled={pending || !parts.length} onClick={() => calculate(false, true)} label={'Calculate larger job · 30 s'} />
                 {lighting.metric?.version === 3 && (
                   <>
                     <Button disabled={pending || !lighting.modules.length} onClick={() => calculate(false, false, 'check')} label={'Check saved positions'} />
-                    <details>
-                      <summary>Replace selected automatic regions</summary>
+                    <Disclosure title="Replace selected automatic regions">
                       {parts.map(part => {
                         const id = part.componentId ?? part.id;
                         return <Toggle key={id} checked={scopedComponents.includes(id)} onChange={checked => setScope(checked ? [...scope, id] : scope.filter(value => value !== id))} label={part.name || part.id} />;
@@ -602,10 +609,7 @@ export default function LightingEditor({ onClose }) {
                         ['Legacy automatic LEDs', legacyCandidates, legacyIds, setLegacyIds, 'legacy', 'Replace selected legacy automatic LEDs'],
                         ['Narrow / transition LEDs', narrowCandidates, narrowIds, setNarrowIds, 'narrow', 'Rebuild selected narrow-run LEDs'],
                       ].map(([title, candidates, ids, setIds, action, button]) => (
-                        <details key={action}>
-                          <summary>
-                            {title} ({candidates.length})
-                          </summary>
+                        <Disclosure key={action} title={title + ' (' + candidates.length + ')'}>
                           <Button disabled={!candidates.length} onClick={() => setIds(candidates.map(m => m.id))} label={'Select all eligible records'} />
                           {candidates.map(module => (
                             <Toggle key={module.id} checked={ids.includes(module.id)} onChange={checked => setIds(checked ? [...ids, module.id] : ids.filter(id => id !== module.id))}>
@@ -613,9 +617,9 @@ export default function LightingEditor({ onClose }) {
                             </Toggle>
                           ))}
                           <Button disabled={pending || !ids.some(id => candidates.some(m => m.id === id))} onClick={() => calculate(false, false, action)} label={button} />
-                        </details>
+                        </Disclosure>
                       ))}
-                    </details>
+                    </Disclosure>
                   </>
                 )}
                 {proposal && (
@@ -623,22 +627,7 @@ export default function LightingEditor({ onClose }) {
                     <p className="small muted">
                       {proposal.count} proposed modules · {proposal.result.status}
                     </p>
-                    <Button
-                      variant="primary"
-                      disabled={pending || !proposal.ok}
-                      onClick={() => {
-                        try {
-                          if (options.error) throw Error(options.error);
-                          const next = proposal.request ? applyPlacementProposal(lighting, options.snapshot, proposal) : applyLightingProposal(lighting, proposal, parts, options);
-                          const committed = setLighting(next, 'Apply regenerated LED layout', { acceptedMode: project.activeMode });
-                          if (!committed.ok) throw Error(committed.reason || 'The current layout could not be committed.');
-                          setProposal(null);
-                        } catch (e) {
-                          setError(e.message);
-                        }
-                      }}
-                      label={'Apply layout'}
-                    />
+                    <Button variant="primary" disabled={pending || !proposal.ok} onClick={applyProposal} label={'Apply layout'} />
                     <Button onClick={() => setProposal(null)} label={'Discard proposal'} />
                     {proposal.request && <Button disabled={pending} onClick={() => calculate(false, proposal.request.generationPolicy === 'extended', proposal.request.action, proposal.request)} label={'Revalidate calculation'} />}
                     {proposal.roleMap && (
@@ -649,16 +638,7 @@ export default function LightingEditor({ onClose }) {
                           .join(' · ')}
                       </p>
                     )}
-                    {proposal.result.issues.length > 0 && (
-                      <details>
-                        <summary>Calculation findings ({proposal.result.issues.length})</summary>
-                        {proposal.result.issues.map((issue, index) => (
-                          <p key={index} className="small muted">
-                            {issue}
-                          </p>
-                        ))}
-                      </details>
-                    )}
+                    <Findings title="Calculation findings" issues={proposal.result.issues} count />
                   </>
                 )}
                 <div className="data-row">
@@ -670,8 +650,7 @@ export default function LightingEditor({ onClose }) {
                   <strong className="mono">{nominalLoad === null ? 'Unknown' : fmt(nominalLoad) + ' W'}</strong>
                 </div>
               </FieldGroup>
-              <details>
-                <summary>Layout view & evidence</summary>
+              <Disclosure title="Layout view & evidence">
                 {Object.entries({ bodies: 'Module footprints', labels: 'Module labels', roles: 'Prepared placement roles', broad: 'Broad triangulation', narrow: 'Narrow centreline', cones: 'Assumed full-cone outlines' }).map(([key, label]) => (
                   <Toggle key={key} checked={display[key]} onChange={value => setDisplay({ ...display, [key]: value })} label={label} />
                 ))}
@@ -682,9 +661,8 @@ export default function LightingEditor({ onClose }) {
                   </>
                 )}
                 <p className="small muted">Role and path evidence belongs to the current calculation. Cone outlines are geometric illustrations, not photometry.</p>
-              </details>
-              <details>
-                <summary>Power & wiring</summary>
+              </Disclosure>
+              <Disclosure title="Power & wiring">
                 <FieldGroup title="Power source">
                   <Fields values={lighting.source} fields={lightingFields.source} onChange={sourceValue} />
                   <NumberField label="Power reserve" unit="%" value={100 * lighting.source.reserveFraction} min={0} max={99} onCommit={value => sourceValue('reserveFraction', value / 100)} />
@@ -723,16 +701,7 @@ export default function LightingEditor({ onClose }) {
                   ))}
                   <Button disabled={pending || !lighting.enabled || !lighting.modules.length} onClick={wireLayout} label={'Auto-wire'} />
                   <Button disabled={pending || !wire || !['complete-unverified', 'supplied-data-feasible'].includes(wire.status)} onClick={downloadWire} label={'Download wiring SVG'} />
-                  <Button
-                    disabled={pending}
-                    onClick={() =>
-                      run(async workerOptions => {
-                        const exact = await buildGeometryExact(project, { signal: workerOptions.signal });
-                        if (workerOptions.isCurrent()) setExactGeometry({ model: exact, revision: store.revision });
-                      })
-                    }
-                    label={'Refresh manufacturing geometry'}
-                  />
+                  <Button disabled={pending} onClick={() => runExact(() => {})} label={'Refresh manufacturing geometry'} />
                   {wire && (
                     <>
                       <p className="small muted">
@@ -740,17 +709,7 @@ export default function LightingEditor({ onClose }) {
                         <br />
                         {wire.unassigned?.length || 0} modules unassigned
                       </p>
-                      {['complete-unverified', 'supplied-data-feasible'].includes(wire.status) && <Button onClick={saveWire} label={'Save wire reference'} />}
-                      {wire.missing?.length > 0 && (
-                        <details>
-                          <summary>Data still required</summary>
-                          {wire.missing.map((issue, index) => (
-                            <p key={index} className="small muted">
-                              {issue}
-                            </p>
-                          ))}
-                        </details>
-                      )}
+                      <Findings title="Data still required" issues={wire.missing} />
                     </>
                   )}
                   {wireSettings.saved && (
@@ -760,36 +719,16 @@ export default function LightingEditor({ onClose }) {
                     </>
                   )}
                 </FieldGroup>
-              </details>
+              </Disclosure>
               <LightingFeatures parts={parts} pending={pending} onApply={applyFeatures} />
-              <LightingAdvanced parts={parts} lighting={lighting} onChange={setLighting} wireSettings={wireSettings} setWireSetting={setWireSetting} />
-              <details>
-                <summary>Stock reference & print</summary>
+              <LightingAdvanced parts={parts} members={options.snapshot?.finishedMembers || lighting.members} lighting={lighting} onChange={setLighting} wireSettings={wireSettings} setWireSetting={setWireSetting} />
+              <Disclosure title="Stock reference & print">
                 <SelectField label="Stock reference side" value={lighting.stockSide} options={['front-interior', 'back-exterior']} onChange={value => setLighting({ ...lighting, stockSide: value, stockSideConfirmed: false }, 'Change stock reference side')} />
                 <Toggle checked={lighting.stockSideConfirmed} onChange={value => setLighting({ ...lighting, stockSideConfirmed: value }, 'Confirm stock reference side')} label={'Stock side confirmed'} />
-                <Button disabled={!audit.ok || !audit.result?.annotations} onClick={() => download(draftSVG(audit.result.annotations, lighting.stockSide, lighting.stockSideConfirmed), 'led-stock-reference.svg', 'image/svg+xml')} label={'Download 1:1 stock SVG'} />
-                <Button
-                  disabled={!audit.ok || !audit.result?.annotations}
-                  onClick={() => {
-                    try {
-                      download(draftPrintHTML(audit.result.annotations, lighting.stockSide, lighting.stockSideConfirmed), 'led-stock-print.html', 'text/html');
-                    } catch (error) {
-                      setError(error.message);
-                    }
-                  }}
-                  label={'Download tiled print'}
-                />
-              </details>
-              {audit.issues?.length > 0 && (
-                <details>
-                  <summary>Layout checks ({audit.issues.length})</summary>
-                  {audit.issues.map((i, n) => (
-                    <p key={n} className="small muted">
-                      {typeof i === 'string' ? i : i.message || i.reason}
-                    </p>
-                  ))}
-                </details>
-              )}
+                <Button disabled={pending || !lighting.enabled || !parts.length} onClick={() => printReference('svg')} label={'Download 1:1 stock SVG'} />
+                <Button disabled={pending || !lighting.enabled || !parts.length} onClick={() => printReference('html')} label={'Download tiled print'} />
+              </Disclosure>
+              <Findings title="Layout checks" issues={audit.issues} count />
             </>
           )}
           {selected && (

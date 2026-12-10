@@ -17,10 +17,20 @@ import { backingContourDigest, backingComponentId } from './identity.js';
 import { coloredNativeParts } from './vinyl.js';
 import { offsetLinearMaterial } from './linear.js';
 import { resolveManufacturing, apertureLayer } from './manufacturing.js';
+import { jointStudy } from './joint-study.js';
+import { validateGlassMachiningSettings } from '../project/glassMachiningSettings.js';
 import { boundsOf, signedArea, pointInRing, pointInPart, diskFitsPart, distance, segmentFitsPart, fingerprint, GeometryError } from './math.js';
 
 const issue = (code, message, severity = 'error', extra = {}) => ({ code, message, severity, ...extra });
 const clone = x => structuredClone(x);
+const prepared = new WeakMap();
+const seal = model => {
+  prepared.set(model, engineeringDigest(model));
+  return model;
+};
+export function requirePreparedGeometry(model, project = null) {
+  if (!prepared.has(model) || prepared.get(model) !== engineeringDigest(model) || (project && engineeringDigest(geometryInput(project)) !== model.fingerprint)) throw new GeometryError('native_receipt', 'This geometry has no current, unaltered preparation receipt. Prepare the current job again.');
+}
 
 export function geometryInput(project) {
   if (project?.project) return geometryInput(project.project);
@@ -146,6 +156,17 @@ function effective(input) {
   const backInset = input.joint ? surfaces['back.edge'] : Number(legacy.backingOffset ?? 2);
   const treatment = legacy.cornerTreatment?.kind === 'circular' || legacy.cornerTreatment?.kind === 'fillet' ? { kind: 'fillet', size: Number(legacy.cornerTreatment.radiusMm || 0) } : { kind: 'chamfer', size: Number(legacy.chamferLength || 0) };
   return { resolved, backInset, glassInset: Number(legacy.glassOffset ?? 2), treatment, relation: legacy.glassRelation || 'fixed-finished', origins: input.joint ? outputOrigins(input.joint) : [] };
+}
+
+function admitMachining(input, facts) {
+  const s = input.settings, stock = s.materialThickness ?? 4, tool = s.glassRouterBitDiameter ?? (input.mode === 'box' ? 3 : 10);
+  const unspecified = s.glassRouterLinkedToChamfer !== false && (s.glassRouterLinkedToChamfer === true || tool === 0) && facts.treatment.kind === 'chamfer' && facts.treatment.size === 0;
+  if (!Number.isFinite(facts.glassInset) || facts.glassInset < 0 || !Number.isFinite(stock) || stock <= 0 || !Number.isFinite(tool) || (unspecified ? tool !== 0 : tool <= 0))
+    throw new GeometryError('machining_intent', 'Invalid rebate width, front stock or Glass router intent. A zero router requires the linked zero-chamfer setting.');
+  const backingTool = s.backingRouterBitDiameter ?? 3, depth = s.isCutDepthThrough === false ? s.cutDepth : 'Through';
+  if (!Number.isFinite(backingTool) || backingTool <= 0 || (depth !== 'Through' && (!Number.isFinite(depth) || depth <= 0))) throw new GeometryError('machining_intent', 'Backing requires a positive router and a Through or positive manual cut depth.');
+  if (s.glassMachining) validateGlassMachiningSettings(s.glassMachining);
+  if (!Number.isFinite(facts.treatment.size) || facts.treatment.size < 0 || facts.treatment.size > 2000) throw new GeometryError('machining_intent', 'Corner treatment must be finite and within 0–2000 mm.');
 }
 
 function addEntries(parts, input, issues) {
@@ -411,6 +432,7 @@ export async function prepareGeometry(
     loadKernel = async () => {
       throw new Error('The native kernel is not available.');
     },
+    phase = () => {},
   } = {},
 ) {
   const input = geometryInput(project), facts = effective(input), issues = [];
@@ -423,21 +445,25 @@ export async function prepareGeometry(
   const classified = contours.map(c => ({ ...c, ...factMap.get(c.id) }));
   const sourceParts = nativeParts(classified);
   if (input.joint) {
-    const generated = input.source.provenance?.kind === 'linear/generated-box';
-    const circles = contours.length <= 12 && contours.every(c => c.native.spans.length === 1 && c.native.spans[0].curve.kind === 'circle');
-    if (!generated && !circles) throw new GeometryError('joint_study_domain', 'The current joint inspection study supports the generated Box or at most 12 full native circles.');
+    phase('finish');
     const result = buildGeometry(project);
+    result.study = jointStudy(input);
     result.manufacturing.verified = true;
     result.inspectionVerified = true;
-    return result;
+    return seal(result);
   }
+  admitMachining(input, facts);
+  phase('glass-through');
   const through = await exactOffset(sourceParts, 0, input, facts, loadKernel, 'glass-through');
+  phase('backing');
   const backingNative = await exactOffset(sourceParts, facts.backInset, input, facts, loadKernel, 'backing');
+  phase('vinyl');
   const vinylFacts = { ...facts, treatment: { kind: 'fillet', size: Number(input.settings.glassRouterBitDiameter ?? (input.mode === 'box' ? 3 : 10)) / 2 } };
   const vinylNative = await exactOffset(sourceParts, 0, input, vinylFacts, loadKernel, 'vinyl');
   const data = { parts: { glass: through.map(p => partFromNative(p, 'glass')), backing: backingNative.map(p => partFromNative(p, 'backing')), vinyl: vinylNative.map(p => partFromNative(p, 'vinyl')), supports: [] }, issues, sourceProof };
   data.vinylColors = coloredNativeParts(classified, input.vinylRegions).map(group => ({ color: group.color, parts: group.parts.map(p => partFromNative(p, 'vinyl')) }));
   if (facts.glassInset > 0) {
+    phase('glass-shoulder');
     const stock = Number(input.settings.materialThickness ?? 4), depth = Number(input.settings.glassMachining?.rebateDepthMm ?? 1);
     if (!(depth > 0 && depth < stock)) throw new GeometryError('rebate_depth', 'The rebate depth must be positive and smaller than the front stock thickness.');
     const shoulderSource = facts.relation === 'pure-offset' ? through : sourceParts;
@@ -447,6 +473,7 @@ export async function prepareGeometry(
         part.operations.push({ kind: 'rebate', partId: fragment.id, loops: partFromNative(fragment, 'glass').loops, inset: facts.glassInset, depth, face: input.settings.glassMachining?.rebateFace || 'unresolved', stock });
   }
   if (input.drainage.length) {
+    phase('drainage');
     if (input.drainage.length > 32) throw new GeometryError('drainage_capacity', 'At most 32 drainage cutouts are supported.');
     if (!Number.isFinite(input.drainageSettings?.installationDownDeg)) throw new GeometryError('drainage_installation', 'Set the physical installation-down direction for drainage.');
     const prePipeline = legacyPipeline({ input, parts: data.parts, issues }), preBacking = prePipeline.backing, pre = data.parts.backing.map(p => p.native);
@@ -489,5 +516,6 @@ export async function prepareGeometry(
     });
     data.drainage = { valid: true, preBacking, identityMap, geometryDigest: engineeringDigest({ policy: 'exterior-rectangle-circle-union-studio-v1', identityMap, cutouts: input.drainage.map(({ confirmationDigest, ...c }) => c) }) };
   }
-  return finalize(input, data, facts, true);
+  phase('finish');
+  return seal(finalize(input, data, facts, true));
 }

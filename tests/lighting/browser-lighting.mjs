@@ -15,7 +15,7 @@ try {
   await page.goto(harness.url);
   await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
   await page.getByRole('button', { name: 'New', exact: true }).click();
-  await page.locator('.new-job-choices button').filter({ hasText: 'Box' }).click();
+  await page.locator('.new-job-choices button').filter({ hasText: 'Box' }).click(); await page.locator('.new-job-choices').waitFor({state:'hidden'});
   await page.getByRole('button', { name: 'Lighting', exact: true }).click();
   let dialog = page.locator('dialog');
   await dialog.getByRole('textbox', { name: 'Preferred spacing', exact: true }).fill('50');

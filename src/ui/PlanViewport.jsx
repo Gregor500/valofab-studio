@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { fmt, IconButton } from './shared.jsx';
+import { boundsOf } from '../geometry/math.js';
 
 export function loopPoints(loop) {
   if (Array.isArray(loop)) return loop;
@@ -37,13 +38,7 @@ export function geometryBounds(loops, extra = [], padded = true) {
     .concat(extra)
     .filter(p => Number.isFinite(p?.x) && Number.isFinite(p?.y));
   if (!points.length) return { x: -15, y: -15, width: 330, height: 180 };
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  for (const p of points) {
-    minX = Math.min(minX, p.x);
-    maxX = Math.max(maxX, p.x);
-    minY = Math.min(minY, p.y);
-    maxY = Math.max(maxY, p.y);
-  }
+  const { minX, minY, maxX, maxY } = boundsOf(points);
   if (!padded) return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
   const pad = Math.max(5, Math.max(maxX - minX, maxY - minY) * 0.08);
   return { x: minX - pad, y: minY - pad, width: Math.max(1, maxX - minX) + pad * 2, height: Math.max(1, maxY - minY) + pad * 2 };
@@ -174,13 +169,9 @@ export default function PlanViewport({
           }}
           onKeyDown={e => {
             if (onKeyDown?.(e)) return;
-            if (e.key === '+' || e.key === '=') {
+            if (['+', '=', '-'].includes(e.key)) {
               e.preventDefault();
-              zoom(0.8);
-            }
-            if (e.key === '-') {
-              e.preventDefault();
-              zoom(1.25);
+              zoom(e.key === '-' ? 1.25 : 0.8);
             }
             if (e.key === '0' || e.key === 'Home') {
               e.preventDefault();

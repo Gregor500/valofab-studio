@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { recipes, starterJoint, switchProfile, sectionEntities, resolveProfile, isCurrentJoint } from '../profile/index.js';
-import { Button, IconButton, Notice, fmt } from './shared.jsx';
+import { Button, IconButton, Notice, fmt, useWorkspace } from './shared.jsx';
+import { settingsMatchPreset } from '../project/index.js';
 
 const profileOrder = ['P00', 'P6_STEP', 'P6_SLOT_STRIP', 'P6_SLOT_METAL', 'P8', 'P9_INNER', 'P9_OUTER', 'P01', 'P3', 'P4', 'P5'];
 
@@ -34,6 +35,7 @@ export function ProfileThumbnail({ joint, label = 'Construction section' }) {
 }
 
 export default function ProfileRail({ joint, onSelect, onClose, customProfiles = [], onSave, defaultId, onDefault }) {
+  const project = useWorkspace()?.project;
   const [query, setQuery] = useState('');
   const [family, setFamily] = useState('All');
   const [saveOpen, setSaveOpen] = useState(false);
@@ -92,17 +94,21 @@ export default function ProfileRail({ joint, onSelect, onClose, customProfiles =
         ))}
       </div>
       <div className="profile-list">
-        {saved.length > 0 && (
-          <>
-            <h3 className="profile-list-label">Your profiles</h3>
-            {saved.map(profile => (
-              <div key={profile.id} className={`profile-card custom ${JSON.stringify(profile.joint) === JSON.stringify(joint) ? 'selected' : ''}`}>
-                <button className="profile-card-select" onClick={() => choose(profile, true)}>
-                  <ProfileThumbnail joint={profile.joint} label={`${profile.name} section`} />
+        {[...saved.map(profile => ({ ...profile, custom: true })), ...filtered].map((profile, index) => {
+          const active = profile.custom ? (project ? settingsMatchPreset(project, profile) : JSON.stringify(profile.joint) === JSON.stringify(joint)) : joint?.recipe === profile.id;
+          return (
+            <React.Fragment key={profile.id}>
+              {!!saved.length && (index === 0 || index === saved.length) && <h3 className="profile-list-label">{index === 0 ? 'Your profiles' : 'Construction templates'}</h3>}
+              <div className={`profile-card ${profile.custom ? 'custom' : ''} ${active ? 'selected' : ''}`} data-profile-id={profile.custom ? undefined : profile.id}>
+                <button className="profile-card-select" aria-pressed={active} onClick={() => choose(profile, !!profile.custom)}>
+                  <ProfileThumbnail joint={!profile.custom && active ? joint : profile.joint} label={`${profile.name} section`} />
                   <span className="profile-copy">
-                    <span className="profile-code">{profile.joint.recipe.replaceAll('_', ' ')}</span>
+                    <span className="profile-code">
+                      {profile.custom ? profile.joint.recipe.replaceAll('_', ' ') : profile.code}
+                      {profile.light && <span>{profile.light}</span>}
+                    </span>
                     <strong>{profile.name}</strong>
-                    <small>{fmt(profile.joint.D || profile.joint.T_f)} mm depth · saved dimensions</small>
+                    <small>{profile.custom ? `${fmt(profile.joint.D || profile.joint.T_f)} mm depth · saved dimensions` : profile.description}</small>
                   </span>
                 </button>
                 {onDefault && (
@@ -111,30 +117,9 @@ export default function ProfileRail({ joint, onSelect, onClose, customProfiles =
                   </button>
                 )}
               </div>
-            ))}
-            <h3 className="profile-list-label">Construction templates</h3>
-          </>
-        )}
-        {filtered.map(recipe => (
-          <div key={recipe.id} className={`profile-card ${joint?.recipe === recipe.id ? 'selected' : ''}`} data-profile-id={recipe.id}>
-            <button className="profile-card-select" aria-pressed={joint?.recipe === recipe.id} onClick={() => choose(recipe)}>
-              <ProfileThumbnail joint={joint?.recipe === recipe.id ? joint : recipe.joint} label={`${recipe.name} section`} />
-              <span className="profile-copy">
-                <span className="profile-code">
-                  {recipe.code}
-                  <span>{recipe.light}</span>
-                </span>
-                <strong>{recipe.name}</strong>
-                <small>{recipe.description}</small>
-              </span>
-            </button>
-            {onDefault && (
-              <button className={`profile-default ${defaultId === recipe.id ? 'active' : ''}`} onClick={() => onDefault(recipe.id)} aria-label={`Use ${recipe.name} as default`}>
-                {defaultId === recipe.id ? 'Default' : 'Set default'}
-              </button>
-            )}
-          </div>
-        ))}
+            </React.Fragment>
+          );
+        })}
         {!filtered.length && !saved.length && <p className="muted small">No matching profile. Try a construction name or code.</p>}
       </div>
       <div className="profile-footer">

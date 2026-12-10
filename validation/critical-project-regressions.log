@@ -1,0 +1,39 @@
+✔ durable New/Open writes outgoing then incoming and publishes only after success (41.290594ms)
+✔ failed replacement and version writes preserve owner, metadata, history and drafts (27.367071ms)
+✔ named/recovery limits reject explicitly without evicting any version (363.692541ms)
+✔ original bytes and versions do not consume engineering Undo capacity (2764.128745ms)
+✔ non-retained imports use legacy lineage; repeated retained imports have disjoint identity (21.664531ms)
+✔ provenance canonicalization v1 matches the original input transformation (5.165638ms)
+✔ portable provenance rejects dangling, ambiguous, malformed and unacknowledged records (499.85399ms)
+✔ process validation preserves valid historical records and rejects malformed records (5.363151ms)
+✔ all eleven process schemas match required/optional fields independently extracted from pinned Classic (10.942945ms)
+✔ preset libraries validate before use and migrate historical defaults/settings (4.657793ms)
+✔ serialized writer accepts explicit candidates and does not rotate previous on duplicate notifications (7.725302ms)
+✔ opaque future profile payload roundtrips through portable jobs and ordinary edits unchanged (30.396664ms)
+✔ saved wire references survive portable roundtrip and never retain physical acceptance claims (14.211661ms)
+✔ entry approval preserves confirmation/view-only changes and revokes across the original whole-project scope (2.856395ms)
+✔ drainage and engraving keep distinct per-mode physical scopes and annotation exemptions (4.107064ms)
+✔ generic commands cannot mint an acceptance receipt; audited Apply cannot cover an unrelated physical edit (3.20231ms)
+✔ committed edits and history cannot resurrect stale physical confirmations, and undo retains saved versions (22.542021ms)
+✔ audited feature publication may replace only its operand receipt, never its request or other physical settings (2.468518ms)
+✔ current staged Backing approval preserves only the exact authorized mode and feature digests (10.81992ms)
+✔ sample bootstrap, explicit empty Letter and independent Box defaults (3.11486ms)
+✔ history transaction, no-op redo preservation, grouped edit and atomic reject (40.775959ms)
+✔ modern source bytes, point IDs and independent modes roundtrip (20.59018ms)
+✔ unknown versions/fields, cycles and getters rejected without executing getters (2.167661ms)
+✔ named version captures exact state and restoration remains undoable (13.920688ms)
+✔ preset excludes source, placements, shop data, and Box dimensions (1.894265ms)
+✔ saved native curve authority uses actual native-curves contract (4.805462ms)
+✔ fillet suspends the chamfer router link and chamfer resumes it (7.809075ms)
+✔ failed durable checkpoint prevents restore and keeps the accepted current work (12.531253ms)
+✔ restoration waits for durable completion and excludes concurrent project mutations (14.030231ms)
+✔ durable checkpoints enforce 20 named and five recovery versions (381.649513ms)
+✔ version portable copies restore the chosen snapshot while deletion preserves current job and originals (47.161529ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3907.351244

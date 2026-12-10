@@ -1,11 +1,28 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { ProjectStore, createProject, parsePortable, serializePortable, BrowserStorage, attachAutosave, loadPresets, createPresetLibrary, savePresets, capturePreset, createSourceProvenance, applyPreset as applySavedPreset } from '../project/index.js';
-import { buildGeometry, runNativeTask } from '../geometry/index.js';
-import { recipes, starterJoint, resolveProfile, outputOrigins, isCurrentJoint } from '../profile/index.js';
+import {
+  ProjectStore,
+  createProject,
+  parsePortable,
+  serializePortable,
+  BrowserStorage,
+  attachAutosave,
+  loadPresets,
+  createPresetLibrary,
+  savePresets,
+  capturePreset,
+  createSourceProvenance,
+  presetById,
+  settingsMatchPreset,
+  applyDefaultPresets,
+  decodeBase64,
+  applyPreset as applySavedPreset,
+} from '../project/index.js';
+import { buildGeometry, runNativeTask, resetNativePreparation } from '../geometry/index.js';
+import { recipes, resolveProfile, outputOrigins, isCurrentJoint } from '../profile/index.js';
 import { Workspace, Button, IconButton, Icon, Modal, Notice, NumberField, SelectField, FieldGroup, Toggle, download, safeName, clone, fmt } from './shared.jsx';
 import ProfileRail from './ProfileRail.jsx';
 import SectionEditor from './SectionEditor.jsx';
-import PlanViewport, { partsLoops, loopPoints } from './PlanViewport.jsx';
+import PlanViewport, { partsLoops } from './PlanViewport.jsx';
 import Settings from './Settings.jsx';
 import BackingEditor from './BackingEditor.jsx';
 import LightingEditor from './LightingEditor.jsx';
@@ -13,7 +30,6 @@ import ShopReview from './ShopReview.jsx';
 import SourceEditor from './SourceEditor.jsx';
 
 const emptyModel = { parts: { glass: [], backing: [], vinyl: [], supports: [] }, source: { contours: [] }, bounds: {}, issues: [] };
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export default function App() {
   const [store] = useState(() => new ProjectStore(createProject({ name: 'Untitled lightbox' })));
@@ -41,8 +57,7 @@ export default function App() {
   const [fileUnits, setFileUnits] = useState('mm');
   const [retainOriginal, setRetainOriginal] = useState(true);
   const [fileError, setFileError] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [originalsRaw, setOriginalsRaw] = useState(null);
+  const [busy, setBusy] = useState(true);
   const storage = useRef(new BrowserStorage());
   const autosave = useRef();
   const fileInput = useRef();
@@ -94,6 +109,17 @@ export default function App() {
       return { ok: false, reason: e.message };
     }
   };
+  const commitField = (field, value, label = 'Change ' + [].concat(field).join('.'), options) =>
+    commitEditor(
+      label,
+      editor => {
+        const path = Array.isArray(field) ? field : [field], target = path.slice(0, -1).reduce((object, key) => object[key], editor), key = path.at(-1);
+        if (!path.length) throw new Error('Choose a field to edit.');
+        if (value === undefined) delete target[key];
+        else target[key] = value;
+      },
+      options,
+    );
   useEffect(() => {
     let active = true;
     (async () => {
@@ -103,6 +129,7 @@ export default function App() {
         if (saved) store.replace(saved.portable);
         autosave.current = attachAutosave(store, storage.current, {
           revision: saved?.revision || 0,
+          saved: saved ? store.portable : undefined,
           onStatus: (status, error) => {
             clearTimeout(savedTimer.current);
             if (status === 'saving') savingAt.current = performance.now();
@@ -116,9 +143,11 @@ export default function App() {
       } catch (error) {
         setSaveStatus('error');
         setSaveError(error.message);
-        if (error.raw) setOriginalsRaw(error.raw);
       } finally {
-        if (active) setReady(true);
+        if (active) {
+          setReady(true);
+          setBusy(false);
+        }
       }
     })();
     return () => {
@@ -144,7 +173,7 @@ export default function App() {
       }
     };
     const unload = event => {
-      if (drafts.size || saveStatus === 'unsaved' || saveStatus === 'error') {
+      if (drafts.size || ['unsaved', 'saving', 'error'].includes(saveStatus)) {
         event.preventDefault();
         event.returnValue = '';
       }
@@ -158,7 +187,7 @@ export default function App() {
   }, [drafts, saveStatus, busy, project]);
   useEffect(() => {
     // Test/automation surface exposes the committed model, never a manufacturing receipt.
-    window.__VALOFAB__ = { store, getModel: () => buildGeometry(store.getSnapshot()), version: '0.1.0' };
+    window.__VALOFAB__ = { store, getModel: () => buildGeometry(store.getSnapshot()), version: '0.1.1' };
     return () => {
       delete window.__VALOFAB__;
     };
@@ -183,26 +212,20 @@ export default function App() {
       toast(error.message);
     }
   };
-  const durableWrite = () => {
+  const durableWrite = portable => {
     if (!autosave.current) throw new Error('Local storage is unavailable. Save a portable job before continuing.');
-    return autosave.current.flush();
+    return autosave.current.flush(portable);
   };
   const durableCheckpoint = name => store.checkpoint(name, durableWrite);
   const restoreVersion = id => store.restoreVersion(id, durableWrite);
+  const changeJoint = (joint, label) => commitField('joint', joint, label || 'Edit section');
   const chooseProfile = (joint, meta) =>
     guard(() => {
       if (meta?.custom) {
         applyPreset(meta.id);
         return;
       }
-      const result = commitEditor(
-        'Change profile',
-        e => {
-          e.joint = clone(joint);
-          delete e.jointProcess;
-        },
-        { replaceJoint: true },
-      );
+      const result = commitField('joint', clone(joint), 'Change profile', { replaceJoint: true });
       if (result.ok) {
         setSettings(false);
         document.getElementById('construction')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -214,8 +237,7 @@ export default function App() {
       return { ok: false, reason: library.readError };
     }
     try {
-      savePresets(next);
-      setLibrary(next);
+      setLibrary(savePresets(next));
       toast(message);
       return { ok: true };
     } catch (error) {
@@ -224,6 +246,7 @@ export default function App() {
     }
   };
   const saveCustomProfile = (name, joint) => {
+    if (!guard()) return { ok: false, reason: 'Finish the pending operation or unfinished measurements first.' };
     if (!name) {
       name = prompt('Name this profile');
       if (!name) return { ok: false, reason: 'No name entered.' };
@@ -236,7 +259,7 @@ export default function App() {
   };
   const applyPreset = id =>
     guard(() => {
-      const preset = library.presets.find(p => p.id === id);
+      const preset = presetById(library, project.activeMode, id);
       if (!preset) return;
       try {
         store.transact('Apply saved profile', () => applySavedPreset(project, preset));
@@ -244,7 +267,15 @@ export default function App() {
         toast(error.message);
       }
     });
-  const setDefaultPreset = id => persistLibrary({ ...library, defaults: { ...library.defaults, [project.activeMode]: id } }, 'Default saved for future new jobs.');
+  const setDefaultPreset = id => {
+    if (!guard()) return;
+    const preset = presetById(library, project.activeMode, id);
+    if (preset?.origin === 'built-in' && !settingsMatchPreset(project, preset)) {
+      toast('This built-in profile has modified settings. Save your dimensions as a custom profile before choosing a default.');
+      return;
+    }
+    return persistLibrary({ ...library, defaults: { ...Object.fromEntries(Object.entries(library.defaults).filter(([mode]) => mode !== project.activeMode)), ...(id ? { [project.activeMode]: preset?.id ?? id } : {}) } }, 'Default saved for future new jobs.');
+  };
   const managePreset = (id, remove = false) =>
     guard(() => {
       const saved = library.presets.find(p => p.id === id && p.origin === 'custom' && p.mode === project.activeMode);
@@ -253,24 +284,24 @@ export default function App() {
       const defaults = Object.fromEntries(Object.entries(library.defaults).filter(([, value]) => !remove || value !== id));
       persistLibrary({ ...library, presets, defaults }, remove ? 'Saved profile deleted.' : 'Saved profile updated.');
     });
-  const newJob = mode => {
+  const newJob = async mode => {
+    if (!guard()) return;
     cancelImport();
-    const fresh = createProject({ mode, name: mode === 'letter' ? 'Untitled letter' : 'Untitled box', sample: false });
-    const defaultId = library.defaults?.[mode];
-    const preset = library.presets.find(p => p.id === defaultId && p.mode === mode);
+    setModal('new');
+    setBusy(true);
     try {
-      if (preset) store.replace(applySavedPreset(fresh, preset));
-      else {
-        if (recipes.some(p => p.id === defaultId)) fresh.editors[mode].joint = starterJoint(defaultId);
-        store.replace(fresh);
-      }
+      const fresh = applyDefaultPresets(createProject({ mode, name: mode === 'letter' ? 'Untitled letter' : 'Untitled box', sample: false }), library);
+      await store.replaceDurably(fresh, durableWrite);
       setModal(null);
       setDrafts(new Map());
     } catch (error) {
       toast(error.message);
+    } finally {
+      setBusy(false);
     }
   };
   const cancelImport = () => {
+    if (workerAbort.current?.activating) return;
     workerAbort.current?.controller.abort();
     workerAbort.current = null;
     setBusy(false);
@@ -282,7 +313,7 @@ export default function App() {
   useEffect(() => {
     const unsubscribe = store.subscribe(() => {
       const owner = workerAbort.current;
-      if (owner && owner.revision !== store.revision) {
+      if (owner && !owner.activating && owner.revision !== store.revision) {
         cancelImport();
         toast('The job changed; the pending import was cancelled.');
       }
@@ -320,6 +351,7 @@ export default function App() {
       if (type === 'project') setFileCandidate({ ...candidate, phase: 'ready', portable: parsePortable(text) });
       else {
         setFileCandidate({ ...candidate, phase: 'inspecting' });
+        resetNativePreparation({ text });
         const inventory = await runNativeTask('inspect-import', { text, options: { units: 'mm' } }, { signal: owner.controller.signal });
         if (!ownsImport(owner)) return;
         setFileUnits(inventory.units.unit);
@@ -342,8 +374,9 @@ export default function App() {
     setFileError('');
     try {
       if (candidate.type === 'project') {
+        owner.activating = true;
+        await store.replaceDurably(candidate.portable, durableWrite, { expectedRevision: owner.revision });
         workerAbort.current = null;
-        store.replace(candidate.portable, { expectedRevision: owner.revision });
       } else {
         const result = await runNativeTask('parse-import', { text: candidate.text, options: { units: fileUnits, filename: candidate.name, retainOriginal, acknowledgeOmissions: true } }, { signal: owner.controller.signal });
         if (!ownsImport(owner)) return;
@@ -363,6 +396,7 @@ export default function App() {
       setDrafts(new Map());
       toast('File opened.');
     } catch (error) {
+      owner.activating = false;
       if (workerAbort.current === owner || (!workerAbort.current && !owner.controller.signal.aborted)) {
         setFileError(error.message);
         setBusy(false);
@@ -391,6 +425,7 @@ export default function App() {
     model,
     resolved,
     commitEditor,
+    commitField,
     guard,
     toast,
     drafts,
@@ -422,7 +457,7 @@ export default function App() {
   };
   return (
     <Workspace.Provider value={context}>
-      <header className="app-header">
+      <header className="app-header" inert={!ready ? '' : undefined}>
         <a
           className="brand"
           href="#"
@@ -437,6 +472,7 @@ export default function App() {
         <div className="job-title">
           <button
             title="Rename job"
+            disabled={busy}
             onClick={() => {
               const name = prompt('Job name', project.name);
               if (name?.trim()) {
@@ -466,26 +502,22 @@ export default function App() {
           <IconButton icon="settings" label="Settings" active={settings} disabled={unsupportedJoint} onClick={openSettings} />
           <Button icon="download" variant="primary" onClick={() => guard(() => setModal('review'))} label={'Review & export'} />
         </div>
-        <input
-          ref={fileInput}
-          hidden
-          type="file"
-          accept=".json,.lightbox.json"
-          onChange={e => {
-            selectFile(e.target.files[0], 'project');
-            e.target.value = '';
-          }}
-        />
-        <input
-          ref={dxfInput}
-          hidden
-          type="file"
-          accept=".dxf"
-          onChange={e => {
-            selectFile(e.target.files[0], 'dxf');
-            e.target.value = '';
-          }}
-        />
+        {[
+          [fileInput, '.json,.lightbox.json', 'project'],
+          [dxfInput, '.dxf', 'dxf'],
+        ].map(([ref, accept, type]) => (
+          <input
+            key={type}
+            ref={ref}
+            hidden
+            type="file"
+            accept={accept}
+            onChange={event => {
+              selectFile(event.target.files[0], type);
+              event.target.value = '';
+            }}
+          />
+        ))}
       </header>
       <div className={`app-layout ${rail ? 'rail-open' : ''} ${settings ? 'settings-open' : ''}`}>
         {rail && (
@@ -495,7 +527,7 @@ export default function App() {
             onClose={() => setRail(false)}
             customProfiles={library.presets.filter(p => p.mode === project.activeMode && p.origin === 'custom').map(p => ({ ...p, joint: p.settings.joint }))}
             onSave={unsupportedJoint ? undefined : saveCustomProfile}
-            defaultId={library.defaults?.[project.activeMode]}
+            defaultId={presetById(library, project.activeMode, library.defaults?.[project.activeMode])?.origin === 'built-in' ? presetById(library, project.activeMode, library.defaults?.[project.activeMode])?.settings.joint?.recipe : library.defaults?.[project.activeMode]}
             onDefault={setDefaultPreset}
           />
         )}
@@ -504,6 +536,12 @@ export default function App() {
             <Notice tone="error">
               {saveError}
               <Button onClick={backup} label={'Download current job'} />
+              <Button
+                onClick={() => {
+                  if (confirm('Reload the saved job? Download your current work first; unsaved edits will be discarded.')) location.reload();
+                }}
+                label="Reload saved copy"
+              />
               <Button
                 onClick={() => {
                   location.href = 'recovery.html';
@@ -561,30 +599,9 @@ export default function App() {
             </div>
             {project.activeMode === 'box' ? (
               <div className="box-size-fields">
-                <NumberField
-                  label="Width"
-                  disabled={unsupportedJoint}
-                  value={editor.boxWidth}
-                  min={50}
-                  max={3000}
-                  onCommit={v =>
-                    commitEditor('Change box width', e => {
-                      e.boxWidth = v;
-                    })
-                  }
-                />
-                <NumberField
-                  label="Height"
-                  disabled={unsupportedJoint}
-                  value={editor.boxHeight}
-                  min={50}
-                  max={3000}
-                  onCommit={v =>
-                    commitEditor('Change box height', e => {
-                      e.boxHeight = v;
-                    })
-                  }
-                />
+                {['Width', 'Height'].map(label => (
+                  <NumberField key={label} label={label} disabled={unsupportedJoint} value={editor['box' + label]} min={50} max={3000} onCommit={value => commitField('box' + label, value, 'Change box ' + label.toLowerCase())} />
+                ))}
               </div>
             ) : (
               <Button icon="folder" disabled={unsupportedJoint} onClick={() => guard(() => dxfInput.current.click())} label={'Import DXF'} />
@@ -612,15 +629,7 @@ export default function App() {
                 }}
               />
             ) : editor.joint ? (
-              <SectionEditor
-                joint={editor.joint}
-                onChange={(joint, label) =>
-                  commitEditor(label || 'Edit section', e => {
-                    e.joint = joint;
-                  })
-                }
-                onExpand={() => guard(() => setModal('section'))}
-              />
+              <SectionEditor joint={editor.joint} onChange={changeJoint} onExpand={() => guard(() => setModal('section'))} />
             ) : (
               <div className="empty-section">
                 <div className="empty-section-icon">
@@ -684,17 +693,7 @@ export default function App() {
             <div className="inspection-banner">
               <Icon name="info" />
               <span>Joint profiles produce inspection drawings. Their cutting qualification is unchanged.</span>
-              <button
-                onClick={() =>
-                  guard(() =>
-                    commitEditor('Use ordinary profile', e => {
-                      delete e.joint;
-                      delete e.jointProcess;
-                    }),
-                  )
-                }>
-                Use ordinary profile
-              </button>
+              <button onClick={() => guard(() => commitField('joint', undefined, 'Use ordinary profile'))}>Use ordinary profile</button>
             </div>
           )}
           <footer className="workspace-footer">
@@ -707,15 +706,7 @@ export default function App() {
       </div>
       {isCurrentJoint(editor.joint) && modal === 'section' && (
         <Modal title="Driving section" wide onClose={() => guard(() => setModal(null))}>
-          <SectionEditor
-            expanded
-            joint={editor.joint}
-            onChange={(joint, label) =>
-              commitEditor(label || 'Edit section', e => {
-                e.joint = joint;
-              })
-            }
-          />
+          <SectionEditor expanded joint={editor.joint} onChange={changeJoint} />
         </Modal>
       )}
       {!unsupportedJoint && modal === 'backing' && <BackingEditor onClose={() => setModal(null)} />}
@@ -747,14 +738,18 @@ export default function App() {
         </Modal>
       )}
       {modal === 'new' && (
-        <Modal title="New job" onClose={() => setModal(null)}>
-          <p>Your current job is saved on this device. Download a portable copy if you want to keep it separately.</p>
+        <Modal
+          title="New job"
+          onClose={() => {
+            if (!busy) setModal(null);
+          }}>
+          <p>Creating a job first saves your current job and the new job on this device. Download a portable copy to keep the current job separately.</p>
           <div className="new-job-choices">
             {[
               ['letter', 'layers', 'Letter', 'Import your DXF artwork'],
               ['box', 'box', 'Box', 'Start with a 500 × 300 mm rectangle'],
             ].map(([mode, icon, title, description]) => (
-              <button key={mode} onClick={() => newJob(mode)}>
+              <button key={mode} disabled={busy} onClick={() => newJob(mode)}>
                 <Icon name={icon} size={36} />
                 <strong>{title}</strong>
                 <span>{description}</span>
@@ -770,8 +765,8 @@ export default function App() {
           onClose={cancelImport}
           footer={
             <>
-              <Button onClick={cancelImport} label={'Cancel'} />
-              <Button variant="primary" disabled={busy || fileCandidate.phase !== 'ready'} onClick={acceptFile} label={busy ? 'Reading geometry…' : fileCandidate.type === 'project' ? 'Open job' : 'Import supported geometry'} />
+              <Button disabled={!!workerAbort.current?.activating} onClick={cancelImport} label={'Cancel'} />
+              <Button variant="primary" disabled={busy || fileCandidate.phase !== 'ready'} onClick={acceptFile} label={busy ? (fileCandidate.type === 'project' ? 'Saving jobs…' : 'Reading geometry…') : fileCandidate.type === 'project' ? 'Open job' : 'Import supported geometry'} />
             </>
           }>
           <h3>{fileCandidate.name}</h3>
@@ -923,8 +918,8 @@ function OutputDialog({ name, color, onClose, onEdit }) {
 function VersionsDialog({ onClose, backup }) {
   const { store, toast, guard, busy, setBusy, durableCheckpoint, restoreVersion, flush } = React.useContext(Workspace);
   const [name, setName] = useState('');
-  const versionCommand = async (action, message) => {
-    if (!guard()) return;
+  const versionCommand = async (action, message, question) => {
+    if (!guard() || (question && !confirm(question))) return;
     setBusy(true);
     try {
       await action();
@@ -935,6 +930,24 @@ function VersionsDialog({ onClose, backup }) {
       setBusy(false);
     }
   };
+  const versionAction = (kind, version) => {
+    const { id, name } = version;
+    const actions = {
+      restore: {
+        question: `Restore “${name}”? A recovery copy will be saved first.`,
+        message: 'Saved version restored.',
+        run: async () => {
+          await restoreVersion(id);
+          onClose();
+        },
+      },
+      download: { message: 'Saved version downloaded.', run: () => download(serializePortable({ ...store.portable, ...version.snapshot, revisions: [] }, { kind: 'current' }), safeName(name) + '.lightbox.json', 'application/json') },
+      delete: { question: `Delete saved version “${name}”? The current job and originals remain available.`, message: 'Saved version deleted.', run: () => store.deleteVersion(id, flush) },
+    };
+    const action = actions[kind];
+    return versionCommand(action.run, action.message, action.question);
+  };
+  const originalName = asset => store.portable.provenance.imports.find(record => record.assetId === asset.id)?.displayName || 'original.dxf';
   return (
     <Modal
       title="Versions & original drawings"
@@ -962,55 +975,21 @@ function VersionsDialog({ onClose, backup }) {
               <strong>{v.name}</strong>
               <span className="muted small">{new Date(v.savedAt).toLocaleString()}</span>
             </div>
-            <Button
-              disabled={busy}
-              onClick={() => {
-                if (confirm(`Restore “${v.name}”? A recovery copy will be saved first.`))
-                  versionCommand(async () => {
-                    await restoreVersion(v.id);
-                    onClose();
-                  }, 'Saved version restored.');
-              }}
-              label={'Restore'}
-            />
-            <Button
-              icon="download"
-              disabled={busy}
-              label="Download version"
-              onClick={() => versionCommand(() => download(serializePortable({ ...clone(store.portable), ...clone(v.snapshot), revisions: [] }, { kind: 'current' }), safeName(v.name) + '.lightbox.json', 'application/json'), 'Saved version downloaded.')}
-            />
-            <IconButton
-              icon="trash"
-              label={`Delete version ${v.name}`}
-              disabled={busy}
-              onClick={() => {
-                if (confirm(`Delete saved version “${v.name}”? The current job and originals remain available.`))
-                  versionCommand(async () => {
-                    store.deleteVersion(v.id);
-                    await flush();
-                  }, 'Saved version deleted.');
-              }}
-            />
+            <Button disabled={busy} onClick={() => versionAction('restore', v)} label="Restore" />
+            <Button icon="download" disabled={busy} label="Download version" onClick={() => versionAction('download', v)} />
+            <IconButton icon="trash" label={`Delete version ${v.name}`} disabled={busy} onClick={() => versionAction('delete', v)} />
           </div>
         ))}
         {!store.versions.length && <p className="muted">No named versions yet.</p>}
       </FieldGroup>
       <FieldGroup title="Retained original drawings">
-        {store.portable.provenance.assets.map((asset, i) => (
-          <div className="version-row" key={asset.id || i}>
+        {store.portable.provenance.assets.map(asset => (
+          <div className="version-row" key={asset.id}>
             <div>
-              <strong>{store.portable.provenance.imports.find(r => r.assetId === asset.id)?.displayName || asset.name || asset.filename || 'Original drawing'}</strong>
-              <span className="small muted">{asset.byteLength || asset.sizeBytes || 'Original'} bytes</span>
+              <strong>{originalName(asset)}</strong>
+              <span className="small muted">{asset.byteLength} bytes</span>
             </div>
-            <Button
-              icon="download"
-              onClick={() => {
-                const bytes = asset.text ?? asset.content ?? (asset.bytesBase64 ? Uint8Array.from(atob(asset.bytesBase64), c => c.charCodeAt(0)) : null);
-                if (bytes == null) toast('Original bytes are unavailable in this copy.');
-                else download(bytes, store.portable.provenance.imports.find(r => r.assetId === asset.id)?.displayName || asset.name || asset.filename || 'original.dxf', 'application/dxf');
-              }}
-              label={'Download'}
-            />
+            <Button icon="download" onClick={() => download(decodeBase64(asset.bytesBase64), originalName(asset), 'application/dxf')} label="Download" />
           </div>
         ))}
         {!store.portable.provenance.assets.length && <p className="muted">No original DXF bytes have been retained in this job.</p>}

@@ -1,18 +1,13 @@
 import React, { useState } from 'react';
 import { engineeringDigest } from '../lighting/digest.js';
-import { useWorkspace, Button, Toggle, SelectField, Fields, FieldGroup, uid } from './shared.jsx';
+import { Disclosure, useWorkspace, Button, Toggle, NumberField, SelectField, Fields, FieldGroup, uid } from './shared.jsx';
 import lightingFields from './lightingFields.json';
 
 const measurements = (record, fields, change) => <Fields values={record} fields={fields} onChange={(key, value) => change({ ...record, [key]: value })} />;
-const textField = (label, value, commit) => (
-  <label className="text-field">
-    <span className="field-label">{label}</span>
-    <input aria-label={label} key={value} defaultValue={value} onBlur={event => commit(event.target.value.trim())} />
-  </label>
-);
+const textField = (label, value, commit) => <NumberField label={label} value={value} text unit="" onCommit={value => commit(value.trim())} />;
 
 export default function LightingFeatures({ parts, pending, onApply }) {
-  const { editor, commitEditor } = useWorkspace();
+  const { editor, commitEditor, commitField } = useWorkspace();
   const [authority, setAuthority] = useState('');
   const request = editor.ledManufacturing?.request || { marks: !!editor.ledEngraving.enabled, mounting: false, cable: false };
   const change = next =>
@@ -25,8 +20,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
   const available = products.find(([key]) => !(request.mountingRecipes || []).some(recipe => recipe.productKey === key));
   const partOptions = parts.map(part => ({ value: part.componentId ?? part.id, label: part.name || part.id }));
   return (
-    <details>
-      <summary>Apply physical features to Backing</summary>
+    <Disclosure title="Apply physical features to Backing">
       <FieldGroup title="Selected Backing operations">
         {[
           ['marks', 'Placement engraving'],
@@ -44,15 +38,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
             </React.Fragment>
           ))}
         <Button variant="primary" disabled={pending || (!Object.values(request).some(value => value === true) && !editor.ledManufacturing?.applied)} onClick={onApply} label={'Apply to Backing'} />
-        <Toggle
-          checked={editor.ledEngraving.faceConfirmed}
-          onChange={value =>
-            commitEditor('Confirm INNER mounting face', draft => {
-              draft.ledEngraving.faceConfirmed = value;
-            })
-          }
-          label={'INNER mounting face confirmed'}
-        />
+        <Toggle checked={editor.ledEngraving.faceConfirmed} onChange={value => commitField(['ledEngraving', 'faceConfirmed'], value, 'Confirm INNER mounting face')} label={'INNER mounting face confirmed'} />
         {editor.ledManufacturing?.applied && <p className="small muted">{editor.ledManufacturing.applied.modules.length} frozen module operands. Currentness and complete feature admission are checked again on export.</p>}
       </FieldGroup>
       {request.mounting && (
@@ -62,8 +48,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
             const put = value => updateRow('mountingRecipes', index, value);
             const putPoint = (pointIndex, point) => put({ ...recipe, points: recipe.points.flatMap((value, i) => (i === pointIndex ? (point ? [point] : []) : [value])) });
             return (
-              <details key={recipe.id} open>
-                <summary>{products.find(([key]) => key === recipe.productKey)?.[1].name || 'Saved product recipe'}</summary>
+              <Disclosure key={recipe.id} open title={products.find(([key]) => key === recipe.productKey)?.[1].name || 'Saved product recipe'}>
                 <SelectField label="Matched product" value={recipe.productKey} options={products.map(([key, product]) => ({ value: key, label: product.name }))} onChange={value => put({ ...recipe, productKey: value })} />
                 {textField('Recipe source', recipe.authority.source, value => put({ ...recipe, authority: { ...recipe.authority, source: value } }))}
                 <SelectField label="Authority" value={recipe.authority.kind} options={['manufacturer', 'operator-supplied']} onChange={value => put({ ...recipe, authority: { ...recipe.authority, kind: value } })} />
@@ -72,12 +57,11 @@ export default function LightingFeatures({ parts, pending, onApply }) {
                   <>
                     <Toggle checked={recipe.datum !== null} onChange={value => put({ ...recipe, datum: value ? 'module-centre-x-length-y-width' : null })} label={'Pattern datum: module centre, X along length'} />
                     {recipe.points.map((point, pointIndex) => (
-                      <details key={point.key} open>
-                        <summary>Mounting point {pointIndex + 1}</summary>
+                      <Disclosure key={point.key} open title={'Mounting point ' + (pointIndex + 1)}>
                         {measurements(point, lightingFields.mounting, value => putPoint(pointIndex, value))}
                         <SelectField label="Operation" value={point.operation} options={['drill-through', 'cut-through']} onChange={value => putPoint(pointIndex, { ...point, operation: value })} />
                         <Button onClick={() => putPoint(pointIndex, null)} label={'Remove mounting point'} />
-                      </details>
+                      </Disclosure>
                     ))}
                     <Button
                       disabled={recipe.points.length >= 8}
@@ -87,7 +71,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
                   </>
                 )}
                 <Button onClick={() => put(null)} label={'Remove recipe'} />
-              </details>
+              </Disclosure>
             );
           })}
           <label className="text-field">
@@ -109,8 +93,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
           {(request.cableRequests || []).map((entry, index) => {
             const put = value => updateRow('cableRequests', index, value);
             return (
-              <details key={entry.id} open>
-                <summary>Cable opening {index + 1}</summary>
+              <Disclosure key={entry.id} open title={'Cable opening ' + (index + 1)}>
                 {entry.kind === 'existing-manual-hole' ? (
                   <SelectField
                     label="Existing manual hole"
@@ -127,7 +110,7 @@ export default function LightingFeatures({ parts, pending, onApply }) {
                   </>
                 )}
                 <Button onClick={() => put(null)} label={'Remove cable request'} />
-              </details>
+              </Disclosure>
             );
           })}
           <Button disabled={(request.cableRequests?.length || 0) >= 32} onClick={() => change({ ...request, cableRequests: [...(request.cableRequests || []), { id: uid('cable'), kind: 'existing-manual-hole', holeId: '' }] })} label={'Reference an existing hole'} />
@@ -146,6 +129,6 @@ export default function LightingFeatures({ parts, pending, onApply }) {
           />
         </FieldGroup>
       )}
-    </details>
+    </Disclosure>
   );
 }

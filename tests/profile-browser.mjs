@@ -24,9 +24,15 @@ try {
   page.setDefaultTimeout(5000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(h.url);
+  await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector(".save-status")?.textContent === "Saved on this device");
   const section = page.locator(".section-editor");
   const svg = page.locator(".section-svg");
+  let lastDownloadAt = 0;
   async function joint() {
+    // Chromium's LocalFrame::ShouldThrottleDownload drops a burst above ten files per second.
+    // Pace these state snapshots while retaining every real download and content assertion.
+    await page.waitForTimeout(Math.max(0, 125 - (performance.now() - lastDownloadAt)));
+    lastDownloadAt = performance.now();
     const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download job", exact: true }).click()]);
     const data = JSON.parse(await readFile(await download.path(), "utf8"));
     return data.project.editors[data.project.activeMode].joint;

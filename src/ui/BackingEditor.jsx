@@ -20,7 +20,7 @@ const nearestBoundary = (parts, point) => {
 };
 
 export default function BackingEditor({ onClose, initialTab = 'supports' }) {
-  const { project, editor, store, commitEditor, toast, guard } = useWorkspace();
+  const { project, editor, store, commitEditor, toast, guard, drafts } = useWorkspace();
   const baseRevision = useRef(store.revision);
   const [stage, setStage] = useState(() => clone(editor));
   const [tab, setTab] = useState(initialTab);
@@ -64,7 +64,7 @@ export default function BackingEditor({ onClose, initialTab = 'supports' }) {
     });
     setError('');
   };
-  const apply = async () => {
+  const runExact = async accept => {
     if (!guard()) return;
     if (store.revision !== baseRevision.current) {
       setError('The job changed. Close this edit and reopen the current backing.');
@@ -72,12 +72,22 @@ export default function BackingEditor({ onClose, initialTab = 'supports' }) {
     }
     setBusy(true);
     setError('');
+    abort.current = new AbortController();
     try {
-      abort.current = new AbortController();
       const check = await buildGeometryExact(stagedProject, { signal: abort.current.signal });
+      if (store.revision !== baseRevision.current) throw Error('The job changed during preparation. The staged edit was retained.');
+      accept(check);
+    } catch (e) {
+      if (e.name !== 'AbortError') setError(e.message);
+    } finally {
+      setBusy(false);
+      abort.current = null;
+    }
+  };
+  const apply = () =>
+    runExact(check => {
       const issues = (check.issues || []).filter(i => i.severity === 'error' && !/joint|qualification/i.test(i.message || i.reason || String(i)));
-      if (issues.length) throw new Error(issues.map(i => i.message || i.reason || String(i)).join(' '));
-      if (store.revision !== baseRevision.current) throw new Error('The job changed during preparation. The staged edit was retained.');
+      if (issues.length) throw Error(issues.map(i => i.message || i.reason || String(i)).join(' '));
       const result = commitEditor(
         'Edit backing and supports',
         e => {
@@ -85,14 +95,9 @@ export default function BackingEditor({ onClose, initialTab = 'supports' }) {
         },
         { acceptedBacking: { mode: project.activeMode, entries: check.entryModel?.confirmed ? check.entryModel.digest : null, drainage: check.drainageModel?.confirmed ? check.drainageModel.digest : null } },
       );
-      if (result?.ok === false) throw new Error(result.reason);
+      if (result?.ok === false) throw Error(result.reason);
       onClose();
-    } catch (e) {
-      setError(e.message);
-    } finally {
-      setBusy(false);
-    }
-  };
+    });
   const snapOptions = { ortho, near, increment: increment ? snap : 0 };
   const snapPoint = (p, alt = false) => (alt ? p : resolveFrameSnap(lines, p, first, snapOptions).point);
   const click = (p, event) => {
@@ -160,37 +165,24 @@ export default function BackingEditor({ onClose, initialTab = 'supports' }) {
         if (key === 'installationDiameterMm') h.installationUnknown = value == null;
       }
     });
-  const confirmFeature = async kind => {
-    if (!guard()) return;
-    setBusy(true);
-    setError('');
-    abort.current = new AbortController();
-    try {
-      const exact = await buildGeometryExact(stagedProject, { signal: abort.current.signal });
+  const confirmFeature = kind =>
+    runExact(exact => {
       const check = kind === 'cable' ? exact.entryModel : exact.drainageModel;
       if (!check?.digest) throw Error('Repair the current geometry before confirming this feature.');
       if (check.issues?.length) throw Error(check.issues.map(i => (typeof i === 'string' ? i : i.code?.replaceAll('-', ' ') || i.message)).join('; '));
-      if (store.revision !== baseRevision.current) throw Error('The job changed before confirmation. Close this edit and reopen the current backing.');
-      update(e => {
-        const collection = kind === 'cable' ? e.backingEntries.holes : e.backingDrainage.cutouts;
-        collection.forEach(f => {
+      update(e =>
+        (kind === 'cable' ? e.backingEntries.holes : e.backingDrainage.cutouts).forEach(f => {
           f.confirmationDigest = check.digest;
-        });
-      });
-    } catch (e) {
-      if (e.name !== 'AbortError') setError(e.message);
-    } finally {
-      setBusy(false);
-      abort.current = null;
-    }
-  };
+        }),
+      );
+    });
   const cancel = () => {
     if (busy) abort.current?.abort();
     if (first) {
       setFirst(null);
       return;
     }
-    if (!dirty || confirm('Discard the staged backing edits?')) onClose();
+    if ((!dirty && !drafts?.size) || confirm('Discard the staged backing edits and unfinished measurements?')) onClose();
   };
   const cancelDrag = () => {
     if (drag.current) setStage(drag.current.stage);

@@ -7,7 +7,7 @@ import { generationLimits } from './generationPolicy.js';
 import { validateLightingIntent } from './validateIntent.js';
 import { canonicalDomain } from './frame.js';
 import { canonicalJSON, engineeringDigest } from './digest.js';
-import { rectangle } from './geometry.js';
+import { rectangle, fits, polygonsOverlap } from './geometry.js';
 import { contains } from './pointLayout.js';
 import { auditRetainedSnapshot } from './retainedAudit.js';
 import { reconcile } from './reconcile.js';
@@ -87,10 +87,37 @@ export function prepareFeatureApplication(project, model) {
 }
 
 export function regenerationIntent(intent) {
-  const next = structuredClone(intent);
-  Object.assign(next, { distribution: 'auto', connection: 'auto', modules: [], strands: [], tombstones: [], excludedSeatKeys: [], authoredCurves: [], totalCount: null, componentCounts: {}, strandCount: null, acceptedDigest: null });
-  if (next.metric?.version === 3) next.metric.manualLayout = false;
-  return next;
+  if (intent.metric || intent.distribution !== 'auto') throw Error('Only Classic automatic placement can be re-laid out; explicitly upgrade other historical layouts.');
+  if (intent.excludedSeatKeys.length) throw Error('Historical exclusions remain protected; reset them explicitly before relayout.');
+  const references = new Set(intent.strands.filter(s => s.locked || intent.connection === 'manual').flatMap(s => s.moduleIds));
+  const modules = intent.modules.filter(m => m.pinned || references.has(m.id) || m.seatKey.startsWith('manual:'));
+  return {
+    ...structuredClone(intent),
+    modules: structuredClone(modules),
+    strands: structuredClone(intent.strands.filter(s => s.locked || intent.connection === 'manual')),
+    tombstones: [...new Set([...intent.tombstones, ...intent.modules.filter(m => !modules.includes(m)).map(m => m.id)])],
+    acceptedDigest: null,
+  };
+}
+
+/** Promote only chosen candidate members; orphan anchors remain recoverable. */
+export function retainEntryAnchors(intent, anchors, currentMembers) {
+  const members = structuredClone(currentMembers.filter(m => !m.id.startsWith('candidate:'))), promoted = new Map();
+  const entries = anchors.map(anchor => {
+    let member = currentMembers.find(m => m.id === anchor.memberId);
+    if (!member) return { ...anchor, orphaned: true };
+    if (member.id.startsWith('candidate:')) {
+      if (!promoted.has(member.id)) {
+        const id = 'member-' + createUUID();
+        promoted.set(member.id, { ...structuredClone(member), id, lineageRoot: id });
+        members.push(promoted.get(member.id));
+      }
+      member = promoted.get(member.id);
+      return { ...anchor, id: 'entry-' + createUUID(), memberId: member.id, lineageRoot: member.lineageRoot, orphaned: false };
+    }
+    return structuredClone(anchor);
+  });
+  return { ...intent, members, entries };
 }
 
 /** Calculation is a proposal. It never mutates current saved modules. */
@@ -106,14 +133,8 @@ export function calculateLighting(intent, parts, options = {}) {
     return validatePlacementReply(request, prepared, reply);
   }
   const limits = generationLimits(options.extended ? 'extended' : 'standard');
+  limits.deadlineMs = Math.min(limits.deadlineMs, options.remainingMs ?? limits.deadlineMs);
   const candidate = options.regenerate ? regenerationIntent(intent) : structuredClone(intent);
-  if (options.regenerate && candidate.metric) {
-    const effective = resolveDepthProduct(snapshot.nominalDepthMm, candidate.metric.catalogRevision);
-    if (effective.status === 'selected') {
-      candidate.metric.product = structuredClone(effective.baseProduct ?? effective.product);
-      candidate.product = metricProductSnapshot(effective.product);
-    }
-  }
   const result = candidate.metric ? computeMetricDocument(snapshot, candidate, limits.deadlineMs) : computeLighting({ snapshot, intent: candidate, operationCap: limits.operations, generationPolicy: options.extended ? 'extended' : 'standard' }, limits.deadlineMs);
   return { result, snapshot, candidate, inputDigest: engineeringDigest({ intent, snapshot }), count: result.seats.length, ok: result.status === 'draft' };
 }
@@ -134,25 +155,44 @@ export function applyLightingProposal(intent, proposal, parts, options = {}) {
   if (reconciled.issues.length) throw new Error(reconciled.issues.join('; '));
   const audit = auditLighting(reconciled.intent, parts, options);
   if (!audit.ok) throw new Error(audit.issues.join('; '));
-  return reconciled.intent;
+  const next = retainEntryAnchors(
+    reconciled.intent,
+    proposal.result.entries.map(entry => entry.anchor),
+    snapshot.finishedMembers,
+  );
+  validateLightingIntent(next);
+  return next;
 }
 
-/** Manual edits retain invalid intermediate positions. They revoke prior acceptance. */
-export function editModule(intent, id, fields) {
+function assertManualEditing(intent) {
+  if (!intent.enabled) throw Error('Enable LEDs before editing their layout.');
+  if (intent.metric && intent.metric.version !== 3) throw Error('Historical metric modules require explicit adaptive upgrade.');
+  if (intent.metric?.version === 3 && intent.strands.length) throw Error('Historical strands retained; explicit Auto replacement required.');
+}
+function assertClassicBody(intent, module, snapshot) {
+  const body = module.product.body, domain = snapshot?.domains.find(d => d.id === module.componentId);
+  if (!body || !domain) throw Error('Prepare current body and component geometry before editing.');
+  if (!fits(module, body, domain, intent.reserveMm) || intent.modules.some(other => other.id !== module.id && other.componentId === module.componentId && other.product.body && polygonsOverlap(rectangle(module, body, intent.gapMm / 2), rectangle(other, other.product.body, intent.gapMm / 2))))
+    throw Error('Full body conflicts with a boundary, hole or another module.');
+}
+/** Adaptive repair drafts stay editable; Classic retains its original full-body guard. */
+export function editModule(intent, id, fields, snapshot) {
+  assertManualEditing(intent);
   if (intent.metric?.version === 3 && Object.hasOwn(fields, 'product')) throw new Error('Use product settings to change the audited body.');
   const next = structuredClone(intent);
   const module = next.modules.find(module => module.id === id);
   if (!module) throw new Error('The selected LED module no longer exists.');
   for (const key of ['x', 'y', 'angle', 'pinned', 'product']) if (Object.hasOwn(fields, key)) module[key] = structuredClone(fields[key]);
   module.pinned = fields.pinned ?? true;
+  if (!intent.metric) assertClassicBody(intent, module, snapshot);
   next.acceptedDigest = null;
   if (next.metric?.version === 3) next.metric.manualLayout = true;
-  else next.distribution = 'manual';
   validateLightingIntent(next);
   return next;
 }
 
-export function addModule(intent, parts, point, product = intent.product) {
+export function addModule(intent, parts, point, product = intent.product, options = {}) {
+  assertManualEditing(intent);
   if (intent.modules.length >= 2048) throw new Error('The module limit is 2048.');
   if (intent.metric?.version === 3 && intent.modules.some(module => canonicalJSON(module.product) !== canonicalJSON(product))) throw new Error('Manual module product differs from effective product; apply the declared product to existing positions first.');
   const part = parts.find(part => contains({ ...part, bores: (part.bores ?? []).map(bore => ({ ...bore, r: bore.r ?? bore.radius })) }, point));
@@ -164,15 +204,18 @@ export function addModule(intent, parts, point, product = intent.product) {
     if (!labels.has('M' + next.nextModuleId)) break;
     next.nextModuleId++;
   }
-  next.modules.push({ id, label: 'M' + next.nextModuleId++, seatKey: 'manual:' + id, componentId: part.componentId ?? part.id, x: point.x, y: point.y, angle: point.angle ?? 0, rowAngle: point.angle ?? 0, product: structuredClone(product), pinned: true });
+  const module = { id, label: 'M' + next.nextModuleId++, seatKey: 'manual:' + id, componentId: part.componentId ?? part.id, x: point.x, y: point.y, angle: point.angle ?? intent.angle ?? 0, rowAngle: point.angle ?? intent.angle ?? 0, product: structuredClone(product), pinned: true };
+  if (!intent.metric) assertClassicBody(intent, module, lightingSnapshot(parts, options));
+  next.modules.push(module);
   next.acceptedDigest = null;
   if (next.metric?.version === 3) next.metric.manualLayout = true;
-  else next.distribution = 'manual';
   validateLightingIntent(next);
   return next;
 }
 
 export function deleteModule(intent, id) {
+  assertManualEditing(intent);
+  if (intent.strands.some(s => (s.locked || intent.connection === 'manual') && s.moduleIds.includes(id))) throw Error('Remove this module from its locked/manual strand first.');
   const next = structuredClone(intent);
   const module = next.modules.find(module => module.id === id);
   if (!module) return next;

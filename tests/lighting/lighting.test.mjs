@@ -116,10 +116,9 @@ test('original legacy automatic proposal is separate from Apply; stale proposal 
   assert.equal(accepted.modules.length, proposal.count);
   assert.equal(auditLighting(accepted, parts, { depthMm: 100 }).ok, true);
   assert.throws(() => applyLightingProposal({ ...intent, gapMm: 9 }, proposal, parts, { depthMm: 100 }), /changed/);
-  const edited = editModule(accepted, accepted.modules[0].id, { x: -40 });
-  assert.equal(edited.modules[0].x, -40);
-  assert.equal(edited.acceptedDigest, null);
-  assert.equal(auditLighting(edited, parts, { depthMm: 100 }).ok, false);
+  assert.throws(() => editModule(accepted, accepted.modules[0].id, { x: -40 }, proposal.snapshot), /body.*conflict/i);
+  assert.ok(accepted.modules[0].x > 0);
+  assert.equal(auditLighting(accepted, parts, { depthMm: 100 }).ok, true);
 });
 
 test('mapped adaptive solver and practical replay preserve explicit placement ownership', () => {
@@ -136,6 +135,10 @@ test('mapped adaptive solver and practical replay preserve explicit placement ow
   const replay = calculateLighting(edited, parts, { depthMm: 100 });
   const retained = replay.result.seats.find(seat => seat.key === module.seatKey);
   assert.equal(retained.x, module.x + 0.1);
+  const repairDraft = editModule(applied, module.id, { x: -40 });
+  assert.equal(repairDraft.modules[0].x, -40);
+  assert.equal(repairDraft.acceptedDigest, null);
+  assert.equal(auditLighting(repairDraft, parts, { depthMm: 100 }).ok, false);
 });
 
 test('one/two-strand source wiring is NONCUT and independent replay detects tamper', () => {

@@ -83,14 +83,14 @@ weightG weights width widthMm workArea x y z
   .split(/\s+/);
 const projections = /* @__PURE__ */ new WeakSet();
 const reserved = key => ['__proto__', 'constructor', 'prototype'].includes(key);
-function recordShape(value) {
+function recordShape(value, knownDescriptors = true) {
   if (!value || typeof value !== 'object' || Array.isArray(value) || ![Object.prototype, null].includes(Object.getPrototypeOf(value))) return capacityFailure('record');
-  if (!projections.has(value))
+  if (knownDescriptors && !projections.has(value))
     for (const key of knownFields) {
       const d = Object.getOwnPropertyDescriptor(value, key);
       if (d && (!d.enumerable || !('value' in d))) capacityFailure('descriptor');
     }
-  if (!projections.has(value)) {
+  if (knownDescriptors && !projections.has(value)) {
     const selected = Object.getOwnPropertyDescriptor(value, 'activeProfile')?.value;
     const profiles = Object.getOwnPropertyDescriptor(value, 'profiles')?.value;
     if (typeof selected === 'string' && profiles && typeof profiles === 'object') {
@@ -149,7 +149,7 @@ function stringBytes(text, remaining = SOURCE_BYTES, json = false) {
   if (bytes > remaining) capacityFailure('bytes');
   return bytes;
 }
-function walkSource(value, maxDepth, build) {
+function walkSource(value, maxDepth, build, knownDescriptors = true) {
   let bytes = 0, retainedBytes = 0, nodes = 0, nonfinite = false;
   const active = /* @__PURE__ */ new Set();
   const charge = (n, serialized = true) => {
@@ -199,7 +199,7 @@ function walkSource(value, maxDepth, build) {
         }
         return out2 ?? (reuse ? v : void 0);
       }
-      recordShape(v);
+      recordShape(v, knownDescriptors);
       charge(2);
       const out = build && !reuse ? {} : void 0;
       let count = 0, retainedCount = 0;
@@ -228,8 +228,8 @@ function walkSource(value, maxDepth, build) {
   const projected = visit(value, 0);
   return { bytes, retainedBytes, nodes, nonfinite, value: projected };
 }
-function inspectSourceStorage(value, maxDepth = 32) {
-  const { bytes, retainedBytes, nodes, nonfinite } = walkSource(value, maxDepth, false);
+function inspectSourceStorage(value, maxDepth = 32, knownDescriptors = true) {
+  const { bytes, retainedBytes, nodes, nonfinite } = walkSource(value, maxDepth, false, knownDescriptors);
   if (nonfinite) throw new BoundedNonfiniteSourceError();
   return { bytes, retainedBytes, nodes };
 }

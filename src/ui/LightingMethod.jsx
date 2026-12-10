@@ -1,9 +1,9 @@
 import lightingFields from './lightingFields.json';
 import React, { useState } from 'react';
-import { PRODUCTS, createLightingIntent, createMetricIntent, createAdaptiveIntent, restoreLegacyLighting, METRIC_PRODUCTS } from '../lighting/index.js';
+import { PRODUCTS, createAdaptiveIntent, restoreLegacyLighting, METRIC_PRODUCTS } from '../lighting/index.js';
 import { PRODUCT_OVERRIDE_FIELDS, effectiveAdaptiveProduct } from '../lighting/metric/adaptiveSettings.js';
 import { metricProductSnapshot } from '../lighting/metric/integration.js';
-import { Fields, SelectField, Button, Toggle, useWorkspace, clone } from './shared.jsx';
+import { Disclosure, Fields, SelectField, Button, Toggle, useWorkspace, clone } from './shared.jsx';
 import { resolveRecipe } from '../lighting/densityRecipes.js';
 import { cloneProduct } from '../lighting/products.js';
 import { createUUID } from '../lighting/uuid.js';
@@ -17,21 +17,14 @@ const label = key =>
 export default function LightingMethod({ lighting, onChange, run, adoptProduct }) {
   const { editor } = useWorkspace();
   const [custom, setCustom] = useState(null), [reason, setReason] = useState('');
-  const mode = lighting.metric?.version === 3 ? 'adaptive' : lighting.metric?.version === 2 ? 'chains' : 'legacy';
+  const mode = lighting.metric ? (lighting.metric.version === 3 ? 'adaptive' : 'chains') : 'legacy';
   const choose = value => {
-    if (value === mode) return;
+    if (value === mode || value !== 'adaptive') return;
     if (lighting.modules.length && !confirm('Change layout method and retain the current arrangement in a saved version? Existing poses will be replaced only after you calculate and apply a new layout.')) return;
     run(async () => {
-      const depth = editor.joint?.D ?? editor.sideDepth;
-      const base = value === 'adaptive' ? createAdaptiveIntent(depth) : value === 'chains' ? createMetricIntent(depth) : lighting.legacyArchive ? restoreLegacyLighting(lighting) : createLightingIntent();
-      const next = { ...base, enabled: lighting.enabled, source: clone(lighting.source), physicalData: clone(lighting.physicalData), unitsConfirmed: lighting.unitsConfirmed, confirmedSourceDepthMm: lighting.confirmedSourceDepthMm, nextModuleId: lighting.nextModuleId };
-      if (value !== 'legacy' && !lighting.metric) next.legacyArchive = clone(lighting);
-      else if (value !== 'legacy' && lighting.legacyArchive) next.legacyArchive = clone(lighting.legacyArchive);
-      // Method changes preserve saved bodies as a manual arrangement until explicit whole-layout Regenerate.
-      next.modules = clone(lighting.modules);
-      next.strands = clone(lighting.strands);
-      next.distribution = 'manual';
-      next.acceptedDigest = null;
+      const base = createAdaptiveIntent(editor.joint?.D ?? editor.sideDepth);
+      const next = { ...clone(lighting), metric: base.metric, product: base.product, acceptedDigest: null, stockSideConfirmed: false };
+      if (!lighting.metric) next.legacyArchive = clone(lighting);
       if (next.metric?.version === 3 && next.modules.length) next.metric.manualLayout = true;
       return onChange(next, 'Change LED layout method');
     }, 'Before changing LED layout method');
@@ -65,7 +58,7 @@ export default function LightingMethod({ lighting, onChange, run, adoptProduct }
   };
   return (
     <>
-      <SelectField label="Layout method" value={mode} options={lightingFields.methods} onChange={choose} />
+      <SelectField label="Layout method" value={mode} options={lightingFields.methods.filter(choice => choice.value === mode || choice.value === 'adaptive')} onChange={choose} />
       {mode === 'legacy' ? (
         <>
           <SelectField
@@ -74,8 +67,7 @@ export default function LightingMethod({ lighting, onChange, run, adoptProduct }
             options={[...PRODUCTS, ...(!PRODUCTS.some(p => p.id === lighting.product.id) ? [lighting.product] : [])].map(product => ({ value: product.id, label: product.name }))}
             onChange={id => onChange({ ...lighting, product: clone(PRODUCTS.find(product => product.id === id) || lighting.product), acceptedDigest: null }, 'Change LED product')}
           />
-          <details>
-            <summary>Workshop product assumptions</summary>
+          <Disclosure title="Workshop product assumptions">
             <Button
               onClick={() =>
                 setCustom({
@@ -106,17 +98,16 @@ export default function LightingMethod({ lighting, onChange, run, adoptProduct }
                 <Button onClick={() => setCustom(null)} label={'Cancel product copy'} />
               </>
             )}
-          </details>
+          </Disclosure>
           <Fields values={lighting} fields={lightingFields.legacy} onChange={set} />
           <Fields values={lighting.manualSpacing || {}} fields={lightingFields.spacing} onChange={spacing} />
-          <Button onClick={() => onChange({ ...lighting, densityMode: 'common-spec', manualSpacing: null, acceptedDigest: null }, 'Reset LED pitches to Auto')} label={'Reset pitches to Auto'} />
-          <details>
-            <summary>Density, optical assumptions & placement</summary>
+          <Button onClick={() => onChange({ ...lighting, densityMode: 'auto', manualSpacing: null, factor: 1, qx: 1, qy: 1, acceptedDigest: null }, 'Reset LED pitches to Auto')} label={'Reset pitches to Auto'} />
+          <Disclosure title="Density, optical assumptions & placement">
             <Fields values={lighting} fields={lightingFields.density} onChange={set} />
             <Fields values={lighting.stack} fields={lightingFields.stack} onChange={(key, value) => set('stack', { ...lighting.stack, [key]: value })} />
             <Toggle checked={lighting.brightness !== null} onChange={value => set('brightness', value ? { fluxLm: null, transmission: null, utilization: null, targetCdM2: null } : null)} label={'Assumed brightness budget'} />
             {lighting.brightness && <Fields values={lighting.brightness} fields={lightingFields.brightness} onChange={(key, value) => set('brightness', { ...lighting.brightness, [key]: value })} />}
-          </details>
+          </Disclosure>
         </>
       ) : (
         <>
@@ -140,8 +131,7 @@ export default function LightingMethod({ lighting, onChange, run, adoptProduct }
                 fields={lightingFields.adaptive}
                 onChange={(key, value) => metricChange(key, value === null ? { mode: 'auto' } : { mode: 'value', mm: value })}
               />
-              <details>
-                <summary>Product measurement overrides</summary>
+              <Disclosure title="Product measurement overrides">
                 <Fields
                   values={lighting.metric.productOverrides || {}}
                   fields={PRODUCT_OVERRIDE_FIELDS.map(key => ({ key, label: label(key), min: 0.00001, nullable: true, unit: ['voltage'].includes(key) ? 'V' : key === 'nominalW' ? 'W' : key === 'nominalLm' ? 'lm' : key === 'beamAngleDeg' ? '°' : key.endsWith('Max') ? '' : 'mm' }))}
@@ -151,7 +141,7 @@ export default function LightingMethod({ lighting, onChange, run, adoptProduct }
                     metricChange('productOverrides', overrides);
                   }}
                 />
-              </details>
+              </Disclosure>
             </>
           )}
           {lighting.legacyArchive && (

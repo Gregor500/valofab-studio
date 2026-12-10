@@ -8,7 +8,7 @@
     "selected centre neighbour distance uses fixed 14 CSS pixel labels",
     "standalone centre reference contains exactly one DXF POINT per saved centre",
     "editing one Auto pitch persists a complete resolved along/across pair",
-    "whole-layout regeneration durably retains a before version",
+    "Classic relayout durably retains a before version",
     "supplied electrical data importer retains unknown module/source ratings",
     "Apply to Backing freezes actual saved module IDs and poses",
     "identical feature Apply creates neither duplicate history nor operands",

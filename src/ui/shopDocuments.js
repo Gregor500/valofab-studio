@@ -102,16 +102,30 @@ const table = (headers, rows) => `<table><thead><tr>${headers.map(h => `<th>${te
 const shell = (title, body, draft) =>
   `<!doctype html><html lang="en"><meta charset="utf-8"><title>${text(title)}</title><style>body{font:13px Arial;color:#243c4b;max-width:1100px;margin:32px auto;padding:0 20px}h1{font-size:26px;font-weight:500}h2{font-size:18px;margin-top:30px}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border-bottom:1px solid #becbd0;padding:8px;text-align:left}th{background:#edf1f2}svg{max-width:100%;max-height:600px}small{color:#647d8e}@media print{body{margin:0}}</style><h1>${draft ? 'DRAFT · NONCUT · ' : ''}${text(title)}</h1>${body}<p><small>Millimetres. Nominal geometric references do not establish stock nesting, shipping fit, structural ratings, supplier tooling or photometric performance.</small></p></html>`;
 const path = part => (part.rings || []).map(ring => ring.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ') + 'Z').join(' ');
+const mirrorGlass = parts =>
+  parts.map(part => {
+    const mirror = point => ({ ...point, x: -point.x });
+    return { ...part, rings: part.rings.map(ring => ring.map(mirror)), bores: part.bores.map(mirror), operations: part.operations.map(operation => ({ ...operation, loops: operation.loops?.map(loop => ({ ...loop, points: loop.points.map(mirror) })) })) };
+  });
 const plot = (parts, extras = '', colors = [], referencePoints = [], meta = {}) => {
   const points = [...parts.flatMap(part => (part.rings || []).flat()), ...referencePoints];
   const { x, y, width: w, height: h } = points.length ? boundsOf(points) : { x: 0, y: 0, width: 100, height: 60 }, pad = Math.max(12, Math.max(w, h) * 0.03), width = w + 2 * pad, height = h + 2 * pad + 22;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - pad} ${y - pad - 22} ${width} ${height}" width="${width}mm" height="${height}mm" role="img" aria-label="NONCUT geometry reference"><title>${text(meta.title)} · NONCUT</title><text x="${x}" y="${y - pad - 12}" font-size="5">${meta.draft ? 'DRAFT · ' : ''}NONCUT · ${text(meta.name)} · ${text(meta.title)}</text><text x="${x}" y="${y - pad - 5}" font-size="3.5">Job ${text(meta.id)} · ${text(meta.date)} · mm · verify print scale</text>${parts.map((part, i) => `<path d="${path(part)}" fill="${/^#[\da-f]{6}$/i.test(colors[i] || '') ? colors[i] : '#e3eaec'}" fill-rule="evenodd" stroke="#526d82" vector-effect="non-scaling-stroke" stroke-width="1"/>${part.bores.map(b => `<circle cx="${b.x}" cy="${b.y}" r="${b.radius}" fill="white" stroke="#ff7547" vector-effect="non-scaling-stroke"/>`).join('')}`).join('')}${extras}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - pad} ${y - pad - 22} ${width} ${height}" width="${width}mm" height="${height}mm" role="img" aria-label="NONCUT geometry reference"><title>${text(meta.title)} · NONCUT</title><text x="${x}" y="${y - pad - 12}" font-size="5">${meta.draft ? 'DRAFT · ' : ''}NONCUT · ${text(meta.name)} · ${text(meta.title)}</text><text x="${x}" y="${y - pad - 5}" font-size="3.5">Job ${text(meta.id)} · ${text(meta.date)} · mm · verify print scale</text>${parts
+    .map(
+      (part, i) =>
+        `<path d="${path(part)}" fill="${/^#[\da-f]{6}$/i.test(colors[i] || '') ? colors[i] : '#e3eaec'}" fill-rule="evenodd" stroke="#526d82" vector-effect="non-scaling-stroke" stroke-width="1"/>${part.bores.map(b => `<circle cx="${b.x}" cy="${b.y}" r="${b.radius}" fill="white" stroke="#ff7547" vector-effect="non-scaling-stroke"/>`).join('')}${part.operations
+          .filter(operation => operation.kind === 'rebate')
+          .map(operation => `<path data-operation="rebate-shoulder" d="${path({ rings: operation.loops.map(loop => loop.points) })}" fill="none" stroke="#b47737" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"/>`)
+          .join('')}`,
+    )
+    .join('')}${extras}</svg>`;
 };
 
 /** Descriptive quantities retain unknown facts; every physical component is counted once. */
 export function shopDocuments(project, geometry, { purpose = 'all', draft = false } = {}) {
   const editor = project.editors[project.activeMode], shop = editor.shop, files = [], findings = [];
   const add = (name, value, mime = 'text/html') => files.push({ name, bytes: encoder.encode(value), mime });
+  const document = (name, title, body) => add(name, shell(project.name + ' · ' + title, body, draft));
   const drawing = (parts, extras = '', colors = [], points = [], title = 'Geometry reference') => plot(parts, extras, colors, points, { name: project.name, id: project.id, date: project.updatedAt, draft, title });
   const validOrder = Number.isInteger(shop.orderQuantity) && shop.orderQuantity >= 1 && shop.orderQuantity <= 1000000;
   const order = validOrder ? shop.orderQuantity : null;
@@ -229,19 +243,17 @@ export function shopDocuments(project, geometry, { purpose = 'all', draft = fals
       parts.map(p => [p.partId, p.role, p.quantity, `${p.widthMm} × ${p.heightMm}`, p.areaMm2, p.material, p.thicknessMm]),
     ) + lengthTable;
   const issues = findings.length ? `<h2>Unresolved facts</h2><ul>${findings.map(f => `<li>${text(f)}</li>`).join('')}</ul>` : '';
-  const operations = parts.flatMap(p => p.operations.map(o => [p.partId, o.kind, o.inset ?? null, o.depth ?? null, o.face ?? null]));
-  add(
+  const operations = parts.flatMap(p => p.operations.map(o => [p.partId, o.kind, o.inset ?? null, o.depth ?? null, o.face ?? null, o.stock ?? null, o.stock != null && o.depth != null ? o.stock - o.depth : null]));
+  document(
     'fabrication.html',
-    shell(
-      project.name + ' · fabrication',
-      partTable +
-        table(['Part', 'Operation', 'Inset mm', 'Depth mm', 'Face'], operations) +
-        Object.entries(roles)
-          .map(([family]) => `<h2>${family}</h2>${drawing(geometry.parts[family] || [], '', [], [], family)}`)
-          .join('') +
-        issues,
-      draft,
-    ),
+    'fabrication',
+    partTable +
+      table(['Part', 'Operation', 'Inset mm', 'Depth mm', 'Face', 'Stock mm', 'Remaining skin mm'], operations) +
+      '<p>Glass is shown rear face up, reflected about X=0. Dashed paths show the rebate shoulder. Dimensions and operation depths remain in millimetres.</p>' +
+      Object.entries(roles)
+        .map(([family]) => `<h2>${family}</h2>${drawing(family === 'glass' ? mirrorGlass(geometry.parts.glass || []) : geometry.parts[family] || [], '', [], [], family)}`)
+        .join('') +
+      issues,
   );
   if (purpose === 'all') {
     add('bom.json', JSON.stringify(model, null, 2), 'application/json');
@@ -264,56 +276,47 @@ export function shopDocuments(project, geometry, { purpose = 'all', draft = fals
       'Film placement reference',
     );
     add('film.svg', filmSvg.startsWith('<svg') ? filmSvg : '<svg xmlns="http://www.w3.org/2000/svg"/>', 'image/svg+xml');
-    add(
+    document(
       'film.html',
-      shell(
-        project.name + ' · film',
-        filmSvg +
-          table(
-            ['Component', 'Film color', 'Quantity', 'Net area each mm²', 'Order net area mm²'],
-            film.map(f => [f.id, f.color, f.quantity, f.areaMm2, f.totalAreaMm2]),
-          ) +
-          issues,
-        draft,
-      ),
+      'film',
+      filmSvg +
+        table(
+          ['Component', 'Film color', 'Quantity', 'Net area each mm²', 'Order net area mm²'],
+          film.map(f => [f.id, f.color, f.quantity, f.areaMm2, f.totalAreaMm2]),
+        ) +
+        issues,
     );
-    add(
+    document(
       'paint.html',
-      shell(
-        project.name + ' · finishes',
-        table(
-          ['Physical part', 'Face', 'System', 'Color', 'Coats', 'Nominal face area mm²', 'Coated area mm²', 'Order coated area mm²'],
-          finishes.filter(f => f.system !== 'film').map(f => [f.partId, f.face, f.system, f.color, f.coats, f.areaMm2, f.coatedAreaMm2, f.orderCoatedAreaMm2]),
-        ) +
-          '<p>Face areas appear in the parts table. Paint volume and purchased quantity remain unknown without a supplied coverage rate.</p>' +
-          partTable +
-          issues,
-        draft,
-      ),
+      'finishes',
+      table(
+        ['Physical part', 'Face', 'System', 'Color', 'Coats', 'Nominal face area mm²', 'Coated area mm²', 'Order coated area mm²'],
+        finishes.filter(f => f.system !== 'film').map(f => [f.partId, f.face, f.system, f.color, f.coats, f.areaMm2, f.coatedAreaMm2, f.orderCoatedAreaMm2]),
+      ) +
+        '<p>Face areas appear in the parts table. Paint volume and purchased quantity remain unknown without a supplied coverage rate.</p>' +
+        partTable +
+        issues,
     );
-    add(
+    document(
       'packing.html',
-      shell(
-        project.name + ' · packing',
-        table(
-          ['Package', 'Component counts', 'W × H × D mm', 'Protection mm', 'Weight g', 'Notes'],
-          packing.map(g => [g.label, g.parts.map(p => `${p.partId}: ${p.count ?? 'Unknown'} / assembly; ${p.orderCount ?? 'Unknown'} / order`).join('; '), [g.widthMm, g.heightMm, g.depthMm].map(v => v ?? 'Unknown').join(' × '), g.protectionAllowanceMm, g.weightG, g.notes]),
-        ) +
-          packing
-            .map(g => {
-              const members = parts.filter(p => g.parts.some(member => member.partId === p.partId)), points = members.flatMap(p => p.part.rings.flat()), b = points.length ? boundsOf(points) : null;
-              return `<h2>${text(g.label)}</h2>${drawing(
-                members.map(p => p.part),
-                '',
-                [],
-                [],
-                'Package member geometry',
-              )}<p>Member world bounds: ${b ? amount(b.width) + ' × ' + amount(b.height) + ' mm' : 'Unknown'}. Reference placement only; not a packed arrangement or fit.</p>`;
-            })
-            .join('') +
-          issues,
-        draft,
-      ),
+      'packing',
+      table(
+        ['Package', 'Component counts', 'W × H × D mm', 'Protection mm', 'Weight g', 'Notes'],
+        packing.map(g => [g.label, g.parts.map(p => `${p.partId}: ${p.count ?? 'Unknown'} / assembly; ${p.orderCount ?? 'Unknown'} / order`).join('; '), [g.widthMm, g.heightMm, g.depthMm].map(v => v ?? 'Unknown').join(' × '), g.protectionAllowanceMm, g.weightG, g.notes]),
+      ) +
+        packing
+          .map(g => {
+            const members = parts.filter(p => g.parts.some(member => member.partId === p.partId)), points = members.flatMap(p => p.part.rings.flat()), b = points.length ? boundsOf(points) : null;
+            return `<h2>${text(g.label)}</h2>${drawing(
+              members.map(p => p.part),
+              '',
+              [],
+              [],
+              'Package member geometry',
+            )}<p>Member world bounds: ${b ? amount(b.width) + ' × ' + amount(b.height) + ' mm' : 'Unknown'}. Reference placement only; not a packed arrangement or fit.</p>`;
+          })
+          .join('') +
+        issues,
     );
     const referencePoint = p => annotationPoint(p, { datumX: (geometry.bounds.minX + geometry.bounds.maxX) / 2 }, editor.lighting.stockSide);
     const referencePart = part => ({ ...part, rings: part.rings.map(ring => ring.map(referencePoint)), bores: part.bores.map(b => ({ ...b, ...referencePoint(b) })) });
@@ -356,19 +359,16 @@ export function shopDocuments(project, geometry, { purpose = 'all', draft = fals
       'Installation reference',
     );
     add('installation-reference.svg', installation.startsWith('<svg') ? installation : '<svg xmlns="http://www.w3.org/2000/svg"/>', 'image/svg+xml');
-    add(
+    document(
       'installation-reference.html',
-      shell(
-        project.name + ' · installation reference',
-        installation +
-          `<p>${editor.lighting.stockSide === 'back-exterior' ? 'EXTERIOR mirrored' : 'INNER'} reference. Saved routes are NONCUT references. Power supply selection, physical wire ratings and installation acceptance require their current supplied facts and checks.</p>` +
-          table(
-            ['Feature', 'Component', 'X mm', 'Y mm', 'Diameter mm'],
-            entries.map(h => [h.id, h.componentId, h.x, h.y, h.diameterMm]),
-          ) +
-          issues,
-        draft,
-      ),
+      'installation reference',
+      installation +
+        `<p>${editor.lighting.stockSide === 'back-exterior' ? 'EXTERIOR mirrored' : 'INNER'} reference. Saved routes are NONCUT references. Power supply selection, physical wire ratings and installation acceptance require their current supplied facts and checks.</p>` +
+        table(
+          ['Feature', 'Component', 'X mm', 'Y mm', 'Diameter mm'],
+          entries.map(h => [h.id, h.componentId, h.x, h.y, h.diameterMm]),
+        ) +
+        issues,
     );
   }
   add(

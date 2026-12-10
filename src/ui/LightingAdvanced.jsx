@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { useWorkspace, Fields, NumberField, SelectField, Button, Toggle, uid } from './shared.jsx';
+import { Disclosure, useWorkspace, Fields, NumberField, SelectField, Button, Toggle, uid } from './shared.jsx';
 import lightingFields from './lightingFields.json';
+import { retainEntryAnchors } from '../lighting/retained.js';
+import { canonicalJSON } from '../lighting/digest.js';
 
 const replace = (rows, index, next) => rows.flatMap((row, i) => (i === index ? (next ? [next] : []) : [row]));
 function Points({ values, onChange, min = 0, max = 256 }) {
@@ -20,34 +22,29 @@ function Points({ values, onChange, min = 0, max = 256 }) {
 }
 function Records({ title, values, onChange, create, limit = 128, children }) {
   return (
-    <details>
-      <summary>
-        {title} ({values.length})
-      </summary>
+    <Disclosure title={title + ' (' + values.length + ')'}>
       {values.map((row, index) => (
-        <details key={row.id} open>
-          <summary>{row.label || row.id}</summary>
+        <Disclosure key={row.id} open title={row.label || row.id}>
           {children(row, next => onChange(replace(values, index, next)), index)}
           <Button onClick={() => onChange(replace(values, index, null))} label={'Remove record'} />
-        </details>
+        </Disclosure>
       ))}
       <Button disabled={!create || values.length >= limit} onClick={() => onChange([...values, create()])}>
         Add {title.toLowerCase()}
       </Button>
-    </details>
+    </Disclosure>
   );
 }
-export default function LightingAdvanced({ parts, lighting, onChange, wireSettings, setWireSetting }) {
-  const { editor, commitEditor } = useWorkspace();
-  const [authority, setAuthority] = useState(''), [cap, setCap] = useState(null), [envelope, setEnvelope] = useState(lighting.source.envelope || { x: null, y: null, width: null, height: null });
+export default function LightingAdvanced({ parts, lighting, members = lighting.members, onChange, wireSettings, setWireSetting }) {
+  const { editor, commitField, store } = useWorkspace();
+  const [authority, setAuthority] = useState(''), [cap, setCap] = useState(null), [sourceDraft, setSourceDraft] = useState(null);
+  const envelope = sourceDraft?.value ?? lighting.source.envelope ?? { x: null, y: null, width: null, height: null };
+  const sourceConflict = !!sourceDraft && (sourceDraft.revision !== store.revision || sourceDraft.base !== canonicalJSON(lighting.source.envelope));
   const owners = parts.map(part => ({ value: part.componentId ?? part.id, label: part.name || part.id }));
   const partSelect = (row, put) => <SelectField label="Backing owner" value={row.componentId} options={owners} onChange={componentId => put({ ...row, componentId })} />;
   const set = (key, value) => onChange({ ...lighting, [key]: value, acceptedDigest: null }, 'Edit retained LED ' + key);
   const source = (key, value) => set('source', { ...lighting.source, [key]: value });
-  const installation = (key, value) =>
-    commitEditor('Edit NONCUT installation reference', draft => {
-      draft.installation = { ...draft.installation, [key]: value };
-    });
+  const installation = (key, value) => commitField(['installation', key], value, 'Edit NONCUT installation reference');
   const modules = lighting.modules.map(module => ({ value: module.id, label: module.label }));
   const holes = editor.backingEntries.holes.map((hole, i) => ({ value: hole.id, label: 'Cable hole ' + (i + 1) }));
   const endpoint = (value, put) => (
@@ -66,28 +63,20 @@ export default function LightingAdvanced({ parts, lighting, onChange, wireSettin
     </>
   );
   return (
-    <details>
-      <summary>Advanced placement & installation</summary>
-      <details>
-        <summary>Component quotas</summary>
-        {owners.map(part => (
-          <NumberField
-            key={part.value}
-            label={part.label + ' · count'}
-            unit=""
-            value={lighting.componentCounts[part.value] ?? null}
-            nullable
-            min={0}
-            step={1}
-            onCommit={value => {
-              const counts = { ...lighting.componentCounts };
-              value === null ? delete counts[part.value] : (counts[part.value] = value);
-              return set('componentCounts', counts);
-            }}
-          />
-        ))}
+    <Disclosure title="Advanced placement & installation">
+      <Disclosure title="Component quotas">
+        <Fields
+          values={lighting.componentCounts}
+          fields={owners.map(part => ({ key: part.value, label: part.label + ' · count', unit: '', nullable: true, min: 0, step: 1 }))}
+          columns={false}
+          onChange={(key, value) => {
+            const counts = { ...lighting.componentCounts };
+            value === null ? delete counts[key] : (counts[key] = value);
+            return set('componentCounts', counts);
+          }}
+        />
         <Button onClick={() => set('excludedSeatKeys', [])} label={'Reset deleted-seat exclusions'} />
-      </details>
+      </Disclosure>
       <Records
         title="Authored placement curves"
         values={lighting.authoredCurves}
@@ -148,11 +137,11 @@ export default function LightingAdvanced({ parts, lighting, onChange, wireSettin
         title="Entry anchors"
         values={lighting.entries}
         limit={5000}
-        onChange={entries => set('entries', entries)}
+        onChange={entries => onChange(retainEntryAnchors({ ...lighting, acceptedDigest: null }, entries, members), 'Edit retained entry anchors')}
         create={
-          lighting.members.length
+          members.length
             ? () => {
-                const member = lighting.members[0];
+                const member = members[0];
                 return {
                   id: uid('anchor'),
                   memberId: member.id,
@@ -173,9 +162,9 @@ export default function LightingAdvanced({ parts, lighting, onChange, wireSettin
             <SelectField
               label="Finished member"
               value={entry.memberId}
-              options={lighting.members.map(member => ({ value: member.id, label: member.id }))}
+              options={members.map(member => ({ value: member.id, label: member.id }))}
               onChange={id => {
-                const member = lighting.members.find(member => member.id === id);
+                const member = members.find(member => member.id === id);
                 put({ ...entry, memberId: id, lineageRoot: member.lineageRoot, revision: member.revision, sourceT: (member.parameterInterval[0] + member.parameterInterval[1]) / 2, approvalDigest: null });
               }}
             />
@@ -231,11 +220,17 @@ export default function LightingAdvanced({ parts, lighting, onChange, wireSettin
         <span>New corridor permission / source</span>
         <input aria-label="New corridor permission" value={authority} onChange={event => setAuthority(event.target.value)} />
       </label>
-      <details>
-        <summary>Power-source envelope & caps</summary>
+      <Disclosure title="Power-source envelope & caps">
         <p className="small muted">Supply dimensions are user-supplied facts. All four values are required to apply the envelope.</p>
-        <Fields values={envelope} fields={lightingFields.sourceEnvelope} onChange={(key, value) => setEnvelope({ ...envelope, [key]: value })} />
-        <Button disabled={!Object.values(envelope).every(Number.isFinite) || envelope.width <= 0 || envelope.height <= 0} onClick={() => source('envelope', envelope)} label={'Apply supplied source envelope'} />
+        <Fields values={envelope} fields={lightingFields.sourceEnvelope} onChange={(key, value) => setSourceDraft({ value: { ...envelope, [key]: value }, base: sourceDraft?.base ?? canonicalJSON(lighting.source.envelope), revision: sourceDraft?.revision ?? store.revision })} />
+        <Button
+          disabled={sourceConflict || !Object.values(envelope).every(Number.isFinite) || envelope.width <= 0 || envelope.height <= 0}
+          onClick={() => {
+            if (!sourceConflict && source('envelope', envelope)?.ok) setSourceDraft(null);
+          }}
+          label={'Apply supplied source envelope'}
+        />
+        {sourceDraft && <Button onClick={() => setSourceDraft(null)} label={sourceConflict ? 'Source changed elsewhere · discard draft' : 'Discard source draft'} />}
         <Button onClick={() => source('envelope', null)} label={'Mark source envelope unknown'} />
         {lighting.source.applicableCapsW.map((value, index) => (
           <div className="data-row" key={index}>
@@ -271,7 +266,7 @@ export default function LightingAdvanced({ parts, lighting, onChange, wireSettin
           }}
           label={'Add supplied capacity cap'}
         />
-      </details>
-    </details>
+      </Disclosure>
+    </Disclosure>
   );
 }

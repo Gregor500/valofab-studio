@@ -102,14 +102,14 @@ test("unknown versions/fields, cycles and getters rejected without executing get
 
 test("named version captures exact state and restoration remains undoable", async () => {
   const store = new ProjectStore(createProject());
-  const id = store.addVersion("First");
+  const { id } = await store.checkpoint("First", async () => {});
   store.transact("Width", (project) => {
     project.editors.box.boxWidth = 740;
   });
-  await store.restoreVersion(id, async (portable) => {
-    assert.equal(portable.project.editors.box.boxWidth, 740);
-    assert.ok(portable.revisions.some((version) => version.kind === "before-restore"));
-  });
+  const writes = [];
+  await store.restoreVersion(id, async portable => writes.push(portable));
+  assert.deepEqual(writes.map(portable => portable.project.editors.box.boxWidth), [740, 500]);
+  assert.ok(writes[1].revisions.some(version => version.kind === 'before-restore'));
   assert.equal(store.snapshot.editors.box.boxWidth, 500);
   assert.ok(store.versions.some((version) => version.kind === "before-restore"));
   store.undo();
@@ -190,7 +190,7 @@ test("fillet suspends the chamfer router link and chamfer resumes it", () => {
 
 test("failed durable checkpoint prevents restore and keeps the accepted current work", async () => {
   const store = new ProjectStore(createProject());
-  const id = store.addVersion("First");
+  const { id } = await store.checkpoint("First", async () => {});
   store.transact("Width", (p) => {
     p.editors.box.boxWidth = 740;
   });
@@ -206,35 +206,32 @@ test("failed durable checkpoint prevents restore and keeps the accepted current 
   assert.equal(store.undoLabel, "Width");
 });
 
-test("restoration waits for durable completion and rejects a concurrently changed project", async () => {
+test("restoration waits for durable completion and excludes concurrent project mutations", async () => {
   const store = new ProjectStore(createProject());
-  const id = store.addVersion("First");
+  const { id } = await store.checkpoint("First", async () => {});
   store.transact("Width", (p) => {
     p.editors.box.boxWidth = 740;
   });
   let release;
-  const pending = store.restoreVersion(
-    id,
-    () =>
-      new Promise((resolve) => {
-        release = resolve;
-      }),
-  );
+  const barrier = new Promise(resolve => { release = resolve; });
+  const pending = store.restoreVersion(id, () => barrier);
   assert.equal(store.snapshot.editors.box.boxWidth, 740);
-  store.transact("Newer width", (p) => {
+  assert.throws(() => store.transact("Newer width", (p) => {
     p.editors.box.boxWidth = 850;
-  });
+  }), /save is in progress/);
   release();
-  await assert.rejects(pending, /changed while/);
-  assert.equal(store.snapshot.editors.box.boxWidth, 850);
+  await pending;
+  assert.equal(store.snapshot.editors.box.boxWidth, 500);
 });
 
 test("durable checkpoints enforce 20 named and five recovery versions", async () => {
   const store = new ProjectStore(createProject());
   const save = async () => {};
-  for (let i = 0; i < 24; i++) await store.checkpoint("Version " + i, save);
+  for (let i = 0; i < 20; i++) await store.checkpoint("Version " + i, save);
+  await assert.rejects(store.checkpoint('Version 21', save), /20.*limit/);
   const id = store.versions.find((v) => v.kind === "named").id;
-  for (let i = 0; i < 7; i++) await store.restoreVersion(id, save);
+  for (let i = 0; i < 5; i++) await store.restoreVersion(id, save);
+  await assert.rejects(store.restoreVersion(id, save), /5.*limit/);
   assert.equal(store.versions.filter((v) => v.kind === "named").length, 20);
   assert.equal(store.versions.filter((v) => v.kind === "before-restore").length, 5);
 });

@@ -1,0 +1,154 @@
+✖ Classic Apply promotes assessed finished-member anchors and retains their lineage (76.801392ms)
+✖ module deletion cannot silently rewrite locked or manual strand membership (34.204399ms)
+✖ Classic body moves and additions require full clearance and preserve automatic distribution (26.56851ms)
+✖ historical metric bodies require upgrade and adaptive historical strands remain protected (26.327261ms)
+✖ Classic relayout protects pins, manual-seat identities, locks and deleted-seat intent (28.837322ms)
+✖ worker refuses success if teardown changes the current owner (0.769584ms)
+✖ worker absolute deadline rejects a late reply even before its timer task runs (20.505578ms)
+✖ worker rereads ownership after decoding and rejects missing prepared handoff (0.340095ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 381.228891
+
+✖ failing tests:
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:16:1
+✖ Classic Apply promotes assessed finished-member anchors and retains their lineage (76.801392ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:19:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:26:1
+✖ module deletion cannot silently rewrite locked or manual strand membership (34.204399ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:32:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /locked|manual strand/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:36:1
+✖ Classic body moves and additions require full clearance and preserve automatic distribution (26.56851ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /body|boundary|conflict/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:46:1
+✖ historical metric bodies require upgrade and adaptive historical strands remain protected (26.327261ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:52:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /upgrade|derived/i,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:63:1
+✖ Classic relayout protects pins, manual-seat identities, locks and deleted-seat intent (28.837322ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(relayout.modules.some(m => m.id === saved.modules[0].id))
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:68:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:75:1
+✖ worker refuses success if teardown changes the current owner (0.769584ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:81:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|stale/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:84:1
+✖ worker absolute deadline rejects a late reply even before its timer task runs (20.505578ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:90:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /time limit|deadline/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at ../lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:93:1
+✖ worker rereads ownership after decoding and rejects missing prepared handoff (0.340095ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (file:///workspace/scratch/e9f8b4a83516/lighting-red-baseline/tests/lighting/critical-regressions.test.mjs:100:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|stale/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

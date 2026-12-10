@@ -5,10 +5,10 @@ import { computeRelativeField } from './relativeInfluence.js';
 import { calculatePlacement } from './mapped/adapter.js';
 
 self.onmessage = async event => {
-  const { owner, parts, pitch, kind = 'centres', intent, options, request, project, model, input, version, radius } = event.data;
+  const { owner, parts, pitch, kind = 'centres', intent, options, request, project, model, input, version, radius, remainingMs } = event.data;
   try {
     if (kind === 'placement') {
-      self.postMessage({ owner, ok: true, result: calculatePlacement(request, preparedPlan => self.postMessage({ owner, ok: true, preparedPlan })) });
+      self.postMessage({ owner, ok: true, result: calculatePlacement(request, preparedPlan => self.postMessage({ owner, ok: true, preparedPlan }), remainingMs) });
       return;
     }
     if (kind === 'influence') {
@@ -20,7 +20,7 @@ self.onmessage = async event => {
       return;
     }
     if (kind === 'calculate') {
-      self.postMessage({ owner, ok: true, result: calculateLighting(intent, parts, options) });
+      self.postMessage({ owner, ok: true, result: calculateLighting(intent, parts, { ...options, remainingMs }) });
       return;
     }
     if (kind === 'wire') {

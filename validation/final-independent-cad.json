@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "reader": "ezdxf 1.4.5",
+  "scope": "ordinary-box and offline-nurbs from tests/browser-exports.mjs; older work-area artifacts excluded",
+  "packages": [
+    {
+      "name": "ordinary-box.zip",
+      "sha256": "6477bf68a27e35bc0c27c2101a996a91898af13d8f08d086174a0a74723a5851",
+      "crc": "passed",
+      "manifestMembers": 6,
+      "inventory": [
+        "Browser Box_glass.dxf",
+        "Browser Box_backing.dxf",
+        "Browser Box_vinyl.dxf",
+        "Browser Box_parts.csv",
+        "Browser Box_shop-notes.md",
+        "Browser-Box.lightbox.json",
+        "manifest.json"
+      ],
+      "drawings": [
+        {
+          "name": "Browser Box_glass.dxf",
+          "entities": 21,
+          "errors": 0,
+          "repairs": 0
+        },
+        {
+          "name": "Browser Box_backing.dxf",
+          "entities": 19,
+          "errors": 0,
+          "repairs": 0
+        },
+        {
+          "name": "Browser Box_vinyl.dxf",
+          "entities": 18,
+          "errors": 0,
+          "repairs": 0
+        }
+      ],
+      "directMatch": {
+        "name": "ordinary-box-glass.dxf",
+        "entities": 21,
+        "errors": 0,
+        "repairs": 0
+      }
+    },
+    {
+      "name": "offline-nurbs.zip",
+      "sha256": "c9f6edc31d982ec19b550bed0c4bbc7092c57613e5df3765bc0693c22b47d656",
+      "crc": "passed",
+      "manifestMembers": 6,
+      "inventory": [
+        "Offline NURBS_glass.dxf",
+        "Offline NURBS_backing.dxf",
+        "Offline NURBS_vinyl.dxf",
+        "Offline NURBS_parts.csv",
+        "Offline NURBS_shop-notes.md",
+        "Offline-NURBS.lightbox.json",
+        "manifest.json"
+      ],
+      "drawings": [
+        {
+          "name": "Offline NURBS_glass.dxf",
+          "entities": 19,
+          "errors": 0,
+          "repairs": 0
+        },
+        {
+          "name": "Offline NURBS_backing.dxf",
+          "entities": 19,
+          "errors": 0,
+          "repairs": 0
+        },
+        {
+          "name": "Offline NURBS_vinyl.dxf",
+          "entities": 18,
+          "errors": 0,
+          "repairs": 0
+        }
+      ],
+      "directMatch": {
+        "name": "offline-nurbs-glass.dxf",
+        "entities": 19,
+        "errors": 0,
+        "repairs": 0
+      }
+    }
+  ],
+  "dxfParses": 8,
+  "manifestMembers": 12,
+  "directMatches": 2,
+  "buildManifestSha256": "3dc6d3a6ebb9d72e72beef2455fbd67ba904defd4fcf574a67d8b4816e3d4c86",
+  "buildArtifacts": {
+    "index.html": {
+      "bytes": 2384074,
+      "sha256": "118a1dcbb2a323251361e464d4393753e2b19f7bff1b4014df381394fe4cbf1b"
+    },
+    "Valofab_Studio.html": {
+      "bytes": 60354094,
+      "sha256": "55794c5e123ab8f1ec810a14d4649ddc1a882ecb0ce7896507480724aee76864"
+    }
+  }
+}

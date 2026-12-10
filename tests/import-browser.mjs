@@ -23,7 +23,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(h.url);
-  await page.waitForFunction(() => window.__VALOFAB__);
+  await page.waitForFunction(() => window.__VALOFAB__ && document.querySelector('.save-status')?.textContent === 'Saved on this device');
   const source = () => page.evaluate(() => window.__VALOFAB__.store.getSnapshot().editors.letter.borders);
   const upload = (name, width) =>
     page.locator('input[type="file"][accept=".dxf"]').setInputFiles({ name, mimeType: "application/dxf", buffer: Buffer.from(drawing(width)) });
@@ -38,6 +38,17 @@ try {
     assert.equal(imported.length, 1);
     assert.equal(imported[0].native.kind, "native-curves-v1");
     await page.getByRole("button", { name: /^Undo Import drawing/ }).click();
+    assert.deepEqual(await source(), before);
+  });
+  await test('Unitless DXF reaches units review and applies the explicitly chosen scale', async () => {
+    const text = drawing(8).replace('$INSUNITS\n70\n4', '$INSUNITS\n70\n0');
+    await page.locator('input[type="file"][accept=".dxf"]').setInputFiles({name:'unitless.dxf',mimeType:'application/dxf',buffer:Buffer.from(text)});
+    await page.getByRole('combobox', {name:'Drawing units',exact:true}).selectOption('in');
+    await page.getByRole('button', {name:'Import supported geometry',exact:true}).click();
+    await page.getByRole('dialog').waitFor({state:'hidden'});
+    const width = await page.evaluate(() => window.__VALOFAB__.getModel().bounds.width);
+    assert.ok(Math.abs(width - 203.2) < 1e-8);
+    await page.getByRole('button', {name:/^Undo Import drawing/}).click();
     assert.deepEqual(await source(), before);
   });
   await page.evaluate(() => {

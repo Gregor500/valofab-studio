@@ -1,0 +1,16 @@
+{
+  "reports": [
+    {
+      "attempted": 11,
+      "intervalMs": 0,
+      "received": 10,
+      "elapsedMs": 430
+    },
+    {
+      "attempted": 11,
+      "intervalMs": 125,
+      "received": 11,
+      "elapsedMs": 1815
+    }
+  ]
+}

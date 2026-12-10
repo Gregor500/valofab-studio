@@ -3,6 +3,8 @@ import { certifyNativeSource } from './native/queries.js';
 import { nativePoints, validateNative, transformNative, domain } from './native/model.js';
 import { engineeringDigest } from './digest.js';
 import { GeometryError, boundsOf, fingerprint } from './math.js';
+import { stringBytes } from './sourceStorage.js';
+import { assertSourceCapacity } from './sourceCapacity.js';
 
 export const SOURCE_UNITS = Object.freeze({ mm: 1, cm: 10, m: 1000, in: 25.4, ft: 304.8 });
 const HEADER_UNITS = { 1: 'in', 2: 'ft', 4: 'mm', 5: 'cm', 6: 'm' };
@@ -12,10 +14,17 @@ export function readGroups(text) {
   if (typeof text !== 'string' || text.startsWith('AutoCAD Binary DXF')) {
     throw new GeometryError('dxf_encoding', 'An ASCII DXF is required. Export the drawing as a text DXF.');
   }
+  stringBytes(text);
+  let lineCount = 1;
+  for (let i = 0; i < text.length; i++)
+    if (text[i] === '\r' || text[i] === '\n') {
+      if (++lineCount > 524289) throw new GeometryError('dxf_groups', 'The DXF exceeds the group-count capacity.');
+      if (text[i] === '\r' && text[i + 1] === '\n') i++;
+    }
   const lines = text.split(/\r\n|\n|\r/);
   if (lines.at(-1)?.trim() === '') lines.pop();
   if (lines.length % 2 !== 0) throw new GeometryError('dxf_groups', 'The DXF has an incomplete group pair.');
-  if (lines.length > 2000000) throw new GeometryError('dxf_groups', 'The DXF exceeds the group-count capacity.');
+  if (lines.length > 524288) throw new GeometryError('dxf_groups', 'The DXF exceeds the group-count capacity.');
   const groups = [];
   for (let i = 0; i < lines.length; i += 2) {
     const code = Number(lines[i].trim());
@@ -27,8 +36,8 @@ export function readGroups(text) {
 
 export function inspectDxf(text, units) {
   const groups = readGroups(text);
-  let declared = 0, section = '', sectionPending = false, inHeaderUnits = false;
-  const inventory = {}, omissions = {};
+  let declared = 0, section = '', sectionPending = false, inHeaderUnits = false, polyline = false;
+  const inventory = {}, omissions = {}, records = [];
   for (const [code, value] of groups) {
     if (code === 0 && value === 'SECTION') {
       sectionPending = true;
@@ -40,6 +49,7 @@ export function inspectDxf(text, units) {
       continue;
     }
     if (code === 0 && value === 'ENDSEC') {
+      if (polyline) throw new GeometryError('dxf_entity_ownership', 'POLYLINE ownership is missing its SEQEND.');
       section = '';
       continue;
     }
@@ -50,7 +60,15 @@ export function inspectDxf(text, units) {
         inHeaderUnits = false;
       }
     }
-    if (section === 'ENTITIES' && code === 0 && !['VERTEX', 'SEQEND'].includes(value)) {
+    if (section === 'ENTITIES' && code === 0) {
+      if (value === 'VERTEX' || value === 'SEQEND') {
+        if (!polyline) throw new GeometryError('dxf_entity_ownership', 'Orphan VERTEX/SEQEND records have no POLYLINE owner. Repair their ownership in CAD.');
+        if (value === 'SEQEND') polyline = false;
+        continue;
+      }
+      if (polyline) throw new GeometryError('dxf_entity_ownership', 'POLYLINE ownership is missing its SEQEND.');
+      polyline = value === 'POLYLINE';
+      records.push(value);
       inventory[value] = (inventory[value] || 0) + 1;
       if (!SUPPORTED.has(value)) omissions[value] = (omissions[value] || 0) + 1;
     }
@@ -60,13 +78,13 @@ export function inspectDxf(text, units) {
   }
   const unit = declared ? HEADER_UNITS[declared] : units;
   if (!SOURCE_UNITS[unit]) throw new GeometryError('dxf_units_required', 'This DXF is unitless. Choose its source units before importing.', { options: Object.keys(SOURCE_UNITS) });
-  return { inventory, omissions, units: { basis: declared ? 'declared' : 'user-selected', unit, headerCode: declared, scaleToMm: SOURCE_UNITS[unit] } };
+  return { inventory, omissions, records, units: { basis: declared ? 'declared' : 'user-selected', unit, headerCode: declared, scaleToMm: SOURCE_UNITS[unit] } };
 }
 
 /** Preserves every accepted native definition and the unchanged original text. */
 export function parseDxf(text, options = {}) {
   if (options.filename && !/\.dxf$/i.test(options.filename)) throw new GeometryError('dxf_filename', 'Choose one .dxf file.');
-  const byteLength = new TextEncoder().encode(text).byteLength;
+  const byteLength = stringBytes(text);
   if (byteLength > 20 * 1024 * 1024) throw new GeometryError('dxf_size', 'The DXF exceeds the 20 MiB import limit.');
   const retainOriginal = options.retainOriginal !== false;
   if (retainOriginal && byteLength > 10 * 1024 * 1024) throw new GeometryError('dxf_original_size', 'An original larger than 10 MiB cannot be retained. Choose import without original retention.');
@@ -77,6 +95,14 @@ export function parseDxf(text, options = {}) {
   }
   const identity = engineeringDigest(text);
   const borders = importNative(text, info.units.scaleToMm, 0.0001, identity.slice(0, 12));
+  const covered = new Set();
+  for (const border of borders)
+    for (const span of border.native.spans) {
+      const match = /^([0-9a-f]{64}):entity:(0|[1-9][0-9]*)$/.exec(span.id), index = match ? Number(match[2]) : -1;
+      if (match?.[1] !== identity || !Number.isSafeInteger(index) || info.records[index] !== span.sourceType || covered.has(index)) throw new GeometryError('dxf_source_coverage', 'Native source entity coverage is inconsistent. Re-export closed contours in CAD.');
+      covered.add(index);
+    }
+  if (covered.size !== info.records.filter(type => SUPPORTED.has(type)).length) throw new GeometryError('dxf_source_coverage', 'Native source entity coverage is incomplete. No partial candidate was accepted.');
   if (!borders.length) throw new GeometryError('dxf_empty', 'No supported closed material contours were found.');
   const sourceProof = certifyNativeSource(borders.map(b => ({ id: b.id, contour: b.native })));
   if (sourceProof.status !== 'verified') throw new GeometryError('dxf_source_unverified', sourceProof.message, sourceProof);
@@ -130,6 +156,7 @@ export function createBoxSource(width = 500, height = 300) {
 export function normalizeSource(source) {
   if (!source) return { id: 'empty', contours: [], bounds: boundsOf([]) };
   const entries = Array.isArray(source) ? source : source.contours || source.borders || [];
+  assertSourceCapacity(entries.map(b => (b.native ? { native: b.native } : { polygon: b.polygon || { points: b.points || [] }, loop: b.loop || { segments: [] } })));
   const contours = entries.map((b, i) => {
     const id = b.id || 'contour-' + i;
     let points = b.points || b.polygon?.points || b.loop?.segments?.flatMap(s => s.points || []) || [];

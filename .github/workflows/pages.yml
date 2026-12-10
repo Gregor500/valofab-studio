@@ -15,6 +15,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      manifest_sha256: ${{ steps.package.outputs.manifest_sha256 }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -25,14 +27,28 @@ jobs:
         run: npm ci
       - name: Enforce the production line ceiling
         run: npm run check:loc
+      - name: Check JavaScript and component references
+        run: npm run check:syntax
       - name: Run source regression tests
         run: npm test
       - name: Build the application and offline copy
         run: npm run build
+      - name: Install browser test runtime
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression gates
+        run: npm run test:browser
       - name: Include release documentation
+        id: package
         run: |
-          cp README.md VALIDATION.md LINE_COUNT.json dist/
+          npm run package:release
           touch dist/.nojekyll
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          digest = hashlib.sha256(Path('dist/BUILD_MANIFEST.json').read_bytes()).hexdigest()
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('manifest_sha256=' + digest + '\n')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -55,28 +71,16 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
 
   verify:
-    needs: deploy
+    needs: [build, deploy]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v6
       - name: Verify the public application and kernel bytes
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.build.outputs.manifest_sha256 }}
         run: |
-          python3 - <<'PY'
-          import hashlib, json, os, time, urllib.request
-          base = os.environ['PAGE_URL'].rstrip('/') + '/'
-          def read(name):
-              for attempt in range(6):
-                  try:
-                      with urllib.request.urlopen(base + name + '?rev=' + os.environ['GITHUB_SHA'], timeout=60) as response:
-                          return response.read()
-                  except Exception:
-                      if attempt == 5: raise
-                      time.sleep(5)
-          manifest = json.loads(read('BUILD_MANIFEST.json'))
-          for path, expected in manifest['assets'].items():
-              name = path.removeprefix('dist/').replace('src/geometry/vendor/', 'native-kernel/')
-              actual = read(name)
-              assert len(actual) == expected['bytes'] and hashlib.sha256(actual).hexdigest() == expected['sha256'], name
-              print('Verified', name)
-          PY
+          python3 scripts/verify-deployment.py \
+            --url "$PAGE_URL" \
+            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
+            --revision "$GITHUB_SHA"

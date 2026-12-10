@@ -1,24 +1,75 @@
-import React, { useState } from 'react';
-import processFields from './processFields.json';
-import { useWorkspace, Button, IconButton, Fields, NumberField, SelectField, Toggle, FieldGroup } from './shared.jsx';
+import React, { useEffect, useRef, useState } from 'react';
+import { emptyJointProcess, validateJointProcess, processFieldsFor } from '../project/index.js';
+import { Disclosure, useWorkspace, Button, IconButton, Fields, NumberField, SelectField, Toggle, FieldGroup } from './shared.jsx';
 
 export function legacySettings(editor, mode) {
   return mode === 'letter' ? editor.profiles?.[editor.activeProfile || 'P6'] || {} : editor;
 }
+function ProcessRecords() {
+  const { editor, store, commitEditor, setDraft, revealField, drafts } = useWorkspace();
+  const [draft, setLocal] = useState(null), [error, setError] = useState('');
+  const ref = useRef(), pending = useRef();
+  pending.current = [...drafts].filter(([key]) => key.startsWith('process-field:'));
+  const fields = processFieldsFor(editor.joint);
+  const base = editor.jointProcess?.recipe === editor.joint.recipe ? editor.jointProcess : emptyJointProcess(editor.joint.recipe);
+  const discard = () => {
+    pending.current.forEach(([, value]) => value.discard());
+    setLocal(null);
+    setError('');
+    setDraft('process-records', null);
+  };
+  useEffect(() => () => setDraft('process-records', null), []);
+  const save = () => {
+    try {
+      if (!draft || pending.current.length) throw Error('Finish or discard the unfinished process fields first.');
+      if (draft.owner !== store.revision) throw Error('The job changed. Discard these edits before editing the current record.');
+      const record = validateJointProcess(draft.values);
+      const result = commitEditor('Save measured process record', e => {
+        e.jointProcess = record;
+      });
+      if (result?.ok === false) throw Error(result.reason);
+      discard();
+    } catch (e) {
+      setError(e.message);
+    }
+  };
+  return (
+    <Disclosure ref={ref} title="Measured process records">
+      <p className="small muted">Supplier and workshop measurements. Save applies the complete record in one Undo step. These records do not qualify joint cutting.</p>
+      {editor.jointProcess && editor.jointProcess.recipe !== editor.joint.recipe && <p className="small">The saved {editor.jointProcess.recipe} record is retained until you save a replacement for this profile.</p>}
+      <Fields
+        columns={false}
+        values={draft?.values || base}
+        fields={fields.map(({ recipes, ...field }) => ({ ...field, maxLength: 100, fieldKey: 'process-field:' + field.key }))}
+        onChange={(key, value) => {
+          setLocal(current => ({ owner: current?.owner ?? store.revision, values: { ...(current?.values || base), [key]: value } }));
+          setError('');
+          setDraft('process-records', {
+            label: 'Measured process record',
+            focus: () => {
+              revealField?.(ref.current);
+              ref.current.open = true;
+              ref.current.querySelector('input')?.focus();
+            },
+            discard,
+          });
+        }}
+      />
+      {error && <p role="alert">{error}</p>}
+      <div className="button-row">
+        <Button disabled={!draft && !pending.current.length} onClick={save} label="Save process record" />
+        <Button disabled={!draft && !pending.current.length} onClick={discard} label="Discard process edits" />
+      </div>
+    </Disclosure>
+  );
+}
 export default function Settings({ open, onClose }) {
-  const { project, editor, commitEditor, saveCustomProfile, presets, applyPreset, defaultPreset, setDefaultPreset, managePreset, presetError, recoverPresets } = useWorkspace();
+  const { project, editor, commitEditor, commitField: set, saveCustomProfile, presets, applyPreset, defaultPreset, setDefaultPreset, managePreset, presetError, recoverPresets } = useWorkspace();
   const [custom, setCustom] = useState({});
   const [selectedId, setSelectedId] = useState('');
   const selectedPreset = presets.find(p => p.id === selectedId);
   const mode = project.activeMode, legacy = legacySettings(editor, mode);
-  const set = (key, value) =>
-    commitEditor(`Change ${key}`, e => {
-      e[key] = value;
-    });
-  const setLegacy = (key, value) =>
-    commitEditor(`Change ${key}`, e => {
-      legacySettings(e, mode)[key] = value;
-    });
+  const setLegacy = (key, value) => set(mode === 'letter' ? ['profiles', editor.activeProfile || 'P6', key] : key, value, `Change ${key}`);
   const group = (title, fields, values = editor, onChange = set) => (
     <FieldGroup title={title}>
       <Fields values={values} fields={fields} onChange={onChange} />
@@ -36,7 +87,7 @@ export default function Settings({ open, onClose }) {
           return;
         }
         setCustom(s => ({ ...s, [key]: false }));
-        commitEditor('Change material label', e => {
+        return commitEditor('Change material label', e => {
           if (field === key) {
             e[key] = value;
             e[customKey] = '';
@@ -84,20 +135,7 @@ export default function Settings({ open, onClose }) {
             <div className="profile-summary">
               <span className="badge">{editor.joint.recipe.replaceAll('_', ' ')}</span>
               <p>The section controls the sheet thicknesses, depth, seats and fits.</p>
-              <details>
-                <summary>Measured process records</summary>
-                <p className="small muted">Supplier and workshop measurements. These records do not qualify joint cutting.</p>
-                <Fields
-                  columns={false}
-                  values={editor.jointProcess || {}}
-                  fields={processFields.filter(field => field.recipes.includes(editor.joint.recipe)).map(({ recipes, ...field }) => field)}
-                  onChange={(key, value) =>
-                    commitEditor('Edit measured process record', e => {
-                      e.jointProcess = { ...Object.fromEntries(processFields.filter(field => field.recipes.includes(e.joint.recipe)).map(field => [field.key, null])), ...e.jointProcess, recipe: e.joint.recipe, revision: 1, [key]: value };
-                    })
-                  }
-                />
-              </details>
+              <ProcessRecords />
               <Button
                 icon="profile"
                 onClick={() => {

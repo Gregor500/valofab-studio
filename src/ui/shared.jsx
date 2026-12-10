@@ -49,7 +49,7 @@ export function Segment({ options, value, onChange, label }) {
     </div>
   );
 }
-export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit = 'mm', disabled = false, className = '', fieldKey, nullable = false, title }) {
+export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit = 'mm', disabled = false, className = '', fieldKey, nullable = false, title, text = false, maxLength }) {
   const id = useId();
   const ws = useWorkspace();
   const key = fieldKey || id;
@@ -87,23 +87,12 @@ export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit
       setError('Changed elsewhere. Escape restores current value.');
       return;
     }
-    if (nullable && raw.trim() === '') {
-      const result = onCommit(null);
-      if (result?.ok === false) {
-        setError(result.reason || 'This value is not available.');
-        return;
-      }
-      dirty.current = false;
-      ws?.setDraft?.(key, null);
-      setError('');
-      return;
-    }
-    if (!/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw.trim())) {
+    const n = nullable && raw.trim() === '' ? null : text ? raw : Number(raw);
+    if (!text && n !== null && !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(raw.trim())) {
       setError('Enter a complete number.');
       return;
     }
-    const n = Number(raw);
-    if (!Number.isFinite(n) || (min != null && n < min) || (max != null && n > max)) {
+    if (!text && n !== null && (!Number.isFinite(n) || (min != null && n < min) || (max != null && n > max))) {
       setError(min != null && n < min ? `Minimum ${min}${unit ? ' ' + unit : ''}.` : max != null && n > max ? `Maximum ${max}${unit ? ' ' + unit : ''}.` : 'Enter a finite number.');
       return;
     }
@@ -114,7 +103,7 @@ export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit
     }
     dirty.current = false;
     base.current = n;
-    setRaw(String(n));
+    setRaw(n == null ? '' : String(n));
     setError('');
     ws?.setDraft?.(key, null);
   };
@@ -124,7 +113,8 @@ export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit
       <span className="number-input">
         <input
           ref={ref}
-          inputMode="decimal"
+          inputMode={text ? 'text' : 'decimal'}
+          maxLength={maxLength}
           type="text"
           value={raw}
           disabled={disabled}
@@ -158,6 +148,7 @@ export function NumberField({ label, value, onCommit, min, max, step = 0.1, unit
               commit();
             }
             if (e.key === 'Escape') {
+              e.preventDefault();
               e.stopPropagation();
               discard();
               ref.current?.blur();
@@ -201,14 +192,7 @@ export function Fields({ values, fields, onChange, columns = true }) {
         const { key, type, label = key, options, maxLength = 500, ...props } = config;
         const value = values[key];
         if (type === 'select') return <SelectField key={key} label={label} value={value} options={options} onChange={v => onChange(key, v)} />;
-        if (type === 'text')
-          return (
-            <label className="text-field" key={key}>
-              <span className="field-label">{label}</span>
-              <input key={String(value ?? '')} defaultValue={value ?? ''} maxLength={maxLength} onBlur={e => onChange(key, e.target.value || (props.nullable ? null : ''))} />
-            </label>
-          );
-        return <NumberField key={key} label={label} value={value} onCommit={v => onChange(key, v)} {...props} />;
+        return <NumberField key={key} label={label} value={value} text={type === 'text'} maxLength={maxLength} unit={type === 'text' ? '' : 'mm'} onCommit={v => onChange(key, v)} {...props} />;
       })}
     </div>
   );
@@ -268,6 +252,14 @@ export function FieldGroup({ title, children, detail }) {
       {detail && <p className="muted small">{detail}</p>}
       {children}
     </section>
+  );
+}
+export function Disclosure({ title, children, ...props }) {
+  return (
+    <details {...props}>
+      <summary>{title}</summary>
+      {children}
+    </details>
   );
 }
 export function download(data, name, mime = 'application/octet-stream') {
