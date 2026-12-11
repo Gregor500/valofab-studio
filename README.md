@@ -1,8 +1,13 @@
 # Valofab Studio — Workshop deployment
 
-This branch publishes the five-tab Workshop build to
+This branch publishes the seven-tab Workshop build to
 [Valofab Studio](https://gregor500.github.io/valofab-studio/):
-Source drawing → Profile → Chamfer → Vinyl colors → Frame.
+Source drawing → Profile → Chamfer → Vinyl colors → Frame → LED centres → Sheets.
+
+Backing and Rear supports share Ø3 mm mounting references. Frame exposes
+hole spacing and edge clearance. The paired circles in the drawing DXFs
+are on `DRAWING_MOUNTING_HOLES_NONCUT`. Review clearance warnings before fabrication.
+The [check link](https://gregor500.github.io/valofab-studio/check/) opens this build.
 
 [Valofab Classic](https://gregor500.github.io/valofab-classic/) remains the
 unchanged comparison baseline. This deployment does not merge or modify Studio
@@ -10,9 +15,10 @@ unchanged comparison baseline. This deployment does not merge or modify Studio
 
 ## Release contents
 
-`classic-dist.zip` contains only the compiled Workshop application, native
-kernels and licenses, recovery pages, and its build receipt. The archive name
-is retained for compatibility with the existing release verifier.
+The compiled Workshop ZIP is stored in two volumes, `classic-dist.zip.001`
+and `classic-dist.zip.002`. The release verifier joins them in order and
+checks the SHA-256 of the entire ZIP before extraction. It contains the
+application, native kernels and licences, recovery pages and build receipt.
 
 `release.json` records its SHA-256 and exact private source-snapshot identity.
 `scripts/verify-release.py` verifies the archive, every extracted file and the

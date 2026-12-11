@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import io
 from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
@@ -16,7 +17,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 
-SOURCE_REVISION = "source-archive-sha256:c367259729633f72621b0511ae0d63897530ddf15d479faf47c0020530b9c9dd"
+SOURCE_REVISION = "source-archive-sha256:fe2e3745fa18dd7ea3a8f32bf6fa36aafeae6a5724d025fe4d73e23fd5a6fca5"
 RECEIPT = "build-receipt.json"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 REQUIRED = {
@@ -81,8 +82,27 @@ def inspect_release(release_path):
     require(isinstance(release.get("sha256"), str)
             and SHA256.fullmatch(release["sha256"]), "Invalid archive SHA-256")
     archive_path = release_path.parent / release["archive"]
-    with archive_path.open("rb") as stream:
-        _, actual = digest(stream)
+    if "archiveParts" in release:
+        parts = release["archiveParts"]
+        require(parts == ["classic-dist.zip.001", "classic-dist.zip.002"],
+                "Unexpected release volume names")
+        # Use the same verified ZIP for inspection and extraction. No
+        # unverified combined file or previous build is read from disk.
+        archive_path = io.BytesIO()
+        for name in parts:
+            part = release_path.parent / name
+            require(not part.is_symlink() and part.is_file() and
+                    0 < part.stat().st_size <= 8 * 1024 * 1024,
+                    f"Invalid release volume: {name}")
+            with part.open("rb") as stream:
+                digest(stream, archive_path)
+        require(archive_path.tell() == release["archiveBytes"], "Invalid archive size")
+        archive_path.seek(0)
+        _, actual = digest(archive_path)
+        archive_path.seek(0)
+    else:
+        with archive_path.open("rb") as stream:
+            _, actual = digest(stream)
     require(actual == release["sha256"], "Archive SHA-256 does not match release.json")
 
     with zipfile.ZipFile(archive_path) as archive:
