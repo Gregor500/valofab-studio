@@ -9,6 +9,10 @@ definitions on unchanged outlines. Closed polylines keep circular bulges.
 Derived spline offsets have their own verified control points. Unsupported
 changes in entity type block the drawing export.
 
+Backing and LED drawings share saved LED crosses on `LED_CENTRES_NONCUT`.
+The backing preview flags centres on mounting holes. Exclude the reference
+layer from CAM. Changes after a download trigger a fresh drawing check.
+
 Backing and Rear supports share Ø3 mm mounting references. Frame exposes
 hole spacing and edge clearance. The paired circles in the drawing DXFs
 are on `DRAWING_MOUNTING_HOLES_NONCUT`. Review clearance warnings before fabrication.

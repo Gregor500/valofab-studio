@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 
-SOURCE_REVISION = "source-archive-sha256:44bf08eb28cf1a8ab4b92211e41df084adeebbbf567ae3466dc30f1c02e71a6e"
+SOURCE_REVISION = "source-archive-sha256:9f00f528726d98db738bc24ae048f46feb241cf81745d02453669faabb025e3d"
 RECEIPT = "build-receipt.json"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 REQUIRED = {
