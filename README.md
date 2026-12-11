@@ -4,6 +4,12 @@ This branch publishes the seven-tab Workshop build to
 [Valofab Studio](https://gregor500.github.io/valofab-studio/):
 Source drawing → Profile → Chamfer → Vinyl colors → Frame → LED centres → Sheets.
 
+New profile fit gaps start at 0 mm. Existing jobs retain their settings.
+Select a part in Profile to highlight its drawing edges and codes.
+Missing mounting holes and reduced clearances are counted separately.
+Download DXFs runs drawing checks directly. Shop review and the preparation
+panel have been removed from the workspace.
+
 Native DXF output retains supported source SPLINE, POLYLINE and LWPOLYLINE
 definitions on unchanged outlines. Closed polylines keep circular bulges.
 Derived spline offsets have their own verified control points. Unsupported
