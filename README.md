@@ -4,6 +4,11 @@ This branch publishes the seven-tab Workshop build to
 [Valofab Studio](https://gregor500.github.io/valofab-studio/):
 Source drawing → Profile → Chamfer → Vinyl colors → Frame → LED centres → Sheets.
 
+Native DXF output retains supported source SPLINE, POLYLINE and LWPOLYLINE
+definitions on unchanged outlines. Closed polylines keep circular bulges.
+Derived spline offsets have their own verified control points. Unsupported
+changes in entity type block the drawing export.
+
 Backing and Rear supports share Ø3 mm mounting references. Frame exposes
 hole spacing and edge clearance. The paired circles in the drawing DXFs
 are on `DRAWING_MOUNTING_HOLES_NONCUT`. Review clearance warnings before fabrication.
