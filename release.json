@@ -2,11 +2,11 @@
   "application": "Valofab Workshop",
   "deploymentTarget": "valofab-studio",
   "archive": "classic-dist.zip",
-  "sha256": "516cb2bb57176f1cc26eba2975c88100aaf0aef4429558d8a7bca1c106e0090c",
-  "sourceRevision": "source-archive-sha256:4dbde01dfe216c70c2b60480b36df7be158feefc94071434ee6d108e4a98251a",
+  "sha256": "d58a0f0721971d2d0776fa5e9249fcfcaba7be7a29a1ba125b0673ebc515010f",
+  "sourceRevision": "source-archive-sha256:c367259729633f72621b0511ae0d63897530ddf15d479faf47c0020530b9c9dd",
   "baselineRevision": "18a1687f1cf6c964edbf1164a0714085af2237d1",
-  "sourceArchiveSha256": "4dbde01dfe216c70c2b60480b36df7be158feefc94071434ee6d108e4a98251a",
+  "sourceArchiveSha256": "c367259729633f72621b0511ae0d63897530ddf15d479faf47c0020530b9c9dd",
   "files": 52,
-  "uncompressedBytes": 50139126,
-  "archiveBytes": 14589126
+  "uncompressedBytes": 50166957,
+  "archiveBytes": 14599303
 }
