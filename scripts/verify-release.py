@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 import zipfile
 
 
-SOURCE_REVISION = "source-archive-sha256:b8d8f3e37e5ea9feca5035a817141cf5e9daccad6c854854b76878f70aed18bc"
+SOURCE_REVISION = "source-archive-sha256:b2934259bae4ddeb2869519b23000a4a12ce5d4eba6ad136b1c53ee3668bd72e"
 RECEIPT = "build-receipt.json"
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 REQUIRED = {
@@ -258,3 +258,4 @@ if __name__ == "__main__":
     except (OSError, ValueError, zipfile.BadZipFile, RuntimeError) as error:
         print(f"Release verification failed: {error}", file=sys.stderr)
         sys.exit(1)
+
