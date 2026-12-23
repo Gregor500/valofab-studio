@@ -1,4 +1,17 @@
-# Valofab Studio — Workshop deployment
+# Valofab Studio — Workshop 08.3 RC3 beta
+
+**For supervised CAD review only. Do not drill or fabricate from these drawings.**
+
+[Open the Workshop beta](https://gregor500.github.io/valofab-studio/) · [Open Classic](https://gregor500.github.io/valofab-classic/)
+
+## Review a drawing
+
+1. Keep your original DXF and save the current job separately. Incomplete imports stop before replacement. Expand blocks such as `INSERT` in the original CAD drawing and check all intended cutouts before importing the corrected file.
+2. On reopening a job, choose the exact original drawing and units in **Source drawing** and select **Check same source**. A recorded omission requires a complete replacement. **Import geometry** clears vinyl fills, frame lines and LED centres.
+3. Inspect frame warnings. Missing fixings and insufficient rim clearance require engineering review. Cancel or edit the frame to save no drawing. **Download review copy** requires explicit confirmation for each flagged selection, including individual files.
+4. Keep `REVIEW_ONLY.json` with the extracted `REVIEW_ONLY--` files. The schedule records span endpoints, bore positions, estimated rim gaps, requested clearance and missing locations. It grants no fabrication approval. Treat detached drawings as unapproved.
+
+P6 STEP has targeted fixes for separate collinear edges and finite spline joins. Some inputs and profile combinations remain unsupported. Verify the selected profile, source contours, units, mirrored relationships and clearances in CAD. The release does not reposition fasteners to resolve warned layouts.
 
 This branch publishes the seven-tab Workshop build to
 [Valofab Studio](https://gregor500.github.io/valofab-studio/):
@@ -21,7 +34,7 @@ layer from CAM. Changes after a download trigger a fresh drawing check.
 
 Backing and Rear supports share Ø3 mm mounting references. Frame exposes
 hole spacing and edge clearance. The paired circles in the drawing DXFs
-are on `DRAWING_MOUNTING_HOLES_NONCUT`. Review clearance warnings before fabrication.
+are on `DRAWING_MOUNTING_HOLES_NONCUT`. Resolve every flagged span before considering a separate engineering release.
 The [check link](https://gregor500.github.io/valofab-studio/check/) opens this build.
 
 [Valofab Classic](https://gregor500.github.io/valofab-classic/) remains the
